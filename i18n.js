@@ -12,7 +12,7 @@ window.LMK = (function () {
       clearFilters: 'Clear search & filters',
       sEffects: 'Effects', sComponents: 'Components', sFlows: 'Flows',
       fAll: 'All', fOverlay: 'Overlays', fButton: 'Buttons', fFeedback: 'Feedback', fList: 'Lists',
-      fCard: 'Cards', fSwitch: 'Switch', fData: 'Data', fProp: 'Props', fCelebration: 'Celebration', fLoading: 'Loading', fLoop: 'Loops', fText: 'Text', fPage: 'Page transitions', fGuide: 'Guidance', fFlow: 'Flows',
+      fCard: 'Cards', fSwitch: 'Switch', fData: 'Data', fProp: 'Props', fCelebration: 'Celebration', fLoading: 'Loading', fAudio: 'Audio', fText: 'Text', fPage: 'Page transitions', fGuide: 'Guidance', fFlow: 'Flows',
       emptyFlow: 'No complete flows yet', flowHint: 'This category is for complete interactions such as signing in or getting started.',
       component: 'Component', flow: 'Flow',
       back: 'All effects',
@@ -41,7 +41,7 @@ window.LMK = (function () {
       clearFilters: '清除搜索与筛选',
       sEffects: '个效果', sComponents: '个部件', sFlows: '条流程',
       fAll: '全部', fOverlay: '弹层', fButton: '按钮', fFeedback: '反馈', fList: '列表',
-      fCard: '卡片', fSwitch: '切换', fData: '数据', fProp: '道具', fCelebration: '庆祝', fLoading: '加载', fLoop: '循环', fText: '文字', fPage: '页面转场', fGuide: '引导', fFlow: '流程',
+      fCard: '卡片', fSwitch: '切换', fData: '数据', fProp: '道具', fCelebration: '庆祝', fLoading: '加载', fAudio: '音频', fText: '文字', fPage: '页面转场', fGuide: '引导', fFlow: '流程',
       emptyFlow: '暂未收录完整流程', flowHint: '这里将展示登录、新手引导等从开始到完成的整套交互。',
       component: '部件', flow: '流程',
       back: '全部效果',
@@ -107,7 +107,7 @@ window.LMK = (function () {
     overlay: ['Overlays', '弹层'], button: ['Buttons', '按钮'], feedback: ['Feedback', '反馈'],
     list: ['Lists', '列表'], card: ['Cards', '卡片'], switch: ['Switch', '切换'],
     prop: ['Props','道具'], page: ['Page transitions','页面转场'], guide: ['Guidance','引导'], loading: ['Loading','加载'],
-    loop: ['Loops','循环'], text: ['Text','文字'],
+    audio: ['Audio','音频'], text: ['Text','文字'],
     data: ['Data', '数据'], celebration: ['Celebration', '庆祝'], flow: ['Flows', '流程']
   };
   const catName = (c) => (isZh() ? (CAT_NAME[c] || [c, c])[1] : (CAT_NAME[c] || [c, c])[0]);

@@ -504,7 +504,7 @@
     badges: '<div class="dd-stage"><div class="dd-badges"><span class="dd-badge"></span><span class="dd-badge"></span><span class="dd-badge"></span><span class="dd-badge"></span><span class="dd-badge"></span></div></div>',
     scrollup: '<div class="dd-stage"><div class="dd-page"><span class="dd-line a"></span><span class="dd-line b"></span><span class="dd-line c"></span><span class="dd-line d"></span></div></div>',
     bubbles: '<div class="dd-stage"><div class="guide-doc"><b>New project</b><span>＋　Add files</span><span>Share　↗</span></div><span class="dd-bubble i"></span><span class="dd-bubble ii"></span></div>',
-    sharepop: '<div class="dd-stage"><div class="dd-mask"></div><div class="dd-dialog"><b class="dd-h">Share</b><div class="dd-bar"></div><div class="dd-bar s"></div><i class="dd-cta">Send</i></div><div class="dd-toast"></div></div>',
+    sharepop: '<div class="dd-stage"><div class="dd-dialog"><b class="dd-h">Share</b><div class="dd-bar"></div><div class="dd-bar s"></div><i class="dd-cta">Send</i></div><div class="dd-toast"></div></div>',
     congrats: '<div class="dd-stage"><div class="dd-mask"></div><div class="dd-dialog"><b class="dd-h">Congrats</b><div class="dd-bar"></div><div class="dd-bar s"></div><i class="dd-cta">Claim</i></div></div>',
     studyscale: '<div class="dd-stage"><div class="dd-scale"></div></div>',
     fingerguide: '<div class="dd-stage"><div class="guide-doc"><b>Design notes</b><span>Save for later</span></div><div class="guide-action">＋　Save</div><div class="dd-dot"><svg viewBox="0 0 32 36" fill="#fff" stroke="#18181b" stroke-width="1.7" stroke-linejoin="round"><path d="M10 22V5a3 3 0 0 1 6 0v10q3-5 6 0 3-2 5 2 4-1 4 4v5l-5 8H12L2 22q-1-5 4-3z"/></svg></div></div>',
@@ -521,7 +521,7 @@
     nod: '<div class="dd-stage"><div class="select-list"><div>Standard</div><div class="dd-sel">Express</div></div></div>',
     bricks: '<div class="dd-stage"><div class="dd-bricks"><span class="dd-glow"></span><span class="dd-prize"></span><span class="dd-brick"></span><span class="dd-brick y"></span><span class="dd-brick"></span></div></div>',
     letter: '<div class="dd-stage"><div class="dd-letter"><span class="ph"></span><span class="ln" style="width:70%"></span><span class="ln" style="width:58%"></span><span class="ln" style="width:64%"></span></div></div>',
-    gift: '<div class="dd-stage"><div class="dd-mask"></div><div class="dd-gift2"><i class="box"></i><i class="lid"></i></div><div class="gift-reward"><span>✦</span><strong></strong><b></b></div></div>',
+    gift: '<div class="dd-stage"><div class="dd-gift2"><i class="box"></i><i class="lid"></i></div><div class="gift-reward"><span>✦</span><strong></strong><b></b></div></div>',
     spin: '<div class="dd-stage"><div class="dd-ring"></div></div>',
     morph: '<div class="dd-stage"><div class="dd-morph"></div></div>',
     disc: '<div class="dd-stage"><div class="dd-disc"><span class="dd-arm"></span></div></div>',
@@ -689,14 +689,11 @@
   }
 
   function playSharePop(host) {
-    const mask = host.querySelector('.dd-mask');
     const dlg = host.querySelector('.dd-dialog');
     const toast = host.querySelector('.dd-toast');
-    anim(mask, [{ opacity: 0 }, { opacity: .7 }], { duration: 300, easing: 'cubic-bezier(.25,.1,.5,1)' });
     anim(dlg, [{ opacity: 0, transform: 'translateY(80px) scale(.7)' }, { opacity: 1, transform: 'translateY(0) scale(1)' }],
       { duration: 700, delay: 100, easing: 'cubic-bezier(.52,-.02,.06,1.51)' });
     anim(toast, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 500, delay: 800, easing: E.def });
-    anim(mask, [{ opacity: .7 }, { opacity: .7 }, { opacity: 0 }], { duration: 360, delay: 2040, fill: 'forwards' });
     anim(dlg, [{ opacity: 1, transform: 'none' }, { opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(80px) scale(.9)' }],
       { duration: 360, delay: 2040, fill: 'forwards' });
     anim(toast, [{ opacity: 1 }, { opacity: 1 }, { opacity: 0 }], { duration: 360, delay: 2040, fill: 'forwards' });
@@ -843,10 +840,9 @@
     anim(photo, [{ transform: 'scale(1.3)' }, { transform: 'scale(1)' }], { duration: 500, delay: 800, easing: 'cubic-bezier(.2,.7,.15,1.1)' });
   }
 
-  function openGift(mask, gift, lid, dialog) {
+  function openGift(gift, lid, dialog) {
     const run=(el,frames,duration,delay=0,easing='ease-out')=>
       el.animate(frames,{duration,delay,easing,fill:'both'});
-    run(mask,{opacity:[0,.62]},300);
     run(gift,{opacity:[0,1],transform:['scale(.75)','scale(1)']},300,0,'cubic-bezier(.2,.8,.3,1.3)');
     run(gift,{scale:[1,.93,1.06,1]},300,700);
     run(lid,{transform:['none','translate(-12px,-54px) rotate(-16deg)'],opacity:[1,1,0]},320,940);
@@ -859,11 +855,9 @@
     const dialog=get('.gift-reward');
     get('.gift-reward strong').textContent=LMK.isZh()?'获得奖励':'Reward unlocked';
     get('.gift-reward b').textContent=LMK.isZh()?'领取 100 积分':'Claim 100 points';
-    openGift(get('.dd-mask'),get('.dd-gift2'),get('.lid'),dialog);
+    openGift(get('.dd-gift2'),get('.lid'),dialog);
     anim(get('.box'),[{boxShadow:'0 0 0 #fff0'},{boxShadow:'0 -18px 36px #fff9'},{boxShadow:'0 -5px 18px #fff0'}],{duration:490,delay:980});
-    for(const el of [dialog,get('.dd-mask')]){
-      anim(el,[{opacity:el===dialog?1:.62},{opacity:0}],{duration:260,delay:2970,fill:'forwards'});
-    }
+    anim(dialog,[{opacity:1},{opacity:0}],{duration:260,delay:2970,fill:'forwards'});
   }
 
   function playSpin(host) {

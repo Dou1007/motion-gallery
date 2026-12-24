@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leona Motion Kit</title>
-<link rel="stylesheet" href="app.css?v=groups-85-v1">
-<link rel="stylesheet" href="scenes.css?v=groups-85-v1">
-<link rel="stylesheet" href="famjoy.css?v=groups-85-v1">
+<link rel="stylesheet" href="app.css?v=groups-78-v2">
+<link rel="stylesheet" href="scenes.css?v=groups-78-v2">
+<link rel="stylesheet" href="famjoy.css?v=groups-78-v2">
 </head>
 <body>
 
@@ -84,16 +84,16 @@
   <span data-i18n="footR"></span>
 </footer>
 
-<script src="data.js?v=groups-85-v1"></script>
-<script src="catalog.js?v=groups-85-v1"></script>
-<script src="i18n.js?v=groups-85-v1"></script>
-<script src="scenes.js?v=groups-85-v1"></script>
-<script src="famjoy.js?v=groups-85-v1"></script>
-<script src="motion.js?v=groups-85-v1"></script>
-<script src="dingtalk-demos.js?v=groups-85-v1"></script>
-<script src="transitions.js?v=groups-85-v1"></script>
-<script src="prop-orbit.js?v=groups-85-v1"></script>
-<script src="preview.js?v=groups-85-v1"></script>
+<script src="data.js?v=groups-78-v2"></script>
+<script src="catalog.js?v=groups-78-v2"></script>
+<script src="i18n.js?v=groups-78-v2"></script>
+<script src="scenes.js?v=groups-78-v2"></script>
+<script src="famjoy.js?v=groups-78-v2"></script>
+<script src="motion.js?v=groups-78-v2"></script>
+<script src="dingtalk-demos.js?v=groups-78-v2"></script>
+<script src="transitions.js?v=groups-78-v2"></script>
+<script src="prop-orbit.js?v=groups-78-v2"></script>
+<script src="preview.js?v=groups-78-v2"></script>
 <script>
 (function () {
   const t = LMK.t;
@@ -101,7 +101,7 @@
   const CATS = [
     ['all', 'fAll'], ['overlay', 'fOverlay'], ['button', 'fButton'], ['feedback', 'fFeedback'],
     ['list', 'fList'], ['card', 'fCard'], ['switch', 'fSwitch'], ['page', 'fPage'], ['guide', 'fGuide'], ['data', 'fData'], ['prop', 'fProp'],
-    ['celebration', 'fCelebration'], ['text', 'fText'], ['loading', 'fLoading'], ['loop', 'fLoop'], ['flow', 'fFlow']
+    ['celebration', 'fCelebration'], ['text', 'fText'], ['loading', 'fLoading'], ['audio', 'fAudio'], ['flow', 'fFlow']
   ];
   const PLAY = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 1l9 5-9 5V1z" fill="#0e0e10"/></svg>';
 
@@ -230,29 +230,81 @@
     cmdPlus.setAttribute('aria-label', query ? t('clearSearch') : t('searchGo'));
     cmdPlus.classList.toggle('on', !!query);
     cmdCat.innerHTML = '<option value="all">' + t('allCat') + '</option>' +
-      CATS.filter((c) => c[0] !== 'all').map((c) => '<option value="' + c[0] + '">' + t(c[1]) + '</option>').join('');
+      CATS.filter(([k]) => k !== 'all' && (k==='flow'||entries.some(e=>category(e)===k))).map((c) => '<option value="' + c[0] + '">' + t(c[1]) + '</option>').join('');
     cmdCat.value = active;
     cmdMode.innerHTML = '<option value="video">' + t('modeVideo') + '</option><option value="motion">' + t('modeMotion') + '</option>';
     cmdMode.value = mode;
   }
 
-  function cardEl(e) {
+  const picked = new Map();
+  function cardEl(initial) {
+    const group=Catalog.variants(initial), root=group[0], zh=LMK.isZh();
+    let e=(!query.trim() && picked.get(root)) || initial;
+    const card=document.createElement('article');
+    card.className='card';
+    const a=document.createElement('a');
+    a.className='card-link';
+    const bar=document.createElement('div');
+    bar.className='card-tools';
+    card.append(a,bar);
+    function button(label,path,action){
+      const b=document.createElement('button');
+      b.type='button'; b.title=label; b.setAttribute('aria-label',label);
+      b.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+      b.onclick=action; bar.append(b); return b;
+    }
+    const count=document.createElement('span');
+    count.setAttribute('aria-live','polite');
+    if(group.length>1){
+      button(zh?'上一个变体':'Previous variant','M15 5l-7 7 7 7',()=>step(-1));
+      bar.append(count);
+      button(zh?'下一个变体':'Next variant','M9 5l7 7-7 7',()=>step(1));
+      bar.addEventListener('keydown',ev=>{
+        if(['ArrowLeft','ArrowRight'].includes(ev.key)){
+          ev.preventDefault();step(ev.key==='ArrowLeft'?-1:1);
+        }
+      });
+    }
+    const copyLabel=zh?'复制调用词':'Copy prompt';
+    const copy=button(zh?'复制 Skill 调用词':'Copy skill prompt','M8 8h12v13H8z M15 5V3H3v13h2',()=>{
+      if(copy.querySelector('.done'))return;
+      LMK.copy(LMK.promptFor(e,{index:e.number,id:e.id}),copy.querySelector('span'),t('copied'));
+    });
+    copy.className='quick-copy';
+    function step(delta){
+      observer.unobserve(card);
+      const pv=a.querySelector('.pv'),v=a.querySelector('video');
+      if(pv) Preview.dispose(pv);
+      if(v){clearTimeout(v._restartTimer);v.onerror=null;v.pause();v.removeAttribute('src');v.load()}
+      e=group[(group.indexOf(e)+delta+group.length)%group.length];
+      picked.set(root,e);
+      draw();
+      observer.observe(card);
+    }
+    function draw(){
+      count.textContent=(group.indexOf(e)+1)+' / '+group.length;
+      const label=document.createElement('span');label.textContent=copyLabel;
+      label.setAttribute('aria-live','polite');
+      copy.querySelector('span')?.remove();copy.append(label);
+      copy.title=copyLabel+' · '+Catalog.title(e,zh);
     const numbers=Catalog.numberHTML(e,LMK.isZh());
     const name=Catalog.title(e,LMK.isZh());
-    const a = document.createElement('a');
-    a.className = 'card';
-    a.href = 'detail.html?fx=' + encodeURIComponent(e.id);
+
+
+    a.href = 'detail.html?fx=' + encodeURIComponent(e.id)+'&mode='+mode;
     a.innerHTML =
       '<div class="media">' + mediaHTML(e) +
         '<span class="idx">' + numbers + '</span>' +
         (dur(e)?'<span class="dur">' + dur(e) + '</span>':'') +
-        '<span class="playdot">' + PLAY + '</span>' + (category(e) === 'loop' ? '<span class="loopbadge">⟳</span>' : '') +
+        '<span class="playdot">' + PLAY + '</span>' +
       '</div>' +
       '<h3><span>' + name + '</span>' + (e.origin === 'dingtalk' ? '<em class="reuse r-' + e.reuse + '">' + t('reuse' + e.reuse[0].toUpperCase() + e.reuse.slice(1)) + '</em>' : '') + '</h3>' +
       '<p class="spec">' + spec(e) + '</p>' +
       '<div class="meta"><span>' + catLabel(category(e)) + '</span><span>' +
         (e.origin === 'dingtalk' ? '钉钉 · DingTalk' : e.source.split(' › ')[0]) + '</span></div>';
-    return a;
+    }
+    draw();
+    return card;
   }
 
   function renderNext() {

@@ -415,3 +415,21 @@ footer.site{border-top:1px solid rgba(0,0,0,.06);padding:26px 76px 40px 0;displa
 .variant-picker a[aria-current]{background:#181818;color:white;border-color:#181818}
 
 .group-star{display:inline-block;margin-left:4px;font:11px/1 "Segoe UI Symbol",sans-serif;letter-spacing:0;vertical-align:1px;color:inherit}
+
+.grid .card{min-width:0;container-type:inline-size;cursor:default}
+.card-link{display:contents;cursor:pointer}
+.card-link:focus-visible .media{outline:2px solid currentColor;outline-offset:2px}
+.card-link .media{order:-2}
+.card-tools{order:-1;display:flex;gap:4px;align-items:center;color:#444}
+.card-tools>span{font:12px ui-monospace,monospace;white-space:nowrap;min-width:37px;text-align:center}
+.card-tools button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0;border:1px solid #e6e6e3;width:32px;height:32px;border-radius:20px;background:#fff;color:inherit;cursor:pointer;font:500 12px system-ui,sans-serif;white-space:nowrap}
+.card-tools .quick-copy{margin-left:auto;width:auto;padding:0 12px;background:#f5f5f3;border-color:transparent}
+.card-tools button:hover,.card-tools .quick-copy:has(.done){background:#191919;color:white;border-color:#191919}
+.card-tools button:active{transform:scale(.95)}
+@container (max-width: 235px){
+  .card-tools{gap:1px}
+  .card-tools .quick-copy:not(:first-child){padding:0;width:34px}
+  .quick-copy:not(:first-child) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .quick-copy:has(.done):not(:first-child) svg{display:none}
+  .quick-copy:has(.done):not(:first-child)::after{content:'✓'}
+}
