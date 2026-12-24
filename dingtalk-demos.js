@@ -184,7 +184,7 @@
   .dd-role.b{background:#3b3b3f}
   .dd-mask2{position:absolute;inset:0;background:#0e0e10}
   /* TalkChinese · 课程卡展开+文字轮播 / 星星点击换 IP；HiNoter · 首次录音引导 */
-  .dd-cc{position:absolute;left:26px;right:26px;top:330px;border-radius:16px;background:#fff;border:1px solid #e4e4de;overflow:hidden}
+  .dd-cc{position:relative;width:336px;max-width:90%;box-shadow:0 8px 24px #00000009;border-radius:16px;background:#fff;border:1px solid #e4e4de;overflow:hidden}
   .dd-cc .h{display:flex;align-items:center;gap:12px;height:64px;padding:0 16px}
   .dd-cc .h i{width:34px;height:34px;border-radius:9px;background:#0e0e10}
   .dd-cc .h b{flex:1;font:500 14px/1 -apple-system,sans-serif;color:#0e0e10}
@@ -552,7 +552,7 @@
     recbtn: '<div class="dd-stage"><div class="dd-spw"><div class="dd-rec"><span class="dd-veil"></span><span class="dd-grad"></span><span class="dd-ring2"></span><span class="dd-dot"></span></div></div></div>',
     circleintro: '<div class="dd-stage"><div class="dd-spw"><div class="dd-splashbg"></div><div class="dd-circle"></div><div class="dd-intro"><div class="logo"></div><div class="bline">说说中文</div><div class="tline t1"></div><div class="tline t2"></div><div class="tline t3"></div><div class="tline t4"></div></div></div></div>',
     rolecarousel: '<div class="dd-stage"><div class="dd-spw"><div class="dd-notice"><div class="dd-role a"></div><div class="dd-role b"></div></div><div class="dd-mask2"></div></div></div>',
-    coursecarousel: '<div class="dd-stage"><div class="dd-spw"><div class="dd-cc"><div class="h"><i></i><b>今日课程</b><u></u></div><div class="body"><div class="ln a">你好，很高兴认识你</div><div class="ln b">你叫什么名字？</div><div class="ln c">我来自中国</div></div></div></div></div>',
+    coursecarousel: '<div class="dd-stage"><div class="dd-cc"><div class="h"><i></i><b>今日课程</b><u></u></div><div class="body"><div class="ln a">你好，很高兴认识你</div><div class="ln b">你叫什么名字？</div><div class="ln c">我来自中国</div></div></div></div>',
     ipswap: '<div class="dd-stage"><div class="dd-spw"><div class="dd-starrow"><i></i><i></i><i></i><i></i><i></i></div><div class="dd-cap">太棒了！</div><div class="dd-cap b">再练一次吧</div><div class="dd-ip"></div><div class="dd-ip b"></div></div></div>',
     firstguide: '<div class="dd-stage"><div class="dd-spw"><div class="dd-guide"><div class="tx"></div><div class="tx" style="width:200px"></div><div class="arw"></div><div class="rip"></div></div></div></div>',
     osguide: '<div class="dd-stage"><div class="dd-spw"><div class="dd-os"><div class="grp a"><i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i><div class="hd">睡个好觉，<br>从今晚开始</div><div class="sub">记录你的睡眠，醒来看到完整的报告</div><div class="wave"></div><div class="cta">开始记录</div></div><div class="grp b"><i class="bub b1"></i><i class="bub b2"></i><div class="hd">已经准备好了</div><div class="sub">今晚 23:00 提醒你上床</div><div class="cta">好的</div></div></div></div></div>',
