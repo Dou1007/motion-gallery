@@ -39,85 +39,6 @@ window.EFFECTS = [
     "aliases": "弹层菜单 Overlays 面板与抽屉 Sheets and drawers 底部面板接续切换 Bottom sheet replacement"
   },
   {
-    "id": "switch",
-    "cat": "button",
-    "en": "State Switch",
-    "zh": "按钮状态切换",
-    "goalEn": "a button and its label swapping to the next step",
-    "goalZh": "按钮和文案一起切到下一步",
-    "params": [
-      {
-        "k": "Old",
-        "v": "opacity 1→0 · 200ms"
-      },
-      {
-        "k": "New",
-        "v": "opacity 0→1 · 300ms"
-      },
-      {
-        "k": "Rise",
-        "v": "y 20→0 · 500ms"
-      },
-      {
-        "k": "Offset",
-        "v": "50ms"
-      },
-      {
-        "k": "复用",
-        "v": "由实际状态触发切换，在交接期间只让当前操作响应点击。"
-      }
-    ],
-    "specEn": "old 200 out · new 300 in + y 500, offset 50",
-    "specZh": "旧 200 出 · 新 300 进 + Y 500，错 50",
-    "source": "Catzy › 产品组 › 呼吸按钮切换",
-    "code": "old.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});\nnext.animate([{opacity:0},{opacity:1}],{duration:300,delay:50,fill:'forwards'});\nnext.animate([{transform:'translateY(20px)'},{transform:'translateY(0)'}],{duration:500,delay:50,fill:'forwards'});",
-    "video": "assets/v/switch.mp4",
-    "poster": "assets/c/switch.jpg",
-    "duration": 3.033,
-    "block": "呼吸-完成（提问） → 呼吸-完成（提问） 2",
-    "aspect": 2.167259786476868,
-    "focus": "center 32%",
-    "anchor": "bottom",
-    "number": 2,
-    "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮内容淡入切换 Button content transition"
-  },
-  {
-    "id": "stagger",
-    "cat": "list",
-    "en": "List Stagger",
-    "zh": "列表错开入场",
-    "goalEn": "a list whose rows land one after another",
-    "goalZh": "一行接一行落下的列表",
-    "params": [
-      {
-        "k": "Row",
-        "v": "opacity 600ms + y 24→0 600ms ease-out"
-      },
-      {
-        "k": "Gap",
-        "v": "100ms per row"
-      },
-      {
-        "k": "复用",
-        "v": "只处理首屏可见内容。列表过长时限制总等待时间。"
-      }
-    ],
-    "specEn": "opacity 600ms + y 24→0 600ms · stagger 100ms",
-    "specZh": "透明度 600ms + Y 24→0 600ms · 错 100ms",
-    "source": "Catzy › 产品组 › 引导页",
-    "code": ".row{animation:row-in .6s cubic-bezier(0,0,0,1) both;animation-delay:calc(var(--i) * 100ms)}\n@keyframes row-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}",
-    "video": "assets/v/stagger.mp4",
-    "poster": "assets/c/stagger.jpg",
-    "duration": 3,
-    "block": "预览",
-    "aspect": 2.167259786476868,
-    "focus": "center 32%",
-    "family": "stagger",
-    "anchor": "center",
-    "number": 3,
-    "aliases": "内容呈现 Content 列表与卡片 Lists and cards 内容错峰上浮 Staggered content entrance"
-  },
-  {
     "id": "td-texts-reveal",
     "origin": "transitions",
     "cat": "text",
@@ -159,7 +80,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 3
+    "number": 2
   },
   {
     "id": "l8-photo-deck",

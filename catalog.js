@@ -10,7 +10,6 @@ window.Catalog = (() => {
     ["f03","td-panel-reveal"],
     ["f02","fj-bubble-pop"],
     ["f08","cz-entry-expand","td-dropdown-menu-morph"],
-    ["stagger","td-texts-reveal","l8-photo-deck"],
     ["text-swap","td-text-states-swap"],
     ["f06","td-toast-open-close"],
     ["f01","td-error-state-shake"],
