@@ -12,8 +12,7 @@ window.Catalog = (() => {
     ["f08","cz-entry-expand","td-dropdown-menu-morph"],
     ["text-swap","td-text-states-swap"],
     ["f06","td-toast-open-close"],
-    ["f01","td-error-state-shake"],
-    ["reward","l8-gift-open"]
+    ["td-number-pop-in","td-spinning-counter","td-number-subtle-change"]
   ];
   const byId = new Map(EFFECTS.map(e=>[e.id,e]));
   const links = new Map();
@@ -27,7 +26,7 @@ window.Catalog = (() => {
   entries.forEach((root,index)=>{
     for (const effect of variants(root)) effect.number=index+1;
   });
-  const extraIds = new Set(["coins","reward","transition","lottery","match","dd-badge-stagger","dd-share-pop","l8-gift-open","mg-card-spin","sp-coin-rain","sp-crown-success","tc-course-carousel","sx-price-shine","fj-anniversary","vq-retention-popup","hc-number-roll","nm-guide-cards","td-error-state-shake","td-organic-shimmer","td-learn-more-hover","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
+  const extraIds = new Set(["coins","reward","transition","lottery","dd-badge-stagger","dd-share-pop","l8-gift-open","mg-card-spin","sp-coin-rain","sp-crown-success","tc-course-carousel","sx-price-shine","fj-anniversary","hc-number-roll","nm-guide-cards","td-organic-shimmer","td-learn-more-hover","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
   return {
   variants,
   isExtra: e=>extraIds.has(e.id),

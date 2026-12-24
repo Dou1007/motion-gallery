@@ -310,7 +310,7 @@ window.EFFECTS = [
   },
   {
     "id": "reward",
-    "cat": "celebration",
+    "cat": "page",
     "en": "Chest Reward",
     "zh": "开箱领奖",
     "goalEn": "a chest reward flow: open, cascade of prizes, counter, CTA",
@@ -349,7 +349,7 @@ window.EFFECTS = [
   {
     "id": "l8-gift-open",
     "origin": "dingtalk",
-    "cat": "celebration",
+    "cat": "overlay",
     "en": "Gift Box Open",
     "zh": "礼盒打开",
     "goalEn": "Fade in the backdrop and gift together, lift the lid, then spring the reward dialog into view.",
@@ -386,7 +386,8 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 8
+    "number": 9,
+    "aliases": " 宝箱打开"
   },
   {
     "id": "transition",
@@ -420,46 +421,11 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "full",
-    "number": 9
-  },
-  {
-    "id": "loading",
-    "cat": "loading",
-    "en": "Loading → Done",
-    "zh": "加载完成",
-    "goalEn": "a loading sweep that ends in a spring check",
-    "goalZh": "扫光加载，最后弹出对勾",
-    "params": [
-      {
-        "k": "Sweep",
-        "v": "800ms linear loop"
-      },
-      {
-        "k": "Done",
-        "v": "check 300ms spring"
-      },
-      {
-        "k": "复用",
-        "v": "扫描范围跟随内容边界，加载完成、失败或取消时立即停止。"
-      }
-    ],
-    "specEn": "sweep 800 loop · check 300 spring",
-    "specZh": "扫光 800 循环 · 对勾 300 弹性",
-    "source": "ShopSpark › loading › 扫描抠图loading",
-    "code": ".sweep{animation:sweep .8s linear infinite}\n@keyframes sweep{to{transform:translateY(110px)}}\n.check{animation:pop .3s cubic-bezier(.34,1.56,.64,1) both}",
-    "video": "assets/v/loading.mp4",
-    "poster": "assets/c/loading.jpg",
-    "duration": 4,
-    "block": "抠图loading",
-    "aspect": 2.167259786476868,
-    "focus": "center 32%",
-    "anchor": "full",
-    "number": 10,
-    "aliases": "反馈引导 Feedback 加载进度 Loading 加载扫描线循环 Scanning loader"
+    "number": 10
   },
   {
     "id": "lottery",
-    "cat": "celebration",
+    "cat": "prop",
     "en": "Lucky Wheel",
     "zh": "转盘抽奖与结果揭示",
     "goalEn": "a lucky wheel flow ending in a result card",
@@ -496,43 +462,9 @@ window.EFFECTS = [
     "number": 11
   },
   {
-    "id": "match",
-    "cat": "celebration",
-    "en": "Match Success",
-    "zh": "配对成功",
-    "goalEn": "two avatars sliding together with a heart between them",
-    "goalZh": "两个头像靠拢、中间弹出爱心",
-    "params": [
-      {
-        "k": "Avatars",
-        "v": "x ±170pt · 600ms spring"
-      },
-      {
-        "k": "Hearts",
-        "v": "scale 0→1 · 650ms · 200/300ms offset"
-      },
-      {
-        "k": "Copy",
-        "v": "450ms"
-      }
-    ],
-    "specEn": "avatars 600 spring · hearts 650 offset 200/300",
-    "specZh": "头像 600 弹性 · 爱心 650 错 200/300",
-    "source": "Love8 › 增长组 › OB页面匹配成功交互",
-    "code": "a.animate([{transform:'translateX(-170px)',opacity:0},{transform:'translateX(0)',opacity:1}],\n  {duration:600,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'both'});\nheart.animate([{transform:'scale(0)'},{transform:'scale(1)'}],\n  {duration:650,delay:200,easing:'cubic-bezier(.3,1.4,.5,1)',fill:'both'});",
-    "video": "assets/v/match.mp4",
-    "poster": "assets/c/match.jpg",
-    "duration": 6.6,
-    "block": "OB页面 (全合成动效剧本)",
-    "aspect": 2.174129353233831,
-    "focus": "center 32%",
-    "anchor": "full",
-    "number": 12
-  },
-  {
     "id": "dd-badge-stagger",
     "origin": "dingtalk",
-    "cat": "list",
+    "cat": "card",
     "en": "Badge Stagger",
     "zh": "徽章错落入场",
     "goalEn": "five badges landing one after another with growing duration",
@@ -570,7 +502,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "stagger",
     "anchor": "center",
-    "number": 13
+    "number": 12
   },
   {
     "id": "dd-scroll-up-turn",
@@ -621,7 +553,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "scrollturn",
     "anchor": "center",
-    "number": 14,
+    "number": 13,
     "aliases": "上划翻页 页面转场 Transitions 滑动翻页 Paging 上滑翻页与内容渐显 Upward page transition"
   },
   {
@@ -669,7 +601,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "popup",
     "anchor": "center",
-    "number": 15
+    "number": 14
   },
   {
     "id": "dd-finger-guide",
@@ -707,13 +639,13 @@ window.EFFECTS = [
     "reuse": "low",
     "frameOnly": true,
     "anchor": "center",
-    "number": 16,
+    "number": 15,
     "aliases": "手指示范 新手提示 反馈引导 Feedback 提示引导 Hints and guides 点击手势引导 Tap gesture hint"
   },
   {
     "id": "dd-dialog-stagger",
     "origin": "dingtalk",
-    "cat": "overlay",
+    "cat": "card",
     "en": "Dialog Content Stagger",
     "zh": "奖励弹窗分层上浮",
     "goalEn": "icon, title and card rising into a dialog one after another",
@@ -754,7 +686,7 @@ window.EFFECTS = [
     "demo": "dialogstagger",
     "reuse": "high",
     "anchor": "center",
-    "number": 17,
+    "number": 16,
     "aliases": "弹层菜单 Overlays 居中弹窗 Dialogs 弹窗内容分层上浮 Staggered dialog content"
   },
   {
@@ -797,7 +729,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "scrollturn",
     "anchor": "center",
-    "number": 18
+    "number": 17
   },
   {
     "id": "l8-camera-enter",
@@ -842,7 +774,7 @@ window.EFFECTS = [
     "demo": "morph",
     "reuse": "high",
     "anchor": "center",
-    "number": 19,
+    "number": 18,
     "aliases": "页面转场 Transitions 页面进退 Page navigation 页面上推与背景缩放 Page lift with background scale"
   },
   {
@@ -888,7 +820,7 @@ window.EFFECTS = [
     "demo": "inputoverflow",
     "reuse": "mid",
     "anchor": "center",
-    "number": 20,
+    "number": 19,
     "aliases": "反馈引导 Feedback 输入校验 Validation 输入超限变色提示 Input limit warning"
   },
   {
@@ -934,7 +866,7 @@ window.EFFECTS = [
     "demo": "loadstate",
     "reuse": "high",
     "anchor": "full",
-    "number": 21,
+    "number": 20,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮加载与成功反馈 Button loading and success"
   },
   {
@@ -977,7 +909,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "stagger",
     "anchor": "bottom",
-    "number": 22,
+    "number": 21,
     "aliases": "点击选择 Controls 选中切换 Selection 底栏图标交叉缩放 Tab icon cross-scale"
   },
   {
@@ -1015,13 +947,13 @@ window.EFFECTS = [
     "demo": "skeleton",
     "reuse": "high",
     "anchor": "center",
-    "number": 23,
+    "number": 22,
     "aliases": "骨架屏 占位屏 占位加载 skeleton 反馈引导 Feedback 加载进度 Loading 骨架屏渐隐与内容渐显 Skeleton to content fade"
   },
   {
     "id": "mg-card-spin",
     "origin": "dingtalk",
-    "cat": "celebration",
+    "cat": "card",
     "en": "Card Spin-In (Y axis)",
     "zh": "奖励卡 3D 旋入",
     "goalEn": "a promo card spinning a full turn on its Y axis while it scales up",
@@ -1058,7 +990,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 24
+    "number": 23
   },
   {
     "id": "mg-task-expand",
@@ -1099,7 +1031,7 @@ window.EFFECTS = [
     "demo": "taskexpand",
     "reuse": "high",
     "anchor": "center",
-    "number": 25,
+    "number": 24,
     "aliases": "内容呈现 Content 列表与卡片 Lists and cards 底部卡片拉伸展开 Bottom card expansion"
   },
   {
@@ -1145,7 +1077,7 @@ window.EFFECTS = [
     "demo": "invite",
     "reuse": "mid",
     "anchor": "bottom",
-    "number": 26,
+    "number": 25,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮回弹提示 Button attention bounce"
   },
   {
@@ -1183,7 +1115,7 @@ window.EFFECTS = [
     "demo": "breathe",
     "reuse": "high",
     "anchor": "bottom",
-    "number": 26
+    "number": 25
   },
   {
     "id": "sp-coin-rain",
@@ -1227,7 +1159,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 27
+    "number": 26
   },
   {
     "id": "sp-crown-success",
@@ -1267,7 +1199,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 28
+    "number": 27
   },
   {
     "id": "tc-circle-intro",
@@ -1311,7 +1243,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 29
+    "number": 28
   },
   {
     "id": "tc-course-carousel",
@@ -1359,12 +1291,12 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 30
+    "number": 29
   },
   {
     "id": "sx-price-shine",
     "origin": "dingtalk",
-    "cat": "data",
+    "cat": "prop",
     "en": "Price Bounce + Shine",
     "zh": "价格弹动与扫光",
     "goalEn": "a promotional price doing a four-step squish on loop while a highlight sweeps across the card",
@@ -1399,7 +1331,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 31
+    "number": 30
   },
   {
     "id": "rd-record-swap",
@@ -1439,7 +1371,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 32
+    "number": 31
   },
   {
     "id": "sx-dialog-collapse",
@@ -1479,7 +1411,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 33
+    "number": 32
   },
   {
     "id": "hn-text-carousel-blur",
@@ -1531,7 +1463,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 34
+    "number": 33
   },
   {
     "id": "gm-grid-unlock",
@@ -1571,7 +1503,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 35
+    "number": 34
   },
   {
     "id": "l8-ecg",
@@ -1607,7 +1539,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 36
+    "number": 35
   },
   {
     "id": "l8-waveform",
@@ -1647,7 +1579,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 37
+    "number": 36
   },
   {
     "id": "nu-send-morph",
@@ -1691,7 +1623,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 38
+    "number": 37
   },
   {
     "id": "nu-btn-shine",
@@ -1727,12 +1659,12 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 39
+    "number": 38
   },
   {
     "id": "fj-anniversary",
     "origin": "dingtalk",
-    "cat": "celebration",
+    "cat": "overlay",
     "en": "Anniversary Cards Fan",
     "zh": "纪念日卡片扇形展开",
     "goalEn": "four tags flying out from the centre one every 67ms while the page blurs out",
@@ -1771,7 +1703,7 @@ window.EFFECTS = [
     "demo": "anniversary",
     "reuse": "high",
     "anchor": "center",
-    "number": 40
+    "number": 39
   },
   {
     "id": "fj-home-collapse",
@@ -1811,7 +1743,7 @@ window.EFFECTS = [
     "demo": "homecollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 41
+    "number": 40
   },
   {
     "id": "vd-first-guide",
@@ -1851,135 +1783,7 @@ window.EFFECTS = [
     "demo": "firstguide2",
     "reuse": "high",
     "anchor": "center",
-    "number": 42
-  },
-  {
-    "id": "vq-retention-popup",
-    "origin": "dingtalk",
-    "cat": "overlay",
-    "en": "Retention Popup",
-    "zh": "挽留弹窗 · 过冲 + 光晕 + 光圈",
-    "goalEn": "a card scales .8 → 1.03 → 1, while a halo expands 1 → 15×, a dashed ring spins for 4.3s and the CTA breathes .9↔1",
-    "goalZh": "弹窗 .8→1.03→1 落定，光晕放大 15 倍、虚线光圈转 4.3 秒、按钮 .9↔1 呼吸",
-    "params": [
-      {
-        "k": "Popup",
-        "v": "Scale .8→1.03 · 0–300ms · (0,0)(.58,1)"
-      },
-      {
-        "k": "Settle",
-        "v": "Scale 1.03→1 · 300–500ms · (.42,0)(1,1) · Opacity 0–200 linear"
-      },
-      {
-        "k": "Halo",
-        "v": "Scale 1→15 · 0–1200ms · (0,0)(.58,1)"
-      },
-      {
-        "k": "Ring",
-        "v": "Angle 0→360° · 4300ms · 循环旋转 · Opacity 0–300"
-      },
-      {
-        "k": "CTA",
-        "v": "Scale 1→.9 800–1000 → 1 1000–1200 → 1→.9 1200–1400 → 1 1400–1600 · 停 300ms 循环"
-      },
-      {
-        "k": "Copy",
-        "v": "Center X 20pt→ / ← 0–300ms · 回 3pt 300–600ms"
-      }
-    ],
-    "specEn": "scale .8→1.03 300 → 1 200 · halo 1→15 1200 · ring 4300 loop · CTA .9 pattern",
-    "specZh": "缩放 .8→1.03 300 → 1 200 · 光晕 1200 · 光圈 4300 循环 · 按钮 .9 循环",
-    "source": "元气伸展 › 交互文档 › 20240719-挽留弹窗",
-    "code": "pop.animate([{transform:'scale(.8)'},{transform:'scale(1.03)'}],{duration:300,easing:'cubic-bezier(0,0,.58,1)',fill:'both'});\npop.animate([{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:200,delay:300,easing:'cubic-bezier(.42,0,1,1)',fill:'both'});\nhalo.animate([{transform:'scale(1)'},{transform:'scale(15)'}],{duration:1200,easing:'cubic-bezier(0,0,.58,1)',fill:'both'});\nring.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:4300,iterations:Infinity,easing:'linear'});",
-    "video": null,
-    "duration": null,
-    "block": "20240719-挽留弹窗",
-    "aspect": null,
-    "focus": null,
-    "demo": "retentionpop",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 43
-  },
-  {
-    "id": "vq-chapter-intro",
-    "origin": "dingtalk",
-    "cat": "text",
-    "en": "Chapter Intro Lines",
-    "zh": "章节标题对向入场",
-    "goalEn": "title line comes down 20pt through a mask while the subtitle rises 20pt into its own mask, 100ms apart",
-    "goalZh": "标题从上方 20pt 落进遮罩，副标题从下方 20pt 升上来，错 100ms",
-    "params": [
-      {
-        "k": "Line 1",
-        "v": "Center Y 20pt ↓ · 100–700ms · 600ms · (.25,.1)(.25,1)"
-      },
-      {
-        "k": "Line 2",
-        "v": "Center Y 20pt ↑ · 200–800ms · 600ms · same"
-      },
-      {
-        "k": "Mask",
-        "v": "两段文字都带蒙版，到位才显示"
-      },
-      {
-        "k": "Bg",
-        "v": "背景动画 0–3000ms · linear"
-      }
-    ],
-    "specEn": "line1 y -20 100–700 · line2 y +20 200–800 · masks · bg 3000 linear",
-    "specZh": "行1 下 20pt 100–700 · 行2 上 20pt 200–800 · 蒙版 · 背景 3000",
-    "source": "元气伸展 › 交互文档 › 新用户引导（2025-12-17）",
-    "code": "l1.animate([{transform:'translateY(-20px)'},{transform:'translateY(0)'}],\n  {duration:600,delay:100,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\nl2.animate([{transform:'translateY(20px)'},{transform:'translateY(0)'}],\n  {duration:600,delay:200,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});",
-    "video": null,
-    "duration": null,
-    "block": "新用户引导（2025-12-17）",
-    "aspect": null,
-    "focus": null,
-    "demo": "chapterintro",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 44
-  },
-  {
-    "id": "hc-logo-swing",
-    "origin": "dingtalk",
-    "cat": "loading",
-    "en": "Logo Swing-In",
-    "zh": "logo 摆入",
-    "goalEn": "the logo scales in from 0 while swinging from −120° through 5° and −3° to rest at 0°",
-    "goalZh": "logo 从 0 放大进来，同时从 -120° 摆到 5°、回 -3°、落 0°",
-    "params": [
-      {
-        "k": "Scale",
-        "v": "0→1 · 0–400ms · (.25,.1)(.25,1)"
-      },
-      {
-        "k": "Angle",
-        "v": "−120→5° · 0–400ms · (.42,0)(.58,1)"
-      },
-      {
-        "k": "Settle",
-        "v": "5→−3° · 400–600ms · 200ms；−3→0° · 600–800ms · 200ms"
-      },
-      {
-        "k": "Text",
-        "v": "Scale .4→1 + Opacity 0→1 · 300–700ms"
-      }
-    ],
-    "specEn": "scale 400 · angle −120→5 400 → −3 200 → 0 200 · text 300–700",
-    "specZh": "缩放 400 · 角度 −120→5 400 → −3 200 → 0 200 · 文字 300–700",
-    "source": "HyCleaner › 交互文档 › 功能页面 › HyCleaner-首页启动 / 雷达扫描",
-    "code": "logo.animate([{transform:'scale(0) rotate(-120deg)'},{transform:'scale(1) rotate(5deg)'}],\n  {duration:400,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\nlogo.animate([{transform:'rotate(5deg)'},{transform:'rotate(-3deg)'}],{duration:200,delay:400,fill:'both'});\nlogo.animate([{transform:'rotate(-3deg)'},{transform:'rotate(0deg)'}],{duration:200,delay:600,fill:'both'});",
-    "video": null,
-    "duration": null,
-    "block": "HyCleaner-首页启动",
-    "aspect": null,
-    "focus": null,
-    "demo": "swinglogo",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 45
+    "number": 41
   },
   {
     "id": "hc-number-roll",
@@ -2016,7 +1820,7 @@ window.EFFECTS = [
     "demo": "numroll",
     "reuse": "high",
     "anchor": "center",
-    "number": 46,
+    "number": 42,
     "videoDuration": 5
   },
   {
@@ -2065,7 +1869,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 47
+    "number": 43
   },
   {
     "id": "td-card-resize",
@@ -2097,7 +1901,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 48
+    "number": 44
   },
   {
     "id": "td-notification-badge",
@@ -2165,7 +1969,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 49
+    "number": 45
   },
   {
     "id": "td-organic-shimmer",
@@ -2193,7 +1997,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 50
+    "number": 46
   },
   {
     "id": "td-shimmer-text",
@@ -2237,7 +2041,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 51
+    "number": 47
   },
   {
     "id": "td-accordion",
@@ -2277,7 +2081,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 52
+    "number": 48
   },
   {
     "id": "td-learn-more-hover",
@@ -2321,7 +2125,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 53
+    "number": 49
   },
   {
     "id": "td-banner-stacking",
@@ -2393,7 +2197,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 54
+    "number": 50
   },
   {
     "id": "td-image-generation-placeholder",
@@ -2421,7 +2225,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 55
+    "number": 51
   },
   {
     "id": "td-to-do-reorder",
@@ -2477,71 +2281,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 56
-  },
-  {
-    "id": "td-magnetic-slider",
-    "origin": "transitions",
-    "cat": "switch",
-    "en": "Magnetic slider",
-    "zh": "磁吸滑块",
-    "goalEn": "Release and the thumb flies to the nearest stop",
-    "goalZh": "松手后滑块飞向最近的刻度",
-    "params": [
-      {
-        "k": "mslider-snap",
-        "v": "380ms"
-      },
-      {
-        "k": "mslider-grab",
-        "v": "180ms"
-      },
-      {
-        "k": "mslider-grab-scale",
-        "v": "1.06"
-      },
-      {
-        "k": "mslider-h",
-        "v": "32px"
-      },
-      {
-        "k": "mslider-thumb",
-        "v": "32px"
-      },
-      {
-        "k": "mslider-inset",
-        "v": "0px"
-      },
-      {
-        "k": "mslider-track",
-        "v": "#e8e8ea"
-      },
-      {
-        "k": "mslider-fill",
-        "v": "#17181c"
-      },
-      {
-        "k": "mslider-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-        "k": "mslider-snap-ease",
-        "v": "cubic-bezier(0.34, 1.45, 0.64, 1)"
-      }
-    ],
-    "specEn": "Release and the thumb flies to the nearest stop",
-    "specZh": "松手后滑块飞向最近的刻度",
-    "source": "Transitions.dev › Essential › Magnetic slider",
-    "url": "https://transitions.dev/detail.html?t=magnetic-slider",
-    "code": "/* Transitions.dev — Magnetic slider */\n\n/*\n  Usage:\n    <div class=\"t-mslider\" role=\"slider\" tabindex=\"0\"\n         aria-valuemin=\"1\" aria-valuemax=\"5\" aria-valuenow=\"3\">\n      <div class=\"t-mslider-track\">\n        <span class=\"t-mslider-dots\"></span>\n        <span class=\"t-mslider-fill\"></span>\n        <span class=\"t-mslider-dots t-mslider-dots--on\"></span>\n      </div>\n      <span class=\"t-mslider-thumb\"></span>\n    </div>\n\n  Two layers move together: the thumb on a translate (--x) and the\n  fill on a clip-path inset (--cut), both written from the same\n  position, so they cannot drift apart.\n\n  While held the slider carries `.is-grabbed`, which drops every\n  transition so the thumb tracks the pointer exactly. On release it\n  carries `.is-snapping` and one spring takes thumb and fill to the\n  nearest stop, overshooting slightly: that overshoot is what makes\n  the stops feel magnetic rather than merely marked.\n\n  `.is-min` collapses the fill at the first stop, otherwise its\n  rounded cap shows to the left of the thumb on an empty track.\n*/\n\n:root {\n  --mslider-snap: 380ms;\n  --mslider-grab: 180ms;\n  --mslider-grab-scale: 1.06;\n  --mslider-h: 32px;\n  --mslider-thumb: 32px;\n  --mslider-inset: 0px;\n  --mslider-track: #e8e8ea;\n  --mslider-fill: #17181c;\n  --mslider-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --mslider-snap-ease: cubic-bezier(0.34, 1.45, 0.64, 1);\n}\n\n.t-mslider {\n  position: relative;\n  height: var(--mslider-h);\n  touch-action: none;\n  cursor: grab;\n}\n.t-mslider:active { cursor: grabbing; }\n.t-mslider-track {\n  position: absolute;\n  inset: 0;\n  border-radius: 999px;\n  background: var(--mslider-track);\n  overflow: hidden;\n}\n/* The fill is a full-width layer the clip path eats into, so the\n   rounded cap survives: animating width would squash it. Only the\n   outer end is rounded, because the cut end sits under the thumb and\n   a radius there shows as a notch when the thumb moves off it. */\n.t-mslider-fill,\n.t-mslider-dots--on {\n  position: absolute;\n  inset: 0;\n  clip-path: inset(0 var(--cut, 50%) 0 0 round 999px 0 0 999px);\n}\n.t-mslider-fill { background: var(--mslider-fill); }\n.t-mslider-thumb {\n  position: absolute;\n  top: 50%;\n  left: var(--mslider-inset);\n  width: var(--mslider-thumb);\n  height: var(--mslider-thumb);\n  border-radius: 50%;\n  background: #fff;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 3px 8px rgba(0, 0, 0, 0.13);\n  transform: translate(var(--x, 0px), -50%) scale(1);\n  transition: transform var(--mslider-grab) var(--mslider-ease);\n}\n/* Held: no transition anywhere, or the thumb lags the finger. */\n.t-mslider.is-grabbed .t-mslider-thumb {\n  transform: translate(var(--x, 0px), -50%) scale(var(--mslider-grab-scale));\n  transition: none;\n}\n.t-mslider.is-grabbed .t-mslider-fill,\n.t-mslider.is-grabbed .t-mslider-dots--on { transition: none; }\n/* Released: thumb and fill run the same spring to the stop. */\n.t-mslider.is-snapping .t-mslider-thumb {\n  transition: transform var(--mslider-snap) var(--mslider-snap-ease);\n}\n.t-mslider.is-snapping .t-mslider-fill,\n.t-mslider.is-snapping .t-mslider-dots--on {\n  transition: clip-path var(--mslider-snap) var(--mslider-snap-ease);\n}\n.t-mslider.is-min .t-mslider-fill,\n.t-mslider.is-min .t-mslider-dots--on {\n  clip-path: inset(0 100% 0 0 round 999px 0 0 999px);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-mslider-thumb,\n  .t-mslider-fill,\n  .t-mslider-dots--on { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.38,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 57
+    "number": 52
   },
   {
     "id": "td-floating-label",
@@ -2593,7 +2333,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 58
+    "number": 53
   },
   {
     "id": "td-chip-add-and-remove",
@@ -2645,7 +2385,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 59
+    "number": 54
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2697,7 +2437,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 60
+    "number": 55
   },
   {
     "id": "td-file-dropzone",
@@ -2757,7 +2497,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 61
+    "number": 56
   },
   {
     "id": "td-rating-stars",
@@ -2825,59 +2565,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 62
-  },
-  {
-    "id": "td-copy-to-clipboard",
-    "origin": "transitions",
-    "cat": "feedback",
-    "en": "Copy to clipboard",
-    "zh": "复制到剪贴板",
-    "goalEn": "Icon swaps to a check, then back",
-    "goalZh": "图标切换为对勾，再切回",
-    "params": [
-      {
-        "k": "copy-dur",
-        "v": "300ms"
-      },
-      {
-        "k": "copy-scale",
-        "v": "0.25"
-      },
-      {
-        "k": "copy-blur",
-        "v": "4px"
-      },
-      {
-        "k": "copy-text",
-        "v": "180ms"
-      },
-      {
-        "k": "copy-tip",
-        "v": "240ms"
-      },
-      {
-        "k": "copy-revert",
-        "v": "1500ms"
-      },
-      {
-        "k": "copy-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      }
-    ],
-    "specEn": "Icon swaps to a check, then back",
-    "specZh": "图标切换为对勾，再切回",
-    "source": "Transitions.dev › Essential › Copy to clipboard",
-    "url": "https://transitions.dev/detail.html?t=copy-to-clipboard",
-    "code": "/* Transitions.dev — Copy to clipboard */\n\n/*\n  Usage:\n    <div class=\"t-copy\" data-state=\"idle\">\n      <code>npx transitions-dev list</code>\n      <button class=\"t-copy-btn\" aria-label=\"Copy command\">\n        <svg class=\"t-copy-icon\"><!-- copy --></svg>\n        <svg class=\"t-copy-check\"><!-- check --></svg>\n      </button>\n      <div class=\"t-copy-tip\" data-state=\"closed\" role=\"status\"><span>Copy</span></div>\n    </div>\n\n  Hover the button and the tooltip opens after a short delay. A click\n  sets data-state=\"copied\" on `.t-copy`: the copy icon blurs and shrinks\n  out while the check blurs and grows in on the same spot. After\n  --copy-revert it goes back to \"idle\" and the icons swap back.\n\n  The tooltip stays open while copied. Its label swaps through a small\n  blur (add `.is-swap` to the span, change the text after --copy-text,\n  remove it) while its width eases to fit: JS measures the new label\n  and writes it to `--tip-w` (text width plus 24px of padding).\n*/\n\n:root {\n  --copy-dur: 300ms;\n  --copy-scale: 0.25;\n  --copy-blur: 4px;\n  --copy-text: 180ms;\n  --copy-tip: 240ms;\n  --copy-revert: 1500ms;\n  --copy-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-copy { position: relative; display: flex; align-items: center; gap: 4px; }\n.t-copy-btn {\n  position: relative;\n  flex: none;\n  width: 32px;\n  height: 32px;\n  border: 0;\n  border-radius: 9px;\n  background: #f4f4f4;\n  color: #5e6073;\n  cursor: pointer;\n  transition: background-color 140ms ease, color 140ms ease;\n}\n.t-copy-btn:hover { background: #f1f1f1; color: #17181c; }\n/* Both icons sit on the same spot and cross-blur. */\n.t-copy-btn svg {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  width: 15px;\n  height: 15px;\n  transform-origin: center;\n  transition:\n    opacity var(--copy-dur) var(--copy-ease),\n    transform var(--copy-dur) var(--copy-ease),\n    filter var(--copy-dur) var(--copy-ease);\n}\n.t-copy-icon,\n.t-copy[data-state=\"copied\"] .t-copy-check {\n  opacity: 1;\n  transform: translate(-50%, -50%) scale(1);\n  filter: blur(0);\n}\n.t-copy-check,\n.t-copy[data-state=\"copied\"] .t-copy-icon {\n  opacity: 0;\n  transform: translate(-50%, -50%) scale(var(--copy-scale));\n  filter: blur(var(--copy-blur));\n}\n\n/* Tooltip: width eases between labels, the label blurs out and in. */\n.t-copy-tip {\n  position: absolute;\n  right: 4px;\n  bottom: calc(100% + 8px);\n  box-sizing: border-box;\n  width: var(--tip-w, auto);\n  height: 32px;\n  padding: 0 12px;\n  border-radius: 40px;\n  display: inline-flex;\n  align-items: center;\n  overflow: hidden;\n  font-size: 12px;\n  white-space: nowrap;\n  pointer-events: none;\n  background: #fff;\n  color: #17181c;\n  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.06);\n  opacity: 0;\n  visibility: hidden;\n  transition:\n    opacity 150ms var(--copy-ease),\n    visibility 0s linear 150ms,\n    width var(--copy-tip) var(--copy-ease);\n}\n.t-copy-tip[data-state=\"open\"] {\n  opacity: 1;\n  visibility: visible;\n  transition:\n    opacity 150ms var(--copy-ease) 50ms,\n    visibility 0s linear 50ms,\n    width var(--copy-tip) var(--copy-ease);\n}\n/* Opened by the click itself: no delay on the confirmation. */\n.t-copy[data-state=\"copied\"] .t-copy-tip[data-state=\"open\"] {\n  transition:\n    opacity 150ms var(--copy-ease),\n    visibility 0s linear,\n    width var(--copy-tip) var(--copy-ease);\n}\n.t-copy-tip span {\n  display: inline-block;\n  transition:\n    opacity var(--copy-text) var(--copy-ease),\n    filter var(--copy-text) var(--copy-ease);\n}\n.t-copy-tip span.is-swap { opacity: 0; filter: blur(2px); }\n\n/* Reduced motion: icons and labels cross-fade, nothing scales or blurs. */\n@media (prefers-reduced-motion: reduce) {\n  .t-copy-btn svg,\n  .t-copy-tip,\n  .t-copy-tip span { transition-property: opacity, visibility !important; }\n  .t-copy-btn svg { transform: translate(-50%, -50%) !important; filter: none !important; }\n  .t-copy-tip span.is-swap { filter: none; }\n}",
-    "video": null,
-    "duration": 1.5,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 63
+    "number": 57
   },
   {
     "id": "td-sidebar-collapse",
@@ -2905,7 +2593,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 64
+    "number": 58
   },
   {
     "id": "td-stepper-progress",
@@ -2933,7 +2621,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 65
+    "number": 59
   },
   {
     "id": "td-thinking-states",
@@ -2993,7 +2681,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 66
+    "number": 60
   },
   {
     "id": "td-reasoning-stream",
@@ -3037,7 +2725,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 67
+    "number": 61
   },
   {
     "id": "td-streaming-text",
@@ -3077,7 +2765,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 68
+    "number": 62
   },
   {
     "id": "td-matrix-dot-loader",
@@ -3117,7 +2805,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 69
+    "number": 63
   },
   {
     "id": "td-gooey-plus-menu",
@@ -3145,7 +2833,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 70
+    "number": 64
   },
   {
     "id": "td-card-stack-hover",
@@ -3173,7 +2861,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 71
+    "number": 65
   },
   {
     "id": "td-avatar-group-hover",
@@ -3221,7 +2909,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 72
+    "number": 66
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -3293,7 +2981,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 73
+    "number": 67
   },
   {
     "id": "td-image-open-tilt",
@@ -3321,7 +3009,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 74
+    "number": 68
   },
   {
     "id": "td-3d-tilt",
@@ -3377,7 +3065,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 75
+    "number": 69
   },
   {
     "id": "td-like-button",
@@ -3433,7 +3121,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 76
+    "number": 70
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -3461,7 +3149,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 77
+    "number": 71
   },
   {
     "id": "td-get-pro-button",
@@ -3489,7 +3177,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 78
+    "number": 72
   },
   {
     "id": "td-number-pop-in",
@@ -3557,7 +3245,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 79
+    "number": 73
   },
   {
     "id": "td-spinning-counter",
@@ -3629,7 +3317,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 80
+    "number": 73
   },
   {
     "id": "td-number-subtle-change",
@@ -3669,7 +3357,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 81
+    "number": 73
   },
   {
     "id": "prop-orbit",
@@ -3719,7 +3407,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "full",
     "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}",
-    "number": 82
+    "number": 74
   },
   {
     "id": "f01",
@@ -3752,62 +3440,8 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 83,
+    "number": 75,
     "poster": "assets/famjoy/F01.jpg"
-  },
-  {
-    "id": "td-error-state-shake",
-    "origin": "transitions",
-    "cat": "feedback",
-    "en": "Error state shake",
-    "zh": "错误抖动",
-    "goalEn": "Cubic-bezier shake on error",
-    "goalZh": "基于 cubic-bezier 的错误抖动",
-    "params": [
-      {
-        "k": "shake-distance",
-        "v": "6px"
-      },
-      {
-        "k": "shake-overshoot",
-        "v": "4px"
-      },
-      {
-        "k": "shake-dur-a",
-        "v": "80ms"
-      },
-      {
-        "k": "shake-dur-b",
-        "v": "60ms"
-      },
-      {
-        "k": "shake-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-        "k": "revert-hold",
-        "v": "3000ms"
-      },
-      {
-        "k": "revert-dur",
-        "v": "280ms"
-      }
-    ],
-    "specEn": "Cubic-bezier shake on error",
-    "specZh": "基于 cubic-bezier 的错误抖动",
-    "source": "Transitions.dev › Essential › Error state shake",
-    "url": "https://transitions.dev/detail.html?t=error-state-shake",
-    "code": "/* Transitions.dev — Error state shake */\n\n/*\n  Usage:\n    <!-- Apply .t-input-wrap to your wrapper, .t-input to the\n         element that should shake (your input field, its\n         bordered wrapper — whatever owns the visible border),\n         and .t-error-msg to the message you want to reveal.\n         Bring your own sizing, padding, border colors, and\n         typography. -->\n    <div class=\"t-input-wrap\">\n      <div class=\"t-input\">\n        <input type=\"text\">\n      </div>\n      <p class=\"t-error-msg\">Please enter a valid email.</p>\n    </div>\n\n  Trigger:\n    - Add `.is-error` to .t-input-wrap and .t-input. Your\n      own border-color rules drive the visible color; this\n      stylesheet only owns the tween.\n    - Restart the shake by removing `.is-shaking` from\n      .t-input, forcing a reflow, then re-adding it.\n    - Optional: after --revert-hold ms, drop both\n      `.is-error` classes so border + message fade back\n      to neutral over --revert-dur.\n\n  Per-segment ease: each keyframe stop carries its own\n  animation-timing-function so each leg follows the Figma\n  cubic-bezier curve independently.\n*/\n\n:root {\n  --shake-distance: 6px;\n  --shake-overshoot: 4px;\n  --shake-dur-a: 80ms;\n  --shake-dur-b: 60ms;\n  --shake-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --revert-hold: 3000ms;\n  --revert-dur: 280ms;\n}\n\n/* Border-color tween. Define your input's default / focused\n   / error border-color in your own component CSS — this rule\n   only owns the interpolation. Use a constant border-width\n   across states so the tween never shifts inner content. */\n.t-input {\n  transition: border-color 150ms ease-out;\n  will-change: transform;\n}\n.t-input.is-error {\n  /* Error border auto-reverts on the hold timer, so the\n     fade-out uses the slower revert duration (matches the\n     message fade). */\n  transition: border-color var(--revert-dur, 280ms) ease-out;\n}\n\n/* Error message reveal. Visibility is delayed by --revert-dur\n   on hide so the message stays painted for the full opacity\n   fade-out. Entering .is-error drops the delay to 0 so the\n   message becomes visible immediately. */\n.t-error-msg {\n  opacity: 0;\n  visibility: hidden;\n  transition:\n    opacity    var(--revert-dur, 280ms) ease-out,\n    visibility 0s linear var(--revert-dur, 280ms);\n}\n.t-input-wrap.is-error .t-error-msg {\n  opacity: 1;\n  visibility: visible;\n  transition:\n    opacity    var(--revert-dur, 280ms) ease-out,\n    visibility 0s linear 0s;\n}\n\n/* Multi-segment keyframe with per-stop easing so each leg\n   of the shake follows its own cubic-bezier independently.\n   %-stops are cumulative durations as a fraction of the\n   total (80, 60, 80, 60 = 280ms): 28.57%, 57.14%, 78.57%,\n   100%. Recompute if any segment duration changes. */\n.t-input.is-shaking {\n  animation: t-input-shake calc(\n      var(--shake-dur-a) * 2 + var(--shake-dur-b) * 2\n    ) linear;\n}\n@keyframes t-input-shake {\n  0%      { transform: translateX(0);                                 animation-timing-function: var(--shake-ease); }\n  28.57%  { transform: translateX(var(--shake-distance));             animation-timing-function: var(--shake-ease); }\n  57.14%  { transform: translateX(calc(var(--shake-distance) * -1)); animation-timing-function: var(--shake-ease); }\n  78.57%  { transform: translateX(var(--shake-overshoot));            animation-timing-function: var(--shake-ease); }\n  100%    { transform: translateX(0); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-input { animation: none !important; transform: none !important; }\n}",
-    "video": "assets/v/shake.mp4",
-    "poster": "assets/c/shake.jpg",
-    "duration": 3,
-    "block": "Essential",
-    "aspect": 2.167259786476868,
-    "focus": "center 32%",
-    "anchor": "center",
-    "pro": false,
-    "number": 83,
-    "videoDuration": 5.5
   },
   {
     "id": "f02",
@@ -3840,7 +3474,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 84,
+    "number": 76,
     "poster": "assets/famjoy/F02.jpg"
   },
   {
@@ -3885,7 +3519,7 @@ window.EFFECTS = [
     "demo": "bubblepop",
     "reuse": "high",
     "anchor": "center",
-    "number": 84
+    "number": 76
   },
   {
     "id": "f03",
@@ -3918,7 +3552,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 85,
+    "number": 77,
     "poster": "assets/famjoy/F03.jpg"
   },
   {
@@ -3963,7 +3597,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 85
+    "number": 77
   },
   {
     "id": "f04",
@@ -4000,7 +3634,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 86,
+    "number": 78,
     "poster": "assets/famjoy/F04.jpg"
   },
   {
@@ -4034,7 +3668,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 87,
+    "number": 79,
     "poster": "assets/famjoy/F05.jpg"
   },
   {
@@ -4068,7 +3702,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 88,
+    "number": 80,
     "poster": "assets/famjoy/F06.jpg"
   },
   {
@@ -4117,7 +3751,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 88
+    "number": 80
   },
   {
     "id": "f07",
@@ -4150,7 +3784,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 89,
+    "number": 81,
     "poster": "assets/famjoy/F07.jpg"
   },
   {
@@ -4188,7 +3822,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 90,
+    "number": 82,
     "poster": "assets/famjoy/F08.jpg"
   },
   {
@@ -4231,7 +3865,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "press",
     "anchor": "bottom",
-    "number": 90,
+    "number": 82,
     "aliases": "弹层菜单 Overlays 菜单展开 Menus 悬浮菜单逐项展开 Staggered floating menu"
   },
   {
@@ -4300,7 +3934,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 90
+    "number": 82
   },
   {
     "id": "f09",
@@ -4333,7 +3967,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 91,
+    "number": 83,
     "poster": "assets/famjoy/F09.jpg"
   },
   {
@@ -4371,7 +4005,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 92,
+    "number": 84,
     "poster": "assets/famjoy/F10.jpg"
   },
   {
@@ -4420,7 +4054,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 92
+    "number": 84
   },
   {
     "id": "hn-tab-underline",
@@ -4460,7 +4094,7 @@ window.EFFECTS = [
     "demo": "tabunderline",
     "reuse": "high",
     "anchor": "center",
-    "number": 92
+    "number": 84
   },
   {
     "id": "f14",
@@ -4493,7 +4127,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 93,
+    "number": 85,
     "poster": "assets/famjoy/F14.jpg"
   },
   {
@@ -4550,7 +4184,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 93
+    "number": 85
   },
   {
     "id": "press",
@@ -4588,7 +4222,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
     "origin": "dingtalk",
     "scene": "control",
-    "number": 94,
+    "number": 86,
     "reuse": "high",
     "aspect": 2.1653333333333333
   },
@@ -4625,7 +4259,7 @@ window.EFFECTS = [
     "reuse": "high",
     "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
     "scene": "control",
-    "number": 94,
+    "number": 86,
     "aspect": 2.1653333333333333
   },
   {
@@ -4664,7 +4298,7 @@ window.EFFECTS = [
     "reuse": "mid",
     "family": "press",
     "anchor": "bottom",
-    "number": 94
+    "number": 86
   },
   {
     "id": "text-swap",
@@ -4698,7 +4332,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
     "origin": "dingtalk",
     "scene": "content",
-    "number": 95,
+    "number": 87,
     "reuse": "high",
     "aspect": 2.171122994652406
   },
@@ -4740,6 +4374,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 95
+    "number": 87
   }
 ];
