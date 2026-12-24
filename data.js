@@ -511,49 +511,6 @@ window.EFFECTS = [
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮加载与成功反馈 Button loading and success"
   },
   {
-    "id": "ic-tab-cross-scale",
-    "origin": "dingtalk",
-    "cat": "switch",
-    "en": "Tab Icon Cross-Scale",
-    "zh": "底栏图标交叉缩放",
-    "goalEn": "selected and unselected tab icons swapping by scaling to zero and back",
-    "goalZh": "底栏图标交叉缩放，依次交接选中态",
-    "params": [
-      {
-        "k": "Out",
-        "v": "Scale 1→0 · 200ms · Standard decelerate [0,0][0,1]"
-      },
-      {
-        "k": "In",
-        "v": "Scale 0→1 · 200ms · same curve"
-      },
-      {
-        "k": "Applies",
-        "v": "selected → unselected, unselected → selected, in parallel"
-      },
-      {
-        "k": "复用",
-        "v": "保持图标容器和点击区域大小不变，避免相邻图标移位。"
-      }
-    ],
-    "specEn": "cross scale 200ms · Standard decelerate",
-    "specZh": "交叉缩放 200ms · Standard decelerate",
-    "source": "交互组件库 › 1 交互库 › 1、导航控件 › tabbar",
-    "code": "old.animate([{transform:'scale(1)'},{transform:'scale(0)'}],{duration:200,easing:'cubic-bezier(0,0,0,1)',fill:'both'});\nnext.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:200,easing:'cubic-bezier(0,0,0,1)',fill:'both'});",
-    "video": "assets/v/ic-tab-cross-scale.mp4",
-    "poster": "assets/c/ic-tab-cross-scale-preview.jpg",
-    "duration": null,
-    "block": "点击图标",
-    "aspect": null,
-    "focus": null,
-    "demo": "tabswitch",
-    "reuse": "high",
-    "family": "stagger",
-    "anchor": "bottom",
-    "number": 13,
-    "aliases": "点击选择 Controls 选中切换 Selection 底栏图标交叉缩放 Tab icon cross-scale"
-  },
-  {
     "id": "ic-skeleton",
     "origin": "dingtalk",
     "cat": "loading",
@@ -588,7 +545,7 @@ window.EFFECTS = [
     "demo": "skeleton",
     "reuse": "high",
     "anchor": "center",
-    "number": 14,
+    "number": 13,
     "aliases": "骨架屏 占位屏 占位加载 skeleton 反馈引导 Feedback 加载进度 Loading 骨架屏渐隐与内容渐显 Skeleton to content fade"
   },
   {
@@ -631,7 +588,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 15
+    "number": 14
   },
   {
     "id": "mg-invite-bounce",
@@ -676,7 +633,7 @@ window.EFFECTS = [
     "demo": "invite",
     "reuse": "mid",
     "anchor": "bottom",
-    "number": 16,
+    "number": 15,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮回弹提示 Button attention bounce"
   },
   {
@@ -714,7 +671,7 @@ window.EFFECTS = [
     "demo": "breathe",
     "reuse": "high",
     "anchor": "bottom",
-    "number": 16
+    "number": 15
   },
   {
     "id": "hc-number-roll",
@@ -751,7 +708,7 @@ window.EFFECTS = [
     "demo": "numroll",
     "reuse": "high",
     "anchor": "center",
-    "number": 17,
+    "number": 16,
     "videoDuration": 5
   },
   {
@@ -802,7 +759,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "full",
     "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}",
-    "number": 18
+    "number": 17
   },
   {
     "id": "f01",
@@ -835,7 +792,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 19,
+    "number": 18,
     "poster": "assets/famjoy/F01.jpg"
   },
   {
@@ -869,7 +826,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 20,
+    "number": 19,
     "poster": "assets/famjoy/F02.jpg"
   },
   {
@@ -914,7 +871,7 @@ window.EFFECTS = [
     "demo": "bubblepop",
     "reuse": "high",
     "anchor": "center",
-    "number": 20
+    "number": 19
   },
   {
     "id": "f03",
@@ -947,7 +904,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 21,
+    "number": 20,
     "poster": "assets/famjoy/F03.jpg"
   },
   {
@@ -985,7 +942,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 21,
+    "number": 20,
     "poster": "assets/famjoy/F04.jpg"
   },
   {
@@ -1019,7 +976,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 22,
+    "number": 21,
     "poster": "assets/famjoy/F05.jpg"
   },
   {
@@ -1053,7 +1010,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 23,
+    "number": 22,
     "poster": "assets/famjoy/F06.jpg"
   },
   {
@@ -1102,7 +1059,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 23
+    "number": 22
   },
   {
     "id": "f07",
@@ -1135,7 +1092,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 24,
+    "number": 23,
     "poster": "assets/famjoy/F07.jpg"
   },
   {
@@ -1173,7 +1130,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 25,
+    "number": 24,
     "poster": "assets/famjoy/F08.jpg"
   },
   {
@@ -1216,7 +1173,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "press",
     "anchor": "bottom",
-    "number": 25,
+    "number": 24,
     "aliases": "弹层菜单 Overlays 菜单展开 Menus 悬浮菜单逐项展开 Staggered floating menu"
   },
   {
@@ -1285,7 +1242,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 25
+    "number": 24
   },
   {
     "id": "f10",
@@ -1322,7 +1279,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 26,
+    "number": 25,
     "poster": "assets/famjoy/F10.jpg"
   },
   {
@@ -1371,7 +1328,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 26
+    "number": 25
   },
   {
     "id": "hn-tab-underline",
@@ -1411,7 +1368,7 @@ window.EFFECTS = [
     "demo": "tabunderline",
     "reuse": "high",
     "anchor": "center",
-    "number": 26
+    "number": 25
   },
   {
     "id": "f14",
@@ -1444,7 +1401,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 27,
+    "number": 26,
     "poster": "assets/famjoy/F14.jpg"
   },
   {
@@ -1501,7 +1458,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 27
+    "number": 26
   },
   {
     "id": "press",
@@ -1539,7 +1496,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
     "origin": "dingtalk",
     "scene": "control",
-    "number": 28,
+    "number": 27,
     "reuse": "high",
     "aspect": 2.1653333333333333
   },
@@ -1576,7 +1533,7 @@ window.EFFECTS = [
     "reuse": "high",
     "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
     "scene": "control",
-    "number": 28,
+    "number": 27,
     "aspect": 2.1653333333333333
   },
   {
@@ -1615,7 +1572,7 @@ window.EFFECTS = [
     "reuse": "mid",
     "family": "press",
     "anchor": "bottom",
-    "number": 28
+    "number": 27
   },
   {
     "id": "text-swap",
@@ -1649,7 +1606,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
     "origin": "dingtalk",
     "scene": "content",
-    "number": 29,
+    "number": 28,
     "reuse": "high",
     "aspect": 2.171122994652406
   },
@@ -1691,7 +1648,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 29
+    "number": 28
   },
   {
     "id": "td-texts-reveal",
@@ -1735,7 +1692,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 30
+    "number": 29
   },
   {
     "id": "l8-photo-deck",
@@ -1776,7 +1733,7 @@ window.EFFECTS = [
     "demo": "deck",
     "reuse": "mid",
     "anchor": "center",
-    "number": 31
+    "number": 30
   },
   {
     "id": "sp-coin-rain",
@@ -1820,7 +1777,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 32
+    "number": 31
   },
   {
     "id": "sp-crown-success",
@@ -1860,7 +1817,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 33
+    "number": 32
   },
   {
     "id": "tc-circle-intro",
@@ -1904,7 +1861,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 34
+    "number": 33
   },
   {
     "id": "tc-course-carousel",
@@ -1952,7 +1909,7 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 35
+    "number": 34
   },
   {
     "id": "sx-price-shine",
@@ -1992,7 +1949,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 36
+    "number": 35
   },
   {
     "id": "rd-record-swap",
@@ -2032,7 +1989,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 37
+    "number": 36
   },
   {
     "id": "sx-dialog-collapse",
@@ -2072,7 +2029,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 38
+    "number": 37
   },
   {
     "id": "hn-text-carousel-blur",
@@ -2124,7 +2081,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 39
+    "number": 38
   },
   {
     "id": "gm-grid-unlock",
@@ -2164,7 +2121,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 40
+    "number": 39
   },
   {
     "id": "l8-ecg",
@@ -2200,7 +2157,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 41
+    "number": 40
   },
   {
     "id": "l8-waveform",
@@ -2240,7 +2197,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 42
+    "number": 41
   },
   {
     "id": "nu-send-morph",
@@ -2284,7 +2241,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 43
+    "number": 42
   },
   {
     "id": "nu-btn-shine",
@@ -2320,7 +2277,7 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 44
+    "number": 43
   },
   {
     "id": "nm-guide-cards",
@@ -2368,7 +2325,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 45
+    "number": 44
   },
   {
     "id": "td-card-resize",
@@ -2400,7 +2357,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 46
+    "number": 45
   },
   {
     "id": "td-notification-badge",
@@ -2468,7 +2425,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 47
+    "number": 46
   },
   {
     "id": "td-organic-shimmer",
@@ -2496,7 +2453,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 48
+    "number": 47
   },
   {
     "id": "td-shimmer-text",
@@ -2540,7 +2497,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 49
+    "number": 48
   },
   {
     "id": "td-accordion",
@@ -2580,7 +2537,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 50
+    "number": 49
   },
   {
     "id": "td-learn-more-hover",
@@ -2624,7 +2581,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 51
+    "number": 50
   },
   {
     "id": "td-banner-stacking",
@@ -2696,7 +2653,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 52
+    "number": 51
   },
   {
     "id": "td-image-generation-placeholder",
@@ -2724,7 +2681,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 53
+    "number": 52
   },
   {
     "id": "td-to-do-reorder",
@@ -2780,7 +2737,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 54
+    "number": 53
   },
   {
     "id": "td-floating-label",
@@ -2832,7 +2789,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 55
+    "number": 54
   },
   {
     "id": "td-chip-add-and-remove",
@@ -2884,7 +2841,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 56
+    "number": 55
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2936,7 +2893,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 57
+    "number": 56
   },
   {
     "id": "td-file-dropzone",
@@ -2996,7 +2953,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 58
+    "number": 57
   },
   {
     "id": "td-rating-stars",
@@ -3064,7 +3021,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 59
+    "number": 58
   },
   {
     "id": "td-sidebar-collapse",
@@ -3092,7 +3049,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 60
+    "number": 59
   },
   {
     "id": "td-stepper-progress",
@@ -3120,7 +3077,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 61
+    "number": 60
   },
   {
     "id": "td-thinking-states",
@@ -3180,7 +3137,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 62
+    "number": 61
   },
   {
     "id": "td-reasoning-stream",
@@ -3224,7 +3181,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 63
+    "number": 62
   },
   {
     "id": "td-streaming-text",
@@ -3264,7 +3221,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
+    "number": 63
   },
   {
     "id": "td-matrix-dot-loader",
@@ -3304,7 +3261,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 65
+    "number": 64
   },
   {
     "id": "td-gooey-plus-menu",
@@ -3332,7 +3289,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 66
+    "number": 65
   },
   {
     "id": "td-card-stack-hover",
@@ -3360,7 +3317,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 67
+    "number": 66
   },
   {
     "id": "td-avatar-group-hover",
@@ -3408,7 +3365,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 68
+    "number": 67
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -3480,7 +3437,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 69
+    "number": 68
   },
   {
     "id": "td-image-open-tilt",
@@ -3508,7 +3465,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 70
+    "number": 69
   },
   {
     "id": "td-3d-tilt",
@@ -3564,7 +3521,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 71
+    "number": 70
   },
   {
     "id": "td-like-button",
@@ -3620,7 +3577,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 72
+    "number": 71
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -3648,7 +3605,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 73
+    "number": 72
   },
   {
     "id": "td-get-pro-button",
@@ -3676,7 +3633,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 74
+    "number": 73
   },
   {
     "id": "td-number-pop-in",
@@ -3744,7 +3701,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 75
+    "number": 74
   },
   {
     "id": "td-spinning-counter",
@@ -3816,7 +3773,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 75
+    "number": 74
   },
   {
     "id": "td-number-subtle-change",
@@ -3856,7 +3813,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 75
+    "number": 74
   },
   {
     "id": "td-panel-reveal",
@@ -3900,6 +3857,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 76
+    "number": 75
   }
 ];
