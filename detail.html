@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leona Motion Kit — Effect</title>
+<link rel="stylesheet" href="app.css?v=groups-105-star">
+<link rel="stylesheet" href="scenes.css?v=groups-105-star">
+<link rel="stylesheet" href="famjoy.css?v=groups-105-star">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="index.html"><i></i><span data-i18n="brand">Motion Kit</span><span>Leona</span></a>
+    <nav class="topnav">
+      <a href="index.html" data-i18n="navIndex">Index</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="modes">
+      <button type="button" data-mode-btn="video" data-i18n="modeVideo">Video</button>
+      <button type="button" data-mode-btn="motion" data-i18n="modeMotion">Motion</button>
+    </div>
+    <div class="lang">
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="detail">
+    <div class="player">
+      <video id="video" muted playsinline autoplay></video>
+      <div class="vempty" id="vempty" hidden><span>暂无视频 · No video in this annotation</span></div>
+      <div class="pv-lg" id="pv" hidden></div>
+      <button class="replay" id="replay" type="button" hidden data-i18n="replay">Replay</button>
+      <div class="ctrl" id="ctrl"></div>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+</main>
+
+<footer class="site wrap" id="about">
+  <span data-i18n="footL"></span>
+  <span data-i18n="footR"></span>
+</footer>
+
+<script src="data.js?v=groups-105-star"></script>
+<script src="catalog.js?v=groups-105-star"></script>
+<script src="i18n.js?v=groups-105-star"></script>
+<script src="scenes.js?v=groups-105-star"></script>
+<script src="famjoy.js?v=groups-105-star"></script>
+<script src="motion.js?v=groups-105-star"></script>
+<script src="dingtalk-demos.js?v=groups-105-star"></script>
+<script src="transitions.js?v=groups-105-star"></script>
+<script src="prop-orbit.js?v=groups-105-star"></script>
+<script src="preview.js?v=groups-105-star"></script>
+<script>
+(function () {
+  const t = LMK.t;
+  const params = new URLSearchParams(location.search);
+  const fx = params.get('fx') || EFFECTS[0].id;
+  const e=EFFECTS.find(x=>x.id===fx);
+  const {entries}=Catalog;
+  const group=Catalog.variants(e);
+  const i=entries.indexOf(group[0]);
+
+  if (!e) {
+    document.getElementById('main').innerHTML = '<p style="padding:80px 0;color:#6b6b66">' + t('notFound') + '</p>';
+    return;
+  }
+
+  const video = document.getElementById('video');
+  const pv = document.getElementById('pv');
+  const replay = document.getElementById('replay');
+  let mode = ['motion','video'].includes(params.get('mode')) ? params.get('mode') : localStorage.getItem('lmk-mode') || 'video';
+  let failed=false;
+  const useVideo=()=>mode==='video' && !!e.video && !failed;
+  let tempo = parseFloat(localStorage.getItem('__tempo') || '1') || 1;
+  const ctrl = document.getElementById('ctrl');
+
+  function reRender() {
+    inst = Preview.mount(e,pv,true,tempo);
+    if(e.origin==='transitions'||e.id==='prop-orbit') { applyTempo(); return; }
+    requestAnimationFrame(applyTempo);
+    scheduleMotionLoop();
+  }
+
+  function scheduleMotionLoop() {
+    clearTimeout(loopTimer);
+    const t0 = performance.now();
+    const minMs = Preview.minDuration(e)/(e.id==='counter'?tempo:1);
+    const tick = () => {
+      if (pv.hidden) return;
+      if (performance.now() - t0 < minMs || allAnims(pv).some((a) => a.playState === 'running')) {
+        loopTimer = setTimeout(tick, 200);
+        return;
+      }
+      loopTimer = setTimeout(() => {
+        if (pv.hidden) return;
+        reRender();
+      }, Preview.gap(e));
+    };
+    loopTimer = setTimeout(tick, 220);
+  }
+
+  const allAnims=Preview.animations;
+  function applyTempo() {
+    document.querySelectorAll('[data-tempo]').forEach((b) => b.setAttribute('aria-pressed', String(parseFloat(b.dataset.tempo) === tempo)));
+    if (video) video.playbackRate = tempo;
+    if (pv && !pv.hidden) allAnims(pv).forEach((a) => { try { a.playbackRate = tempo; } catch (e) {} });
+  }
+  let inst = null;
+  let loopTimer = 0;
+  let vGapTimer = 0;
+
+  function fallback() {
+    if (!useVideo()) return;
+    failed=true;
+    applyMode();
+  }
+  video.addEventListener('error',fallback);
+  if (e.poster) video.poster=e.poster;
+  video.addEventListener('click', () => { if (video.paused) video.play(); else video.pause(); });
+
+  // 视频播完停 1s 再从头播
+  video.addEventListener('ended', () => {
+    clearTimeout(vGapTimer);
+    vGapTimer = setTimeout(() => {
+      if (mode !== 'video' || video.hidden || !video.getAttribute('src')) return;
+      try { video.currentTime = 0; } catch (err) {}
+      video.play().catch(() => {});
+    }, 1000);
+  });
+
+  function applyMode() {
+    clearTimeout(loopTimer);
+    clearTimeout(vGapTimer);
+    const durationLabel=document.getElementById('mediaDuration');
+    if(durationLabel) durationLabel.textContent=dur(e);
+    document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode));
+    });
+    if (useVideo()) {
+      Preview.dispose(pv);
+      pv.hidden = replay.hidden = true;
+      video.hidden = false;
+      if (!video.hasAttribute('src')) video.src=e.video;
+      if (video.ended) video.currentTime=0;
+      video.play().catch(err=>{if(err.name!=='AbortError')fallback()});
+    } else {
+      video.pause();
+      video.hidden = true;
+      pv.hidden = false;
+      replay.hidden = false;
+      reRender();
+    }
+  }
+
+  replay.addEventListener('click', () => {
+    if (!pv.hidden) reRender();
+  });
+
+  document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      mode = b.dataset.modeBtn;
+      document.querySelectorAll('.variant-picker a').forEach(a=>{
+        const url=new URL(a.href);url.searchParams.set('mode',mode);a.href=url.href;
+      });
+      localStorage.setItem('lmk-mode', mode);
+      applyMode();
+    });
+  });
+
+  function label(x) { return LMK.isZh() ? x.zh : x.en; }
+  function goal(x) { return LMK.isZh() ? x.goalZh : x.goalEn; }
+  function dur(x) { const seconds=mode==='video' && x.videoDuration || x.duration; return seconds ? seconds.toFixed(1) + 's' : '—'; }
+
+  function buildCtrl() {
+    const tempos = [[0.5, '0.5×'], [1, '1×'], [1.5, '1.5×'], [2, '2×']];
+    ctrl.innerHTML =
+      '<span class="ctrl-l">Tempo</span>' +
+      tempos.map(([v, t]) => '<button type="button" class="chip" data-tempo="' + v + '" aria-pressed="' + (v === tempo) + '">' + t + '</button>').join('');
+    ctrl.querySelectorAll('[data-tempo]').forEach((b) => {
+      b.addEventListener('click', () => {
+        tempo = parseFloat(b.dataset.tempo);
+        localStorage.setItem('__tempo', String(tempo));
+        ctrl.querySelectorAll('[data-tempo]').forEach((x) => { const on = Math.abs(parseFloat(x.dataset.tempo) - tempo) < 0.01; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+        if (!pv.hidden) reRender(); else applyTempo();
+      });
+    });
+  }
+
+  function render() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+
+    const prev = entries[(i - 1 + entries.length) % entries.length];
+    const next = entries[(i + 1) % entries.length];
+    const prompt = LMK.promptFor(e, { index: e.number, id: e.id });
+    const relatives = e.family?EFFECTS.filter(x=>x.family===e.family && x!==e).slice(0,5):[];
+    const rows = e.params.map((p) => '<tr><td>' + LMK.paramLabel(p.k) + '</td><td>' + p.v + '</td></tr>').join('');
+
+    buildCtrl();
+    if(e.id==='prop-orbit') ctrl.insertAdjacentHTML('beforeend','<span class="replica">'+(LMK.isZh()?'动效模式下连点爱心':'Tap the heart in Motion')+'</span>');
+    if (e.origin==='transitions') {
+      const drag=/slider|carousel|drag-drop|reorder|file-dropzone/.test(e.id);
+      const hint=drag?['拖动试试','Drag to try']:e.id.endsWith('3d-tilt')?['移动指针','Move pointer']:['点击演示','Click to try'];
+      ctrl.insertAdjacentHTML('beforeend','<span class="replica">'+hint[LMK.isZh()?0:1]+'</span>');
+    }
+    if (e.pro) ctrl.insertAdjacentHTML('beforeend','<span class="replica">'+Preview.flag(e)+'</span>');
+    document.getElementById('info').innerHTML =
+      '<a class="back" href="index.html">← <span>' + t('back') + '</span></a>' +
+      '<div class="dnum">' + Catalog.numberHTML(e,LMK.isZh()) + ' · ' + LMK.catName(Catalog.category(e)) + '</div>' +
+      '<h1 class="dtitle">' + Catalog.title(e,LMK.isZh()) + '</h1>' +
+      '<p class="dgoal">' + goal(e) + '</p>' +
+      (group.length>1 ? '<div class="variant-picker">'+group.map(x=>
+        '<a href="detail.html?fx='+encodeURIComponent(x.id)+'&amp;mode='+mode+'"'+
+        (x===e?' aria-current="page"':'')+'>'+Catalog.title(x,LMK.isZh())+'</a>'
+      ).join('')+'</div>' : '') +
+      (relatives.length
+        ? '<div class="fam">' + t('sameFamily') + relatives
+            .map((x) => '<a href="detail.html?fx=' + encodeURIComponent(x.id) + '">' + label(x) + '</a>').join('') + '</div>'
+        : '') +
+      '<div class="dmeta">' +
+        '<div><span>' + t('source') + '</span><b>' + (e.url ? '<a href="' + e.url + '" target="_blank" rel="noopener">' + e.source + '</a>' : e.source) + '</b></div>' +
+        '<div><span>' + t('duration') + '</span><b id="mediaDuration">' + dur(e) + '</b></div>' +
+        '<div><span>' + t('block') + '</span><b>' + (e.block || '—') + '</b></div>' +
+        (e.origin === 'dingtalk' ? '<div><span>Source system</span><b>钉钉文档</b></div><div><span>Reuse</span><b>' + t('reuse' + e.reuse[0].toUpperCase() + e.reuse.slice(1)) + '</b></div>' : '') +
+      '</div>' +
+      '<div class="sec-label">' + t('params') + '</div>' +
+      '<table class="params">' + rows + '</table>' +
+      '<div class="sec-label">' + t('prompt') + '</div>' +
+      '<p class="hint">' + t('promptHint') + '</p>' +
+      '<div class="prompt" id="prompt"></div>' +
+      '<div class="prompt-actions">' +
+        '<button class="copy" id="copyPrompt" type="button">' + t('copyPrompt') + '</button>' +
+        '<button class="copy" id="copyParams" type="button">' + t('copyParams') + '</button>' +
+      '</div>' +
+      '<div class="sec-label">' + t('code') + '</div>' +
+      '<pre class="code" id="code"></pre>' +
+      '<div class="prompt-actions"><button class="copy" id="copyCode" type="button">' + t('copyCode') + '</button></div>' +
+      '<div class="pager">' +
+        '<a href="detail.html?fx=' + prev.id + '">← ' + t('prev') + '<b>' + label(prev) + '</b></a>' +
+        '<a href="detail.html?fx=' + next.id + '" style="text-align:right">' + t('next') + ' →<b>' + label(next) + '</b></a>' +
+      '</div>';
+
+    document.getElementById('prompt').textContent = prompt;
+    document.getElementById('code').textContent = e.code;
+    document.getElementById('copyPrompt').addEventListener('click', (ev) => LMK.copy(prompt, ev.currentTarget, t('copied')));
+    document.getElementById('copyParams').addEventListener('click', (ev) =>
+      LMK.copy(e.params.map((p) => LMK.paramLabel(p.k) + ': ' + p.v).join('\n'), ev.currentTarget, t('copied')));
+    document.getElementById('copyCode').addEventListener('click', (ev) => LMK.copy(e.code, ev.currentTarget, t('copied')));
+
+    document.title = label(e) + ' — Leona Motion Kit';
+  }
+
+  LMK.mountToggle();
+  LMK.onChange(()=>{render();if(!pv.hidden && (Scenes.scenes[e.id] || e.demo==="inputoverflow"))reRender()});
+  render();
+  applyMode();
+})();
+</script>
+</body>
+</html>

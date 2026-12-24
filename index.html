@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leona Motion Kit</title>
+<link rel="stylesheet" href="app.css?v=groups-105-star">
+<link rel="stylesheet" href="scenes.css?v=groups-105-star">
+<link rel="stylesheet" href="famjoy.css?v=groups-105-star">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="index.html"><i></i><span data-i18n="brand">Motion Kit</span><span>Leona</span></a>
+    <nav class="topnav">
+      <a href="index.html" data-i18n="navIndex">Index</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+    </nav>
+    <div class="modes">
+      <button type="button" data-mode-btn="video" data-i18n="modeVideo">Video</button>
+      <button type="button" data-mode-btn="motion" data-i18n="modeMotion">Motion</button>
+    </div>
+    <div class="lang">
+      <button type="button" data-lang-btn="en">EN</button>
+      <button type="button" data-lang-btn="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker" data-i18n="kicker"></p>
+    <h1><span data-i18n="heroA"></span><span class="h1b" data-i18n="heroB"></span></h1>
+    <p class="lede" data-i18n="lede"></p>
+
+    <form class="cmd" id="cmd" role="search" autocomplete="off">
+      <span class="cmd-glow" aria-hidden="true"></span>
+      <div class="cmd-box">
+        <input class="cmd-input" id="q" type="search" spellcheck="false" autocomplete="off" aria-label="Search effects">
+        <div class="cmd-row">
+          <div class="cmd-left">
+            <button class="cmd-ic" id="cmdPlus" type="button" aria-label="Clear search">+</button>
+            <select class="cmd-pill" id="cmdCat" aria-label="Category"></select>
+          </div>
+          <div class="cmd-right">
+            <select class="cmd-pill" id="cmdMode" aria-label="Preview mode"></select>
+            <button class="cmd-go" id="cmdGo" type="submit" aria-label="Search">
+              <svg viewBox="0 0 14 14" width="14" height="14" fill="none" aria-hidden="true"><path d="M7 12V2M2.6 6.2 7 1.8l4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="hero-below">
+      <button class="hero-cta" id="ctaBrowse" type="button"><span data-i18n="ctaBrowse"></span></button>
+      <div class="stats">
+        <div class="stat"><b></b><span data-i18n="sEffects"></span></div>
+        <div class="stat"><b></b><span data-i18n="sComponents"></span></div>
+        <div class="stat"><b></b><span data-i18n="sFlows"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+  </div>
+
+  <section class="wrap">
+    <div class="resultbar" id="resultbar" hidden>
+      <span id="resultInfo"></span>
+      <button type="button" id="resultClear"></button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="morewrap" id="morewrap"></div>
+  </section>
+</main>
+
+<button class="totop" id="totop" type="button" aria-label="back to top">↑</button>
+
+<footer class="site wrap" id="about">
+  <span data-i18n="footL"></span>
+  <span data-i18n="footR"></span>
+</footer>
+
+<script src="data.js?v=groups-105-star"></script>
+<script src="catalog.js?v=groups-105-star"></script>
+<script src="i18n.js?v=groups-105-star"></script>
+<script src="scenes.js?v=groups-105-star"></script>
+<script src="famjoy.js?v=groups-105-star"></script>
+<script src="motion.js?v=groups-105-star"></script>
+<script src="dingtalk-demos.js?v=groups-105-star"></script>
+<script src="transitions.js?v=groups-105-star"></script>
+<script src="prop-orbit.js?v=groups-105-star"></script>
+<script src="preview.js?v=groups-105-star"></script>
+<script>
+(function () {
+  const t = LMK.t;
+  const { entries, category }=Catalog;
+  const CATS = [
+    ['all', 'fAll'], ['overlay', 'fOverlay'], ['button', 'fButton'], ['feedback', 'fFeedback'],
+    ['list', 'fList'], ['card', 'fCard'], ['switch', 'fSwitch'], ['page', 'fPage'], ['guide', 'fGuide'], ['data', 'fData'],
+    ['celebration', 'fCelebration'], ['text', 'fText'], ['loading', 'fLoading'], ['loop', 'fLoop'], ['flow', 'fFlow']
+  ];
+  const PLAY = '<svg viewBox="0 0 12 12" fill="none"><path d="M2 1l9 5-9 5V1z" fill="#0e0e10"/></svg>';
+
+  let active = 'all';
+  let mode = localStorage.getItem('lmk-mode') || 'video';
+  let query = new URLSearchParams(location.search).get('q') || '';
+  let observer = null;
+  let list = [];
+  let shown = 0;
+  const grid = document.getElementById('grid');
+  const filters = document.getElementById('filters');
+  const morewrap = document.getElementById('morewrap');
+  const qEl = document.getElementById('q');
+  const cmdPlus = document.getElementById('cmdPlus');
+  const cmdCat = document.getElementById('cmdCat');
+  const cmdMode = document.getElementById('cmdMode');
+  const cmdForm = document.getElementById('cmd');
+  const resultbar = document.getElementById('resultbar');
+  const resultInfo = document.getElementById('resultInfo');
+  const resultClear = document.getElementById('resultClear');
+  const ctaBrowse = document.getElementById('ctaBrowse');
+
+  const label = (e) => (LMK.isZh() ? e.zh : e.en);
+  const spec = (e) => (LMK.isZh() ? e.specZh : e.specEn);
+  const dur = e => {const seconds=mode==='video' && e.videoDuration || e.duration;return seconds?seconds.toFixed(1)+'s':''};
+  const catLabel = (c) => t(CATS.find((x) => x[0] === c)[1]);
+
+  function buildFilters() {
+    filters.innerHTML = '';
+    CATS.forEach(([key, str]) => {
+      const n = key === 'all' ? entries.length : entries.filter(e => category(e) === key).length;
+      if (!n && key !== 'flow') return;
+      const b = document.createElement('button');
+      b.className = 'filter';
+      b.type = 'button';
+      b.innerHTML = '<span>' + t(str) + '</span><b>' + n + '</b>';
+      b.setAttribute('aria-pressed', String(active === key));
+      b.addEventListener('click', () => { active = key; buildFilters(); buildCmd(); buildGrid(); });
+      filters.appendChild(b);
+    });
+  }
+
+  function liveHTML(e) {
+    return '<div class="pv" data-fx="'+e.id+'" aria-hidden="true"></div>' +
+      (e.pro ? '<span class="replica">'+Preview.flag(e)+'</span>' : '');
+  }
+  function mediaHTML(e) {
+    if (mode !== 'video' || !e.video) return liveHTML(e);
+    return '<div class="shot"><video muted playsinline preload="none" data-fx="'+e.id+'" style="object-position:'+
+      (e.focus || 'center 32%')+'" '+(e.poster?'poster="'+e.poster+'" ':'')+'data-src="'+e.video+'"></video></div>';
+  }
+
+  function restoreScroll(y) {
+    if (!y) return;
+    requestAnimationFrame(() => {
+      const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo(0, Math.min(y, max));
+    });
+  }
+
+  function buildGrid() {
+    if (observer) { observer.disconnect(); observer = null; }
+    // 重建前记住滚动位置：清空 grid 会让页面瞬间变矮，浏览器会把 scrollY 夹回顶部
+    const keepY = Math.round(window.scrollY || document.documentElement.scrollTop || 0);
+    const term=query.trim().toLowerCase();
+    const exact=EFFECTS.find(e=>e.id===term || (/^\d+$/.test(term) && e.number===Number(term)));
+    if(term){
+      list=entries.map(root=>Catalog.variants(root).find(e=>(active==='all'||category(e)===active) &&
+        (term==='本地多出' ? Catalog.isExtra(e) : exact ? e===exact : matches(e)))).filter(Boolean);
+    }else{
+      list=entries.filter(e=>active==='all'||category(e)===active);
+    }
+    shown = 0;
+    grid.querySelectorAll('.pv').forEach(Preview.dispose);
+    grid.innerHTML = '';
+    if (!list.length) {
+      const emptyFlow = active==='flow' && !entries.some(e=>category(e)==='flow');
+      grid.innerHTML = '<div class="noresults"><b>' + t(emptyFlow?'emptyFlow':'noResults') + '</b><span>' + t(emptyFlow?'flowHint':'noResultsHint') + '</span></div>';
+      morewrap.replaceChildren();
+      updateResultbar();
+      restoreScroll(keepY);
+      return;
+    }
+    renderNext();
+    updateResultbar();
+    restoreScroll(keepY);
+  }
+
+  const HAY = new Map();
+  function hay(e) {
+    if (HAY.has(e.id)) return HAY.get(e.id);
+    const parts = [e.aliases, Catalog.title(e,true),Catalog.title(e,false),e.id, e.en, e.zh, e.goalEn, e.goalZh, e.specEn, e.specZh, e.source, e.block || ''];
+    (e.params || []).forEach((p) => parts.push(p.k + ' ' + p.v));
+    parts.push((e.code || '').slice(0, 4000));
+    const s = parts.join(' ').toLowerCase();
+    HAY.set(e.id, s);
+    return s;
+  }
+  function matches(e) {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    const h = hay(e);
+    return q.split(/\s+/).every((tok) => h.indexOf(tok) >= 0);
+  }
+  function updateResultbar() {
+    if (!resultbar) return;
+    const hasQuery = !!query.trim();
+    const hasCat = active !== 'all';
+    if (!hasQuery && !hasCat) { resultbar.hidden = true; return; }
+    resultbar.hidden = false;
+    const zh = LMK.isZh();
+    const n = list.length;
+    const cat = hasCat ? catLabel(active) : '';
+    resultInfo.innerHTML = (zh ? '找到 <b>' + n + '</b> 个效果' : '<b>' + n + '</b> ' + (n === 1 ? 'effect' : 'effects')) +
+      (hasQuery ? (zh ? ' · 搜索「' + query.trim().replace(/</g, '&lt;') + '」' : ' · “' + query.trim().replace(/</g, '&lt;') + '”') : '') +
+      (hasCat ? (zh ? ' · ' + cat : ' · ' + cat) : '');
+    resultClear.textContent = t('clearFilters');
+  }
+
+  function buildCmd() {
+    if (!qEl) return;
+    qEl.placeholder = t('searchPh');
+    qEl.setAttribute('aria-label', t('searchGo') + ' — ' + t('searchPh'));
+    qEl.value = query;
+    cmdPlus.textContent = query ? '×' : '+';
+    cmdPlus.setAttribute('aria-label', query ? t('clearSearch') : t('searchGo'));
+    cmdPlus.classList.toggle('on', !!query);
+    cmdCat.innerHTML = '<option value="all">' + t('allCat') + '</option>' +
+      CATS.filter((c) => c[0] !== 'all').map((c) => '<option value="' + c[0] + '">' + t(c[1]) + '</option>').join('');
+    cmdCat.value = active;
+    cmdMode.innerHTML = '<option value="video">' + t('modeVideo') + '</option><option value="motion">' + t('modeMotion') + '</option>';
+    cmdMode.value = mode;
+  }
+
+  function cardEl(e) {
+    const numbers=Catalog.numberHTML(e,LMK.isZh());
+    const name=Catalog.title(e,LMK.isZh());
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = 'detail.html?fx=' + encodeURIComponent(e.id);
+    a.innerHTML =
+      '<div class="media">' + mediaHTML(e) +
+        '<span class="idx">' + numbers + '</span>' +
+        (dur(e)?'<span class="dur">' + dur(e) + '</span>':'') +
+        '<span class="playdot">' + PLAY + '</span>' + (category(e) === 'loop' ? '<span class="loopbadge">⟳</span>' : '') +
+      '</div>' +
+      '<h3><span>' + name + '</span>' + (e.origin === 'dingtalk' ? '<em class="reuse r-' + e.reuse + '">' + t('reuse' + e.reuse[0].toUpperCase() + e.reuse.slice(1)) + '</em>' : '') + '</h3>' +
+      '<p class="spec">' + spec(e) + '</p>' +
+      '<div class="meta"><span>' + catLabel(category(e)) + '</span><span>' +
+        (e.origin === 'dingtalk' ? '钉钉 · DingTalk' : e.source.split(' › ')[0]) + '</span></div>';
+    return a;
+  }
+
+  function renderNext() {
+    const o = ensureObserver();
+    const end = list.length;
+    for (let k = shown; k < end; k++) {
+      const el = cardEl(list[k]);
+      grid.appendChild(el);
+      o.observe(el);
+    }
+    shown = end;
+    updateMore();
+  }
+
+  function updateMore() {
+    if (!morewrap) return;
+    // 全部展示：不再分页，一直往下滑即可
+    morewrap.innerHTML = '<p class="morenote">' + t('allShown').replace(String(entries.length),String(list.length)) + '</p>';
+  }
+
+  function fallback(v) {
+    if (!v.isConnected || !v.hasAttribute('src')) return;
+    const e = EFFECTS.find(item=>item.id===v.dataset.fx);
+    const shot=v.closest('.shot');
+    const card=shot.closest('.card');
+    shot.outerHTML=liveHTML(e);
+    if (card.dataset.visible==='1') Preview.start(card.querySelector('.pv'));
+  }
+  function ensureObserver() {
+    if (observer) return observer;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    observer = new IntersectionObserver(entries=>{
+      for (const en of entries) {
+        const card=en.target;
+        const active=en.isIntersecting && card.isConnected;
+        card.dataset.visible=active?'1':'0';
+        const pv=card.querySelector('.pv');
+        if (pv) {
+          if (active) Preview.start(pv);
+          else Preview.dispose(pv);
+          continue;
+        }
+        const v=card.querySelector('video');
+        if (!v) continue;
+        clearTimeout(v._restartTimer);
+        if (active) {
+          if (reduce && v.poster) continue;
+          v.onerror=()=>fallback(v);
+          v.src=v.dataset.src;
+          if(!reduce) v.play().catch(err=>{if(err.name!=='AbortError')fallback(v)});
+        } else if(v.hasAttribute('src')) {
+          v.onerror=null; v.pause(); v.removeAttribute('src'); v.load();
+        }
+      }
+    },{rootMargin:'80px 0px'});
+    return observer;
+  }
+
+  // 视频卡片：播完停 1s 再从头播（不再用原生 loop 的零间隔连播）
+  grid.addEventListener('ended', (ev) => {
+    const v = ev.target;
+    if (!v || v.tagName !== 'VIDEO') return;
+    clearTimeout(v._restartTimer);
+    v._restartTimer = setTimeout(() => {
+      if (!v.isConnected || !v.getAttribute('src')) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try { v.currentTime = 0; } catch (e) {}
+      v.play().catch(() => {});
+    }, 1000);
+  }, true);
+
+  function renderText() {
+    document.title='Leona Motion Kit — '+t('ctaBrowse');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode));
+    });
+    buildCmd();
+  }
+
+  function renderAll() {
+    renderText();
+    buildFilters();
+    buildGrid();
+  }
+
+  document.querySelectorAll('[data-mode-btn]').forEach((b) => {
+    b.addEventListener('click', () => {
+      mode = b.dataset.modeBtn;
+      localStorage.setItem('lmk-mode', mode);
+      renderText();
+      buildGrid();
+    });
+  });
+
+  // search / command bar
+  if (qEl) {
+    let qTimer = 0;
+    qEl.addEventListener('input', () => {
+      query = qEl.value;
+      cmdPlus.textContent = query ? '×' : '+';
+      cmdPlus.classList.toggle('on', !!query);
+      clearTimeout(qTimer);
+      qTimer = setTimeout(buildGrid, 90);
+    });
+    cmdForm.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      buildGrid();
+      filters.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    cmdPlus.addEventListener('click', () => {
+      if (query) { query = ''; buildCmd(); buildGrid(); }
+      qEl.focus();
+    });
+    cmdCat.addEventListener('change', () => { active = cmdCat.value; buildFilters(); buildGrid(); });
+    cmdMode.addEventListener('change', () => {
+      mode = cmdMode.value;
+      localStorage.setItem('lmk-mode', mode);
+      renderText();
+      buildGrid();
+    });
+    resultClear.addEventListener('click', () => {
+      query = ''; active = 'all';
+      buildCmd(); buildFilters(); buildGrid();
+      qEl.focus();
+    });
+    ctaBrowse.addEventListener('click', (ev) => {
+      query = ''; active = 'all';
+      buildCmd(); buildFilters(); buildGrid();
+      filters.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (ev.detail) ctaBrowse.blur();
+    });
+  }
+
+  LMK.mountToggle();
+  LMK.onChange(renderAll);
+  renderAll();
+
+  const totop = document.getElementById('totop');
+  if (totop) {
+    const onScroll = () => totop.classList.toggle('on', (window.scrollY || document.documentElement.scrollTop || 0) > 600);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    totop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+  (function __stats(){
+    const b=[...document.querySelectorAll('.stat b')];
+    if(b.length>=3){
+      b[0].textContent = entries.length;
+      b[1].textContent = entries.filter(e=>category(e)!=='flow').length;
+      b[2].textContent = entries.filter(e=>category(e)==='flow').length;
+    }
+  })();
+
+  // 记住滚动位置：刷新 / 重新加载后回到原处，而不是被丢回顶部
+  const SKEY = 'lmk-scroll';
+  let saveTimer = 0;
+  window.addEventListener('scroll', () => {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = 0;
+      try { sessionStorage.setItem(SKEY, String(Math.round(window.scrollY || document.documentElement.scrollTop || 0))); } catch (e) {}
+    }, 120);
+  }, { passive: true });
+  try {
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && (nav.type === 'reload' || nav.type === 'back_forward')) {
+      const y = parseInt(sessionStorage.getItem(SKEY) || '0', 10);
+      if (y > 0) {
+        const go = () => window.scrollTo(0, y);
+        requestAnimationFrame(() => requestAnimationFrame(go));
+        window.addEventListener('load', () => setTimeout(go, 80));
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
