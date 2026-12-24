@@ -15,8 +15,7 @@ window.Scenes = (() => {
   };
   const icon = name => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
   const sky = '<div class="sky"><div class="sun"></div><i></i><i></i></div>';
-  const face = '<div class="pet"><i></i><i></i><b>ᴥ</b></div>';
-  const dashboard = '<div class="garden">'+sky+'<strong>✦ &nbsp; 2,480</strong>'+face+'<div class="paper">Today &nbsp; · &nbsp; 3 / 5</div></div>';
+  const dashboard = '<div class="garden">'+sky+'<strong>✦ &nbsp; 2,480</strong><div class="paper">Today &nbsp; · &nbsp; 3 / 5</div></div>';
   const dim = '<div class="veil"></div>';
   const card = (title,body,cta)=>'<div class="paper center"><strong>'+title+'</strong>'+body+'<div class="cta">'+cta+'</div></div>';
   const bits=list(26,()=>'<i class="check-bit"></i>');
@@ -52,7 +51,7 @@ window.Scenes = (() => {
         go('.year-page:last-child',{opacity:[0,1],transform:['translateY(40px)','none']},1000,940);
         [250,300,400,500,600,800].forEach((delay,i)=>go('.year-page:last-child section > :nth-child('+(i+1)+')',{opacity:[0,1],transform:['translateY(20px)','none']},1000,740+delay));
       }),
-    'cz-entry-expand':phone('<div class="room">'+sky+face+'<div class="actions">'+['gift','profile','heart','photo'].map(k=>'<b>'+icon(k)+'</b>').join('')+'</div><div class="entry-key">'+icon('star')+'</div></div><div class="goals">'+['Shared goals','Today’s task'].map(t=>'<div>'+icon('tick')+t+'</div>').join('')+'</div>',
+    'cz-entry-expand':phone('<div class="room">'+sky+'<div class="actions">'+['gift','profile','heart','photo'].map(k=>'<b>'+icon(k)+'</b>').join('')+'</div><div class="entry-key">'+icon('star')+'</div></div><div class="goals">'+['Shared goals','Today’s task'].map(t=>'<div>'+icon('tick')+t+'</div>').join('')+'</div>',
       ({go,fade})=>{
         go('.entry-key',{scale:[1,.8,1],offset:[0,.4,1]},500,340,'linear');
         go('.actions',{clipPath:['inset(0 0 100% 0 round 19px)','inset(0 0 0% 0 round 19px)']},400,840);
@@ -116,11 +115,6 @@ window.Scenes = (() => {
       ({go,fade})=>{
         go('.medals b',{scale:[1.6,1],opacity:[0,1]},233,280,66,'linear');
         go('.medals',{filter:['brightness(1)','brightness(1.35)','brightness(1)']},380,1233);fade('.cta',1370,260);
-      }),
-    'dd-guide-bubbles':part('<div class="guide"><strong>Welcome home!</strong><strong>Let’s set up your space.</strong>'+face+'<div class="cta">Next</div></div>',
-      ({fade,lift})=>{
-        fade('strong:first-child',300,300);lift('strong:first-child',300,300);fade('strong:first-child',1300,280,1,0);
-        fade('strong + strong',1700,500);lift('strong + strong',1700,500);fade('.cta',2000,300);
       }),
     'dd-dialog-stagger':phone(dashboard+dim+'<div class="award"><div class="token">'+icon('star')+'</div><strong>Goal reached!</strong><div class="paper">✦ &nbsp; 120 points</div><div class="cta">Collect</div></div>',
       ({go,fade})=>{fade('.veil',160,350);go('.award > *',{transform:['translateY(30px)','none'],opacity:[0,1]},600,380,100)}),
