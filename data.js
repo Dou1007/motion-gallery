@@ -3858,5 +3858,54 @@ window.EFFECTS = [
     "anchor": "center",
     "pro": false,
     "number": 75
+  },
+  {
+    "id": "siri-liquid-orb",
+    "zh": "Siri 波澜 · 玻璃光球",
+    "en": "Siri Waves · Liquid Orb",
+    "cat": "audio",
+    "origin": "orb",
+    "aliases": "Siri 波澜 语音助手 聆听 液态 光球 思考 thinking idle glass liquid orb",
+    "goalZh": "固定玻璃球轮廓，内部五条渐变光带连续扭转、折叠。待机转思考时加速提亮，状态变化保持相位连续。",
+    "goalEn": "Keep the glass silhouette fixed while five folded ribbons flow inside. Ease between idle and thinking without resetting phase.",
+    "specZh": "五层流动光带 · 待机 ↔ 思考 650ms",
+    "specEn": "5 flowing ribbons · 650ms idle ↔ thinking",
+    "params": [
+      {
+        "k": "状态 State",
+        "v": "idle ↔ thinking · 650ms smoothstep · speed .246 → .82 · 保持相位连续，轮廓不变形。"
+      },
+      {
+        "k": "光带 Ribbons",
+        "v": "5 · width .42 · twist 1.25 · fold .55 · breath .3 · warp 1.664 → 3.2"
+      },
+      {
+        "k": "尺寸 Size",
+        "v": "radius .72 · zoom .3384 → .36 · contourDeform 0"
+      },
+      {
+        "k": "待机 Idle",
+        "v": "#B5A674 / #5E8794 / #9A648A / #635B8A"
+      },
+      {
+        "k": "思考 Thinking",
+        "v": "#FFD86B / #82F4FF / #FF7BD5 / #8E6CFF"
+      },
+      {
+        "k": "原预设 Reference",
+        "v": "glassOpacity .44 · exposure 1.36 → 2 · sheen .28 · gloss .24 · canvas #030409 · Canvas 2D 近似光效。"
+      },
+      {
+        "k": "交互 Control",
+        "v": "预览自动轮换，详情点击切换。实际接入用 setThinking(true/false) 跟随业务状态，无需麦克风。"
+      }
+    ],
+    "source": "Liquid Orb Editor · Siri · Canvas 2D 改编",
+    "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&state=thinking&activation=0.22&transition=0.65&preview=scene&text=Thinking...&speed=0.82&idleSpeed=0.24599999999999997&radius=0.72&contourDeform=0&idleContourDeform=0&zoom=0.36&idleZoom=0.3384&warp=3.2&idleWarp=1.6640000000000001&ridgeAmt=0.5&idleRidgeAmt=0.24&sharp=2.2&idleSharp=1.9800000000000002&bandDensity=2&idleBandDensity=2&metalDepth=0.25&metalRoughness=0.22&idleMetalRoughness=0.22&chromaticShift=0.42&idleChromaticShift=0.42&metalScale=0.77&metalStretch=0.23&idleMetalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&idleMetalEvolution=1&particleDensity=0.72&ribbonCount=5&ribbonWidth=0.42&idleRibbonWidth=0.42&ribbonTwist=1.25&idleRibbonTwist=1.25&ribbonFold=0.55&idleRibbonFold=0.55&ribbonBreath=0.3&idleRibbonBreath=0.3&particleSize=1.2&particleBloom=0.7&shade=0.12&idleShade=0.12&exposure=2&idleExposure=1.36&sheen=0.28&gloss=0.24&glassOpacity=0.44&shellMidAlpha=0.18&shellEdgeAlpha=0.18&edgeSoftness=0.005&edgeGlow=0&idleEdgeGlow=0&colorA=%23FFD86B&idleColorA=%23B5A674&colorB=%2382F4FF&idleColorB=%235E8794&colorC=%23FF7BD5&idleColorC=%239A648A&colorD=%238E6CFF&idleColorD=%23635B8A&highlightColor=%23FFFFFF&idleHighlightColor=%23B6C4D2&shellInner=%23FFFFFF&shellMid=%239BF4FF&shellEdge=%23C5A9FF&sheenColor=%23EAF4FF&specColor=%23DCEAFF&canvasColor=%23030409&glowColor=%23956CFF&idleGlowColor=%236C688F",
+    "video": null,
+    "poster": null,
+    "duration": null,
+    "number": 76,
+    "code": "// Supply a square container. Click to switch states, or call setThinking(true/false).\nfunction mountLiquidOrb(host, tempo=1, interactive=true) {\n  const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');\n  canvas.width=canvas.height=720;\n  canvas.style.cssText='display:block;width:100%;height:100%;object-fit:contain';\n  host.replaceChildren(canvas);\n  const idle=['#B5A674','#5E8794','#9A648A','#635B8A'], active=['#FFD86B','#82F4FF','#FF7BD5','#8E6CFF'];\n  const {sin,cos,PI}=Math, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const mix=(a,b,v)=>a+(b-a)*v;\n  function blend(a,b,t){\n    return 'rgb('+[1,3,5].map(i=>Math.round(mix(parseInt(a.slice(i,i+2),16),parseInt(b.slice(i,i+2),16),t))).join(',')+')';\n  }\n  function radial(x,y,r,stops){\n    const g=ctx.createRadialGradient(x,y,0,x,y,r);\n    stops.forEach(([p,c])=>g.addColorStop(p,c));\n    ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);\n  }\n  let phase=.75,elapsed=0,last=0,frame=0,t=0,level=1,from=1,target=1,manual=false;\n  function draw(){\n    const c=idle.map((v,i)=>blend(v,active[i],level));\n    const speedWarp=mix(1.664,3.2,level), z=mix(.3384,.36,level);\n    const R=720*z;\n    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,720,720);\n    ctx.translate(360,360);ctx.scale(R,R);\n    ctx.save();ctx.globalAlpha=.17+.13*level;\n    radial(0,0,1.38,[[0,'#956CFF'],[.72,'#956CFF'],[1,'transparent']]);ctx.restore();\n    ctx.save();ctx.beginPath();ctx.arc(0,0,1,0,2*PI);ctx.clip();\n    radial(0,0,1.1,[[0,'#262048'],[.72,'#100e30'],[1,'#080922']]);\n    ctx.globalCompositeOperation='screen';\n    ctx.globalAlpha=.58;\n    for(let i=0;i<4;i++){\n      const a=phase*.37+i*PI/2;\n      radial(.67*cos(a),.67*sin(a),1.28,[[0,c[i]],[1,'transparent']]);\n    }\n    for(let i=0;i<5;i++){\n      ctx.save();\n      const p=phase*(1+i*.057)+i*1.25, width=.42*(1+.3*sin(p));\n      ctx.rotate(phase*.16+i*1.25+.42*sin(phase*.48+i));\n      const path=new Path2D();\n      for(let side of [1,-1]){\n        for(let j=0;j<=92;j++){\n          const x=side*(j/40-1.15), lift=Math.sqrt(Math.max(0,1-x*x));\n          const y=lift*(.34*sin(2.6*x+p)+.14*cos(4*x-1.3*p)+.14*sin(speedWarp*x+p*.6))\n            +.16*cos(p*.6)+side*width*(.54+.44*sin(3.2*x+p+.55*sin(p)));\n          if(!j&&side===1)path.moveTo(x,y);else path.lineTo(x,y);\n        }\n      }\n      path.closePath();\n      const band=ctx.createLinearGradient(-1,0,1,0);\n      band.addColorStop(0,c[(i+1)%4]);band.addColorStop(.48,c[i%4]);band.addColorStop(1,c[(i+3)%4]);\n      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=.64+.19*level;ctx.fillStyle=band;ctx.fill(path);\n      ctx.globalCompositeOperation='screen';ctx.strokeStyle=band;\n      for(const [w,alpha] of [[.15,.09],[.068,.14],[.026,.2],[.007,.62]]){\n        ctx.lineWidth=w;ctx.globalAlpha=alpha;ctx.stroke(path);\n      }\n      ctx.restore();\n    }\n    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;\n    radial(0,0,1,[[0,'#03040900'],[.68,'#03040910'],[.93,'#05082068'],[.99,'#9bf4ff44'],[1,'#ffffffbb']]);\n    ctx.globalCompositeOperation='screen';\n    radial(-.38,-.68,.61,[[0,'#ffffff88'],[1,'#ffffff00']]);\n    radial(.44,.81,.52,[[0,'#c5a9ff8a'],[1,'#c5a9ff00']]);\n    ctx.rotate(-.51);ctx.scale(1,.23);\n    radial(0,-3.77,.34,[[0,'#ffffffce'],[1,'#ffffff00']]);\n    ctx.restore();\n    ctx.beginPath();ctx.arc(0,0,.996,0,2*PI);ctx.lineWidth=.006;ctx.strokeStyle='#eefaff90';ctx.stroke();\n  }\n  function state(next){\n    if(next===target)return;\n    from=level;target=next;t=0;\n    if(reduce){level=next;draw()}\n  }\n  function setThinking(on){manual=true;state(on?1:0)}\n  function tick(now){\n    const dt=last?Math.min(.08,(now-last)/1000)*tempo:0;last=now;elapsed+=dt;\n    if(!manual)state(elapsed%7<4.4?1:0);\n    t=Math.min(1,t+dt/.65);level=mix(from,target,t*t*(3-2*t));\n    phase+=dt*mix(.246,.82,level);draw();\n    frame=requestAnimationFrame(tick);\n  }\n  if(interactive){\n    canvas.tabIndex=0;canvas.style.cursor='pointer';canvas.setAttribute('role','button');\n    canvas.setAttribute('aria-label','切换待机与思考 / Toggle thinking');\n    canvas.onclick=()=>setThinking(!target);\n    canvas.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();canvas.click()}};\n  }\n  if(reduce)draw();else frame=requestAnimationFrame(tick);\n  return {setThinking,destroy(){cancelAnimationFrame(frame);canvas.remove()}};\n}\n// const orb = mountLiquidOrb(container);\n// orb.setThinking(true); orb.destroy();"
   }
 ];

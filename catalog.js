@@ -27,7 +27,7 @@ window.Catalog = (() => {
   entries.forEach((root,index)=>{
     for (const effect of variants(root)) effect.number=index+1;
   });
-  const extraIds = new Set(["coins","reward","transition","lottery","dd-share-pop","l8-gift-open","mg-card-spin","sp-coin-rain","sp-crown-success","tc-course-carousel","sx-price-shine","hc-number-roll","nm-guide-cards","td-organic-shimmer","td-learn-more-hover","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
+  const extraIds = new Set(["siri-liquid-orb","coins","reward","transition","lottery","dd-share-pop","l8-gift-open","mg-card-spin","sp-coin-rain","sp-crown-success","tc-course-carousel","sx-price-shine","hc-number-roll","nm-guide-cards","td-organic-shimmer","td-learn-more-hover","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
   return {
   variants,
   isExtra: e=>extraIds.has(e.id),

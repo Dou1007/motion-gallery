@@ -12,6 +12,7 @@ window.Preview = (() => {
   group(390,610,'slide');
   group(360,360,'coins birthday stash');
   group(360,350,'prop-orbit');
+  group(340,340,'siri-liquid-orb');
   group(360,408,'reward');
   group(360,320,'dd-blindbox dd-sidebar dd-gift');
   group(390,370,'dd-flippop dd-memberpop dd-gridunlock dd-familyjoin dd-bubblepop dd-tabunderline dd-progressload dd-watchrecord dd-gestureguide');
@@ -51,7 +52,8 @@ window.Preview = (() => {
     host._resize=new ResizeObserver(fit);
     host._resize.observe(host);
     let inst;
-    if(e.id==='prop-orbit') inst=PropOrbit.mount(box,detail,tempo);
+    if(e.id==='siri-liquid-orb') inst=mountLiquidOrb(box,tempo,detail);
+    else if(e.id==='prop-orbit') inst=PropOrbit.mount(box,detail,tempo);
     else if(scene) inst=Scenes.mount(box,e.id);
     else if(web) inst=Transitions.mount(box,e,detail,tempo);
     else if(e.demo) inst=DDEMO.render(e.demo,box,'center');
@@ -70,7 +72,7 @@ window.Preview = (() => {
     if(host._inst)return;
     const e=byId.get(host.dataset.fx);
     mount(e,host);
-    if(e.origin==='transitions'||e.id==='prop-orbit')return;
+    if(e.origin==='transitions'||e.id==='prop-orbit'||e.id==='siri-liquid-orb')return;
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){
       requestAnimationFrame(()=>{
         for(const a of animations(host)){
