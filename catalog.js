@@ -4,7 +4,7 @@ window.Catalog = (() => {
   const families = [
     ["press","ic-button-tint","l8-press-collapse"],
     ["mg-invite-bounce","l8-button-breathe"],
-    ["tint","td-tabs-sliding","hn-tab-underline"],
+    ["f10","td-tabs-sliding","hn-tab-underline"],
     ["f14","td-page-side-by-side"],
     ["f13","card-expand"],
     ["f03","td-panel-reveal"],
@@ -13,7 +13,6 @@ window.Catalog = (() => {
     ["stagger","td-texts-reveal","l8-photo-deck"],
     ["text-swap","td-text-states-swap"],
     ["f06","td-toast-open-close"],
-    ["f04","fj-pullup-sheet"],
     ["f01","td-error-state-shake"],
     ["reward","l8-gift-open"]
   ];
@@ -29,7 +28,7 @@ window.Catalog = (() => {
   entries.forEach((root,index)=>{
     for (const effect of variants(root)) effect.number=index+1;
   });
-  const extraIds = new Set(["coins","reward","transition","lottery","match","stash","dd-answer-feedback","dd-badge-stagger","dd-share-pop","l8-gift-open","l8-disc-spin","mg-card-spin","sp-coin-rain","sp-crown-success","pm-map-transition","tc-course-carousel","sx-price-shine","fj-anniversary","vq-retention-popup","hc-number-roll","nm-guide-cards","td-error-state-shake","td-organic-shimmer","td-learn-more-hover","td-pro-gradient-text","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-spinner-to-check-morph","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
+  const extraIds = new Set(["coins","reward","transition","lottery","match","dd-badge-stagger","dd-share-pop","l8-gift-open","mg-card-spin","sp-coin-rain","sp-crown-success","tc-course-carousel","sx-price-shine","fj-anniversary","vq-retention-popup","hc-number-roll","nm-guide-cards","td-error-state-shake","td-organic-shimmer","td-learn-more-hover","td-image-generation-placeholder","td-sidebar-collapse","td-stepper-progress","td-gooey-plus-menu","td-card-stack-hover","td-avatar-group-hover","td-image-open-tilt","td-3d-tilt","td-delete-with-smoky-dissolve","td-get-pro-button","prop-orbit"]);
   return {
   variants,
   isExtra: e=>extraIds.has(e.id),
