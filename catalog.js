@@ -7,7 +7,7 @@ window.Catalog = (() => {
     ["f10","td-tabs-sliding","hn-tab-underline"],
     ["f14","td-page-side-by-side"],
     ["f13","card-expand"],
-    ["f03","td-panel-reveal"],
+    ["f03","f04"],
     ["f02","fj-bubble-pop"],
     ["f08","cz-entry-expand","td-dropdown-menu-morph"],
     ["text-swap","td-text-states-swap"],

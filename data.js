@@ -1,44 +1,5 @@
 window.EFFECTS = [
   {
-    "id": "stack",
-    "cat": "overlay",
-    "en": "Bottom Sheet Swap",
-    "zh": "底部菜单与历史记录切换",
-    "goalEn": "Raise the action sheet from the bottom, swap it for history and return. Keep the backdrop dimmed.",
-    "goalZh": "底部菜单先上升，切换历史记录后回到菜单",
-    "params": [
-      {
-        "k": "Out",
-        "v": "translateY(0 → 105%) · 100ms"
-      },
-      {
-        "k": "In",
-        "v": "translateY(105% → 0) · 300ms · delay 100ms"
-      },
-      {
-        "k": "Backdrop",
-        "v": "opacity 0 → 0.54 · 300ms · hold during swap"
-      },
-      {
-        "k": "复用",
-        "v": "共用背景遮罩，最后一层关闭后再撤掉遮罩。"
-      }
-    ],
-    "specEn": "Slide up 300ms · exit down 100ms · persistent scrim",
-    "specZh": "底部上升 300ms · 旧面板下收 100ms · 遮罩保持",
-    "source": "Love8 › 宠物组 › 弹窗叠加",
-    "code": "// Both sheets are anchored at bottom: 0. Keep the backdrop in place.\nfunction swapSheet(current, next) {\n  const easing = 'cubic-bezier(.25,.1,.25,1)';\n  current.animate({transform:['none','translateY(105%)']}, {duration:100,easing,fill:'forwards'});\n  next.animate({transform:['translateY(105%)','none']}, {duration:300,delay:100,easing,fill:'both'});\n}",
-    "video": "assets/v/stack.mp4",
-    "poster": "assets/c/stack.jpg",
-    "duration": 5.267,
-    "block": "进入",
-    "aspect": 2.174129353233831,
-    "focus": "center 45%",
-    "anchor": "bottom",
-    "number": 1,
-    "aliases": "弹层菜单 Overlays 面板与抽屉 Sheets and drawers 底部面板接续切换 Bottom sheet replacement"
-  },
-  {
     "id": "td-texts-reveal",
     "origin": "transitions",
     "cat": "text",
@@ -80,7 +41,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 2
+    "number": 1
   },
   {
     "id": "l8-photo-deck",
@@ -121,7 +82,7 @@ window.EFFECTS = [
     "demo": "deck",
     "reuse": "mid",
     "anchor": "center",
-    "number": 3
+    "number": 2
   },
   {
     "id": "f13",
@@ -154,7 +115,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 4,
+    "number": 3,
     "poster": "assets/famjoy/F13.jpg"
   },
   {
@@ -193,7 +154,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 40%",
     "anchor": "center",
-    "number": 4,
+    "number": 3,
     "aliases": "相册 缩略图 卡片展开 点击放大 图片放大 共享元素 全屏转场 页面转场 Transitions 页面进退 Page navigation 缩略图原位放大 Thumbnail expansion"
   },
   {
@@ -228,7 +189,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "bottom",
-    "number": 5,
+    "number": 4,
     "aliases": "页面转场 Transitions 画面过渡 Scene changes 内容模糊渐显 Blur-to-focus reveal"
   },
   {
@@ -267,7 +228,7 @@ window.EFFECTS = [
     "aspect": 2.174129353233831,
     "focus": "center 50%",
     "anchor": "center",
-    "number": 6,
+    "number": 5,
     "aliases": "反馈引导 Feedback 加载进度 Loading 环形进度分段填充 Segmented progress ring"
   },
   {
@@ -306,7 +267,7 @@ window.EFFECTS = [
     "aspect": 2.174129353233831,
     "focus": "center 55%",
     "anchor": "center",
-    "number": 7
+    "number": 6
   },
   {
     "id": "reward",
@@ -344,7 +305,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 45%",
     "anchor": "full",
-    "number": 8
+    "number": 7
   },
   {
     "id": "l8-gift-open",
@@ -386,7 +347,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 9,
+    "number": 8,
     "aliases": " 宝箱打开"
   },
   {
@@ -421,7 +382,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "full",
-    "number": 10
+    "number": 9
   },
   {
     "id": "lottery",
@@ -459,7 +420,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "full",
-    "number": 11
+    "number": 10
   },
   {
     "id": "dd-badge-stagger",
@@ -502,7 +463,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "stagger",
     "anchor": "center",
-    "number": 12
+    "number": 11
   },
   {
     "id": "dd-scroll-up-turn",
@@ -553,7 +514,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "scrollturn",
     "anchor": "center",
-    "number": 13,
+    "number": 12,
     "aliases": "上划翻页 页面转场 Transitions 滑动翻页 Paging 上滑翻页与内容渐显 Upward page transition"
   },
   {
@@ -601,46 +562,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "popup",
     "anchor": "center",
-    "number": 14
-  },
-  {
-    "id": "dd-finger-guide",
-    "origin": "dingtalk",
-    "cat": "guide",
-    "en": "Finger Guide",
-    "zh": "点击手势引导",
-    "goalEn": "Move the pointer to Save and tap without dimming the UI.",
-    "goalZh": "手指移动至保存按钮并轻点，背景保持明亮",
-    "params": [
-      {
-        "k": "Finger",
-        "v": "1500ms · @420ms"
-      },
-      {
-        "k": "Button",
-        "v": "1 → .94 → 1 · 260ms · @1010ms"
-      },
-      {
-        "k": "复用",
-        "v": "目标位置按当前布局测量，用户开始操作后停止演示并让出点击区域。"
-      }
-    ],
-    "specEn": "Tap guide · 260ms rebound",
-    "specZh": "手势移入并轻点 · 按钮回弹 260ms",
-    "source": "奶酪单词 › 动效标注 › 20240527-手指引导",
-    "code": "finger.animate({opacity:[0,1,1,0],transform:['translate(52px,38px)','none','scale(.88)','none']},{duration:1500,delay:420,fill:'both'});\nbutton.animate({scale:[1,.94,1]},{duration:260,delay:1010});",
-    "video": "assets/v/dd-finger-guide.mp4",
-    "poster": "assets/c/dd-finger-guide.jpg",
-    "duration": null,
-    "block": "手指引导",
-    "aspect": null,
-    "focus": null,
-    "demo": "fingerguide",
-    "reuse": "low",
-    "frameOnly": true,
-    "anchor": "center",
-    "number": 15,
-    "aliases": "手指示范 新手提示 反馈引导 Feedback 提示引导 Hints and guides 点击手势引导 Tap gesture hint"
+    "number": 13
   },
   {
     "id": "dd-dialog-stagger",
@@ -686,7 +608,7 @@ window.EFFECTS = [
     "demo": "dialogstagger",
     "reuse": "high",
     "anchor": "center",
-    "number": 16,
+    "number": 14,
     "aliases": "弹层菜单 Overlays 居中弹窗 Dialogs 弹窗内容分层上浮 Staggered dialog content"
   },
   {
@@ -729,7 +651,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "scrollturn",
     "anchor": "center",
-    "number": 17
+    "number": 15
   },
   {
     "id": "l8-camera-enter",
@@ -774,7 +696,7 @@ window.EFFECTS = [
     "demo": "morph",
     "reuse": "high",
     "anchor": "center",
-    "number": 18,
+    "number": 16,
     "aliases": "页面转场 Transitions 页面进退 Page navigation 页面上推与背景缩放 Page lift with background scale"
   },
   {
@@ -820,7 +742,7 @@ window.EFFECTS = [
     "demo": "inputoverflow",
     "reuse": "mid",
     "anchor": "center",
-    "number": 19,
+    "number": 17,
     "aliases": "反馈引导 Feedback 输入校验 Validation 输入超限变色提示 Input limit warning"
   },
   {
@@ -866,7 +788,7 @@ window.EFFECTS = [
     "demo": "loadstate",
     "reuse": "high",
     "anchor": "full",
-    "number": 20,
+    "number": 18,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮加载与成功反馈 Button loading and success"
   },
   {
@@ -909,7 +831,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "stagger",
     "anchor": "bottom",
-    "number": 21,
+    "number": 19,
     "aliases": "点击选择 Controls 选中切换 Selection 底栏图标交叉缩放 Tab icon cross-scale"
   },
   {
@@ -947,7 +869,7 @@ window.EFFECTS = [
     "demo": "skeleton",
     "reuse": "high",
     "anchor": "center",
-    "number": 22,
+    "number": 20,
     "aliases": "骨架屏 占位屏 占位加载 skeleton 反馈引导 Feedback 加载进度 Loading 骨架屏渐隐与内容渐显 Skeleton to content fade"
   },
   {
@@ -990,7 +912,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 23
+    "number": 21
   },
   {
     "id": "mg-task-expand",
@@ -1031,7 +953,7 @@ window.EFFECTS = [
     "demo": "taskexpand",
     "reuse": "high",
     "anchor": "center",
-    "number": 24,
+    "number": 22,
     "aliases": "内容呈现 Content 列表与卡片 Lists and cards 底部卡片拉伸展开 Bottom card expansion"
   },
   {
@@ -1077,7 +999,7 @@ window.EFFECTS = [
     "demo": "invite",
     "reuse": "mid",
     "anchor": "bottom",
-    "number": 25,
+    "number": 23,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮回弹提示 Button attention bounce"
   },
   {
@@ -1115,7 +1037,7 @@ window.EFFECTS = [
     "demo": "breathe",
     "reuse": "high",
     "anchor": "bottom",
-    "number": 25
+    "number": 23
   },
   {
     "id": "sp-coin-rain",
@@ -1159,7 +1081,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 26
+    "number": 24
   },
   {
     "id": "sp-crown-success",
@@ -1199,7 +1121,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 27
+    "number": 25
   },
   {
     "id": "tc-circle-intro",
@@ -1243,7 +1165,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 28
+    "number": 26
   },
   {
     "id": "tc-course-carousel",
@@ -1291,7 +1213,7 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 29
+    "number": 27
   },
   {
     "id": "sx-price-shine",
@@ -1331,7 +1253,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 30
+    "number": 28
   },
   {
     "id": "rd-record-swap",
@@ -1371,7 +1293,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 31
+    "number": 29
   },
   {
     "id": "sx-dialog-collapse",
@@ -1411,7 +1333,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 32
+    "number": 30
   },
   {
     "id": "hn-text-carousel-blur",
@@ -1463,7 +1385,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 33
+    "number": 31
   },
   {
     "id": "gm-grid-unlock",
@@ -1503,7 +1425,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 34
+    "number": 32
   },
   {
     "id": "l8-ecg",
@@ -1539,7 +1461,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 35
+    "number": 33
   },
   {
     "id": "l8-waveform",
@@ -1579,7 +1501,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 36
+    "number": 34
   },
   {
     "id": "nu-send-morph",
@@ -1623,7 +1545,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 37
+    "number": 35
   },
   {
     "id": "nu-btn-shine",
@@ -1659,51 +1581,51 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 38
+    "number": 36
   },
   {
     "id": "fj-anniversary",
     "origin": "dingtalk",
     "cat": "overlay",
-    "en": "Anniversary Cards Fan",
-    "zh": "纪念日卡片扇形展开",
-    "goalEn": "four tags flying out from the centre one every 67ms while the page blurs out",
-    "goalZh": "四张标签每 67ms 从中心弹出一张，背景页面同时虚掉",
+    "en": "Liquid four-action menu",
+    "zh": "按钮流体弹出四个选项",
+    "goalEn": "A plus button fans out four rounded tiles. The inner pair briefly stretches away on liquid bridges, followed by the outer pair.",
+    "goalZh": "按下加号，四个圆角小框从按钮中心扇形弹出。中间两框与按钮短暂黏连，拉细后分离，两侧小框随后弹出。",
     "params": [
       {
-        "k": "Cards",
-        "v": "scale .25→1 · 267ms · 起始错 67ms"
+        "k": "按钮 Button",
+        "v": "按压 90ms，缩放 1 → .9。释放后 270ms 回弹至 1.06 再归 1，加号旋转 0° → 51° → 45°。"
       },
       {
-        "k": "Settle",
-        "v": "scale 1→.94 + Y +8 · 267ms"
+        "k": "位置 Layout",
+        "v": "360 × 320 画布，按钮直径 66px，中心 (180, 220.8)。四框 56 × 56px，圆角 17px。相对按钮中心，内侧 (±37, −120)，外侧 (±108, −76)px。"
       },
       {
-        "k": "Blur",
-        "v": "页面 blur 0→90（手机折 32px）· 167ms · 回 @2400 167ms"
+        "k": "弹出 Fan",
+        "v": "以松手为 0ms，内侧双框同时弹出，外侧延迟 100ms。每框 420ms，位移 0 → 63% → 105% → 100%，缩放 .26 → .85 → 1.04 → 1，关键点 0 / 50 / 78 / 100%。图标各延迟 130ms 淡入 120ms。"
       },
       {
-        "k": "Plus",
-        "v": "Angle -45→15→0 · 167+167ms"
+        "k": "流体 Bridge",
+        "v": "仅内侧两框。沿 ±17.14° 拉出同色曲线连接，前 209ms 伸长，中部收细，随后 81ms 断开回缩，不模糊图标。"
       },
       {
-        "k": "Vignette",
-        "v": "黑色遮罩 0→.07 · 167ms"
+        "k": "收起 Close",
+        "v": "再次点击时外侧先收，内侧延迟 60ms，各 250ms ease-in，按钮同步转回。演示在全部落位后停留 1250ms 自动收起。"
       }
     ],
-    "specEn": "cards 267 stagger 67 · page blur 90 167 · plus -45→15→0",
-    "specZh": "卡片 267 错 67 · 页面模糊 90 167ms · 十字 -45→15→0",
-    "source": "FamJoy › Leona › 纪念日",
-    "code": "page.animate([{filter:'blur(0)'},{filter:'blur(90px)'}],{duration:167,fill:'both'});\ncards.forEach((c,i)=>{\n  c.animate([{transform:'translate(-50%,-50%) scale(.25)'},{transform:'translate(-50%,-50%) scale(1)'}],\n    {duration:267,delay:i*67,easing:'cubic-bezier(.17,0,.83,1)',fill:'both'});\n});\nplus.animate([{transform:'rotate(-45deg)'},{transform:'rotate(15deg)'}],{duration:167,fill:'both'});",
+    "specEn": "Inner pair first · sides +100ms · liquid split 290ms · settle 420ms",
+    "specZh": "中间先弹 · 两侧延迟 100ms · 流体分离 290ms · 回弹落位 420ms",
+    "source": "FamJoy › Leona › 纪念日 · 流体改编",
+    "code": "function playFan(root, hold = 1250) {\n  // 360 × 320. Four .fan-tile elements and a .fan-key share the same centre.\n  // Two .fan-neck SVGs, rotated ±17° by their wrappers, link the inner tiles.\n  const key = root.querySelector('.fan-key');\n  const moves = [];\n  const run = (el, frames, duration, delay) => {\n    moves.push(el.animate(frames, {duration, delay, fill:'both', easing:'linear'}));\n  };\n  const start = 320, close = start + 520 + hold;\n  const spring = 'cubic-bezier(.22,.65,.32,1)';\n  run(key, [\n    {transform:'scale(1) rotate(0deg)',offset:0},\n    {transform:'scale(.9) rotate(0deg)',offset:90/360},\n    {transform:'scale(1.06) rotate(51deg)',offset:260/360},\n    {transform:'scale(1) rotate(45deg)'}\n  ],360,start-90);\n  moves.push(key.animate({transform:['rotate(45deg)','rotate(0deg)']},\n    {delay:close+60,duration:250,easing:'ease-in-out',fill:'forwards'}));\n  const targets = [[-108,-76],[-37,-120],[37,-120],[108,-76]];\n  root.querySelectorAll('.fan-tile').forEach((tile,i)=>{\n    const [x,y] = targets[i], inner = i===1 || i===2;\n    const pos = (p,s) => 'translate('+x*p+'px,'+y*p+'px) scale('+s+')';\n    run(tile, [\n      {transform:pos(0,.26),offset:0,easing:'cubic-bezier(.4,0,.55,1)'},\n      {transform:pos(.63,.85),offset:.5,easing:spring},\n      {transform:pos(1.05,1.04),offset:.78,easing:'ease-in-out'},\n      {transform:pos(1,1)}\n    ],420,start+(inner?0:100));\n    run(tile.querySelector('svg'),{opacity:[0,1]},120,start+(inner?130:230));\n    moves.push(tile.animate({transform:[pos(1,1),pos(0,.26)]},\n      {delay:close+(inner?60:0),duration:250,easing:'ease-in',fill:'forwards'}));\n  });\n  root.querySelectorAll('.fan-neck').forEach(neck=>{\n    run(neck,[\n      {transform:'scale(.95,.1)',offset:0,easing:'ease-in'},\n      {transform:'scale(1,.63)',offset:.52},\n      {transform:'scale(.76,.86)',offset:.72},\n      {transform:'scale(.22,.84)',offset:.85,easing:'ease-in'},\n      {transform:'scale(0,.2)'}\n    ],290,start);\n  });\n  return moves;\n}\n\n// Pass an empty container to mountFan(host). The preview plays once.\nfunction mountFan(host) {\n  host.style.cssText=\"position:relative;width:360px;height:320px\";\n  host.innerHTML=\"<style>\\n.fan-stage{position:absolute;left:50%;top:69%;color:#191919}\\n.fan-stage .fan-axis{position:absolute;inset:0}\\n.fan-stage .fan-neck{position:absolute;bottom:0;left:-29px;transform-origin:50% 100%}\\n.fan-stage .fan-key,.fan-stage .fan-tile{position:absolute;display:grid;place-items:center;background:#191919;color:#fff}\\n.fan-stage .fan-key{width:66px;height:66px;left:-33px;top:-33px;border-radius:50%}\\n.fan-stage .fan-tile{width:56px;height:56px;left:-28px;top:-28px;border-radius:17px}\\n.fan-stage svg {display:block}</style><div class=\\\"fan-stage\\\"><div class=\\\"fan-axis\\\" style=\\\"transform:rotate(-17.14deg)\\\"><svg class=\\\"fan-neck\\\" width=\\\"58\\\" height=\\\"100\\\" viewBox=\\\"0 0 58 100\\\"><path fill=\\\"currentColor\\\" d=\\\"M0 100V82C0 71 18 70 18 50S3 32 3 18V0H55V18C55 32 40 30 40 50S58 71 58 82V100Z\\\"/></svg></div><div class=\\\"fan-axis\\\" style=\\\"transform:rotate(17.14deg)\\\"><svg class=\\\"fan-neck\\\" width=\\\"58\\\" height=\\\"100\\\" viewBox=\\\"0 0 58 100\\\"><path fill=\\\"currentColor\\\" d=\\\"M0 100V82C0 71 18 70 18 50S3 32 3 18V0H55V18C55 32 40 30 40 50S58 71 58 82V100Z\\\"/></svg></div><div class=\\\"fan-tile\\\"><svg width=\\\"24\\\" height=\\\"24\\\" viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.8\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M12 3a9 9 0 1 1-8.6 6.3M3 3v6h6M12 7v5l3 2\\\"/></svg></div><div class=\\\"fan-tile\\\"><svg width=\\\"24\\\" height=\\\"24\\\" viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.8\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M12 21S2 15 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5Q22 14 12 21Z\\\"/></svg></div><div class=\\\"fan-tile\\\"><svg width=\\\"24\\\" height=\\\"24\\\" viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.8\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M2 8h20v4H2zM4 12v9h16v-9M12 8v13M12 8C-1 8 8-5 12 8c4-13 13 0 0 0\\\"/></svg></div><div class=\\\"fan-tile\\\"><svg width=\\\"24\\\" height=\\\"24\\\" viewBox=\\\"0 0 24 24\\\" fill=\\\"none\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"1.8\\\" stroke-linecap=\\\"round\\\" stroke-linejoin=\\\"round\\\"><path d=\\\"M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z\\\"/></svg></div><div class=\\\"fan-key\\\"><svg width=\\\"28\\\" height=\\\"28\\\" viewBox=\\\"0 0 28 28\\\" stroke=\\\"currentColor\\\" stroke-width=\\\"2.4\\\" stroke-linecap=\\\"round\\\"><path d=\\\"M14 4V24M4 14H24\\\"/></svg></div></div>\";\n  return playFan(host);\n}",
     "video": null,
-    "duration": null,
-    "block": "纪念日",
+    "duration": 2.4,
+    "block": "按钮菜单",
     "aspect": null,
     "focus": null,
-    "demo": "anniversary",
     "reuse": "high",
     "anchor": "center",
-    "number": 39
+    "number": 37,
+    "aliases": "纪念日卡片扇形展开 四个小框 加号菜单 流体 黏连 按钮 弹出 gooey fan menu"
   },
   {
     "id": "fj-home-collapse",
@@ -1743,7 +1665,7 @@ window.EFFECTS = [
     "demo": "homecollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 40
+    "number": 38
   },
   {
     "id": "vd-first-guide",
@@ -1783,7 +1705,7 @@ window.EFFECTS = [
     "demo": "firstguide2",
     "reuse": "high",
     "anchor": "center",
-    "number": 41
+    "number": 39
   },
   {
     "id": "hc-number-roll",
@@ -1820,7 +1742,7 @@ window.EFFECTS = [
     "demo": "numroll",
     "reuse": "high",
     "anchor": "center",
-    "number": 42,
+    "number": 40,
     "videoDuration": 5
   },
   {
@@ -1869,7 +1791,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 43
+    "number": 41
   },
   {
     "id": "td-card-resize",
@@ -1901,7 +1823,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 44
+    "number": 42
   },
   {
     "id": "td-notification-badge",
@@ -1969,7 +1891,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 45
+    "number": 43
   },
   {
     "id": "td-organic-shimmer",
@@ -1997,7 +1919,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 46
+    "number": 44
   },
   {
     "id": "td-shimmer-text",
@@ -2041,7 +1963,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 47
+    "number": 45
   },
   {
     "id": "td-accordion",
@@ -2081,7 +2003,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 48
+    "number": 46
   },
   {
     "id": "td-learn-more-hover",
@@ -2125,7 +2047,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 49
+    "number": 47
   },
   {
     "id": "td-banner-stacking",
@@ -2197,7 +2119,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 50
+    "number": 48
   },
   {
     "id": "td-image-generation-placeholder",
@@ -2225,7 +2147,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 51
+    "number": 49
   },
   {
     "id": "td-to-do-reorder",
@@ -2281,7 +2203,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 52
+    "number": 50
   },
   {
     "id": "td-floating-label",
@@ -2333,7 +2255,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 53
+    "number": 51
   },
   {
     "id": "td-chip-add-and-remove",
@@ -2385,7 +2307,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 54
+    "number": 52
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2437,7 +2359,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 55
+    "number": 53
   },
   {
     "id": "td-file-dropzone",
@@ -2497,7 +2419,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 56
+    "number": 54
   },
   {
     "id": "td-rating-stars",
@@ -2565,7 +2487,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 57
+    "number": 55
   },
   {
     "id": "td-sidebar-collapse",
@@ -2593,7 +2515,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 58
+    "number": 56
   },
   {
     "id": "td-stepper-progress",
@@ -2621,7 +2543,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 59
+    "number": 57
   },
   {
     "id": "td-thinking-states",
@@ -2681,7 +2603,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 60
+    "number": 58
   },
   {
     "id": "td-reasoning-stream",
@@ -2725,7 +2647,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 61
+    "number": 59
   },
   {
     "id": "td-streaming-text",
@@ -2765,7 +2687,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 62
+    "number": 60
   },
   {
     "id": "td-matrix-dot-loader",
@@ -2805,7 +2727,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 63
+    "number": 61
   },
   {
     "id": "td-gooey-plus-menu",
@@ -2833,7 +2755,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 64
+    "number": 62
   },
   {
     "id": "td-card-stack-hover",
@@ -2861,7 +2783,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 65
+    "number": 63
   },
   {
     "id": "td-avatar-group-hover",
@@ -2909,7 +2831,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 66
+    "number": 64
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -2981,7 +2903,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 67
+    "number": 65
   },
   {
     "id": "td-image-open-tilt",
@@ -3009,7 +2931,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 68
+    "number": 66
   },
   {
     "id": "td-3d-tilt",
@@ -3065,7 +2987,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 69
+    "number": 67
   },
   {
     "id": "td-like-button",
@@ -3121,7 +3043,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 70
+    "number": 68
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -3149,7 +3071,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 71
+    "number": 69
   },
   {
     "id": "td-get-pro-button",
@@ -3177,7 +3099,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 72
+    "number": 70
   },
   {
     "id": "td-number-pop-in",
@@ -3245,7 +3167,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 73
+    "number": 71
   },
   {
     "id": "td-spinning-counter",
@@ -3317,7 +3239,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 73
+    "number": 71
   },
   {
     "id": "td-number-subtle-change",
@@ -3357,7 +3279,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 73
+    "number": 71
   },
   {
     "id": "prop-orbit",
@@ -3407,7 +3329,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "full",
     "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}",
-    "number": 74
+    "number": 72
   },
   {
     "id": "f01",
@@ -3440,7 +3362,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 75,
+    "number": 73,
     "poster": "assets/famjoy/F01.jpg"
   },
   {
@@ -3474,7 +3396,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 76,
+    "number": 74,
     "poster": "assets/famjoy/F02.jpg"
   },
   {
@@ -3519,7 +3441,7 @@ window.EFFECTS = [
     "demo": "bubblepop",
     "reuse": "high",
     "anchor": "center",
-    "number": 76
+    "number": 74
   },
   {
     "id": "f03",
@@ -3552,13 +3474,13 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 77,
+    "number": 75,
     "poster": "assets/famjoy/F03.jpg"
   },
   {
     "id": "td-panel-reveal",
     "origin": "transitions",
-    "cat": "overlay",
+    "cat": "card",
     "en": "Panel reveal",
     "zh": "面板展开",
     "goalEn": "Panel open / close transition",
@@ -3597,7 +3519,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 77
+    "number": 76
   },
   {
     "id": "f04",
@@ -3634,7 +3556,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 78,
+    "number": 75,
     "poster": "assets/famjoy/F04.jpg"
   },
   {
@@ -3668,7 +3590,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 79,
+    "number": 77,
     "poster": "assets/famjoy/F05.jpg"
   },
   {
@@ -3702,7 +3624,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "feedback",
-    "number": 80,
+    "number": 78,
     "poster": "assets/famjoy/F06.jpg"
   },
   {
@@ -3751,7 +3673,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 80
+    "number": 78
   },
   {
     "id": "f07",
@@ -3784,7 +3706,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "control",
-    "number": 81,
+    "number": 79,
     "poster": "assets/famjoy/F07.jpg"
   },
   {
@@ -3822,7 +3744,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 82,
+    "number": 80,
     "poster": "assets/famjoy/F08.jpg"
   },
   {
@@ -3865,7 +3787,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "press",
     "anchor": "bottom",
-    "number": 82,
+    "number": 80,
     "aliases": "弹层菜单 Overlays 菜单展开 Menus 悬浮菜单逐项展开 Staggered floating menu"
   },
   {
@@ -3934,7 +3856,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 82
+    "number": 80
   },
   {
     "id": "f09",
@@ -3967,7 +3889,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "overlay",
-    "number": 83,
+    "number": 81,
     "poster": "assets/famjoy/F09.jpg"
   },
   {
@@ -4005,7 +3927,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 84,
+    "number": 82,
     "poster": "assets/famjoy/F10.jpg"
   },
   {
@@ -4054,7 +3976,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 84
+    "number": 82
   },
   {
     "id": "hn-tab-underline",
@@ -4094,7 +4016,7 @@ window.EFFECTS = [
     "demo": "tabunderline",
     "reuse": "high",
     "anchor": "center",
-    "number": 84
+    "number": 82
   },
   {
     "id": "f14",
@@ -4127,7 +4049,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 85,
+    "number": 83,
     "poster": "assets/famjoy/F14.jpg"
   },
   {
@@ -4184,7 +4106,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 85
+    "number": 83
   },
   {
     "id": "press",
@@ -4222,7 +4144,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
     "origin": "dingtalk",
     "scene": "control",
-    "number": 86,
+    "number": 84,
     "reuse": "high",
     "aspect": 2.1653333333333333
   },
@@ -4259,7 +4181,7 @@ window.EFFECTS = [
     "reuse": "high",
     "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
     "scene": "control",
-    "number": 86,
+    "number": 84,
     "aspect": 2.1653333333333333
   },
   {
@@ -4298,7 +4220,7 @@ window.EFFECTS = [
     "reuse": "mid",
     "family": "press",
     "anchor": "bottom",
-    "number": 86
+    "number": 84
   },
   {
     "id": "text-swap",
@@ -4332,7 +4254,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
     "origin": "dingtalk",
     "scene": "content",
-    "number": 87,
+    "number": 85,
     "reuse": "high",
     "aspect": 2.171122994652406
   },
@@ -4374,6 +4296,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 87
+    "number": 85
   }
 ];

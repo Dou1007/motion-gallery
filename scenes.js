@@ -164,6 +164,56 @@ window.Scenes = (() => {
       go('.travel-new strong',{opacity:[0,1],transform:['translateY(12px)','none']},600,900,0,'ease-out');
     }
   };
+function playFan(root, hold = 1250) {
+  // 360 × 320. Four .fan-tile elements and a .fan-key share the same centre.
+  // Two .fan-neck SVGs, rotated ±17° by their wrappers, link the inner tiles.
+  const key = root.querySelector('.fan-key');
+  const moves = [];
+  const run = (el, frames, duration, delay) => {
+    moves.push(el.animate(frames, {duration, delay, fill:'both', easing:'linear'}));
+  };
+  const start = 320, close = start + 520 + hold;
+  const spring = 'cubic-bezier(.22,.65,.32,1)';
+  run(key, [
+    {transform:'scale(1) rotate(0deg)',offset:0},
+    {transform:'scale(.9) rotate(0deg)',offset:90/360},
+    {transform:'scale(1.06) rotate(51deg)',offset:260/360},
+    {transform:'scale(1) rotate(45deg)'}
+  ],360,start-90);
+  moves.push(key.animate({transform:['rotate(45deg)','rotate(0deg)']},
+    {delay:close+60,duration:250,easing:'ease-in-out',fill:'forwards'}));
+  const targets = [[-108,-76],[-37,-120],[37,-120],[108,-76]];
+  root.querySelectorAll('.fan-tile').forEach((tile,i)=>{
+    const [x,y] = targets[i], inner = i===1 || i===2;
+    const pos = (p,s) => 'translate('+x*p+'px,'+y*p+'px) scale('+s+')';
+    run(tile, [
+      {transform:pos(0,.26),offset:0,easing:'cubic-bezier(.4,0,.55,1)'},
+      {transform:pos(.63,.85),offset:.5,easing:spring},
+      {transform:pos(1.05,1.04),offset:.78,easing:'ease-in-out'},
+      {transform:pos(1,1)}
+    ],420,start+(inner?0:100));
+    run(tile.querySelector('svg'),{opacity:[0,1]},120,start+(inner?130:230));
+    moves.push(tile.animate({transform:[pos(1,1),pos(0,.26)]},
+      {delay:close+(inner?60:0),duration:250,easing:'ease-in',fill:'forwards'}));
+  });
+  root.querySelectorAll('.fan-neck').forEach(neck=>{
+    run(neck,[
+      {transform:'scale(.95,.1)',offset:0,easing:'ease-in'},
+      {transform:'scale(1,.63)',offset:.52},
+      {transform:'scale(.76,.86)',offset:.72},
+      {transform:'scale(.22,.84)',offset:.85,easing:'ease-in'},
+      {transform:'scale(0,.2)'}
+    ],290,start);
+  });
+  return moves;
+}
+  scenes['fj-anniversary'] = part(
+    '<div class="fan-stage">'+[-17.14,17.14].map(deg=>
+      '<div class="fan-axis" style="transform:rotate('+deg+'deg)"><svg class="fan-neck" width="58" height="100" viewBox="0 0 58 100"><path fill="currentColor" d="M0 100V82C0 71 18 70 18 50S3 32 3 18V0H55V18C55 32 40 30 40 50S58 71 58 82V100Z"/></svg></div>').join('')+
+    ['time','heart','gift','star'].map(k=>'<div class="fan-tile">'+icon(k)+'</div>').join('')+
+    '<div class="fan-key"><svg width="28" height="28" viewBox="0 0 28 28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 4V24M4 14H24"/></svg></div></div>',
+    ({stage})=>playFan(stage)
+  );
   function mount(host,id) {
     const scene=scenes[id];
     const stage=document.createElement('div');
@@ -188,7 +238,7 @@ window.Scenes = (() => {
     }
     const fade=(sel,t,d,a=0,b=1)=>go(sel,{opacity:[a,b]},d,t);
     const lift=(sel,t,d,y='20px')=>go(sel,{transform:['translateY('+y+')','none']},d,t);
-    const play=()=>{destroy();scene.play({go,fade,lift})};
+    const play=()=>{destroy();scene.play({go,fade,lift,stage})};
     play();
     return {play,destroy};
   }

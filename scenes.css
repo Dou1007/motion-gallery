@@ -161,3 +161,10 @@
 .ref-transition .travel-new i{border-radius:9px;background:linear-gradient(145deg,#ddd 48%,#aaa 49%)}
 .ref-transition span{height:8px;background:#aaa;border-radius:6px;position:relative;top:-7px}
 .ref-transition span:after{content:'';position:absolute;top:15px;width:65%;height:6px;border-radius:4px;background:#e4e4e4;left:0}
+
+.ref-fj-anniversary .fan-stage{position:absolute;left:50%;top:69%;color:#191919}
+.fan-stage .fan-axis{position:absolute;inset:0}
+.fan-stage .fan-neck{position:absolute;bottom:0;left:-29px;transform-origin:50% 100%}
+.fan-stage .fan-key,.fan-stage .fan-tile{position:absolute;display:grid;place-items:center;background:#191919;color:#fff}
+.fan-stage .fan-key{width:66px;height:66px;left:-33px;top:-33px;border-radius:50%}
+.fan-stage .fan-tile{width:56px;height:56px;left:-28px;top:-28px;border-radius:17px}
