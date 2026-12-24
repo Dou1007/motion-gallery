@@ -21,7 +21,8 @@ window.Catalog = (() => {
     for(const e of group) links.set(e,group);
   }
   const variants = e => links.get(e) || [e];
-  const entries = EFFECTS.filter(e=>variants(e)[0]===e);
+  const hasVideo = root => variants(root).some(e=>!!e.video);
+  const entries = EFFECTS.filter(e=>variants(e)[0]===e).sort((a,b)=>Number(hasVideo(b))-Number(hasVideo(a)));
   // Only visible cards take a number. Recompute after removals, including a removed group leader.
   entries.forEach((root,index)=>{
     for (const effect of variants(root)) effect.number=index+1;

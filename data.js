@@ -1,90 +1,5 @@
 window.EFFECTS = [
   {
-    "id": "td-texts-reveal",
-    "origin": "transitions",
-    "cat": "text",
-    "en": "Texts reveal",
-    "zh": "文字揭示",
-    "goalEn": "Two lines rise with offset stagger",
-    "goalZh": "两行文字错峰上升",
-    "params": [
-      {
-        "k": "stagger-dur",
-        "v": "500ms"
-      },
-      {
-        "k": "stagger-distance",
-        "v": "12px"
-      },
-      {
-        "k": "stagger-stagger",
-        "v": "40ms"
-      },
-      {
-        "k": "stagger-blur",
-        "v": "3px"
-      },
-      {
-        "k": "stagger-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      }
-    ],
-    "specEn": "Two lines rise with offset stagger",
-    "specZh": "两行文字错峰上升",
-    "source": "Transitions.dev › Texts › Texts reveal",
-    "url": "https://transitions.dev/detail.html?t=texts-reveal",
-    "code": "/* Transitions.dev — Texts reveal */\n\n/*\n  Usage:\n    <div class=\"t-stagger\">\n      <strong class=\"t-stagger-line t-stagger-line--1\">…</strong>\n      <span class=\"t-stagger-line t-stagger-line--2\">…</span>\n    </div>\n\n  State:\n    - Add `.is-shown` to play the staggered entrance.\n    - Add `.is-hiding` (and remove `.is-shown`) to fade\n      out in place over a short 200ms — independent of the\n      entrance timing so the exit doesn't replay the stagger.\n\n  Add more lines by adding `.t-stagger-line--N` with\n  `transition-delay: calc(var(--stagger-stagger) * (N - 1))`.\n*/\n\n:root {\n  --stagger-dur: 500ms;\n  --stagger-distance: 12px;\n  --stagger-stagger: 40ms;\n  --stagger-blur: 3px;\n  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* Lines start translated down + blurred + invisible; .is-shown\n   on the parent flips them to their resting state. The second\n   line's transition-delay holds it back by --stagger-stagger\n   so the eye lands on the headline first. */\n.t-stagger-line {\n  display: block;\n  opacity: 0;\n  transform: translateY(var(--stagger-distance));\n  filter: blur(var(--stagger-blur));\n  transition:\n    opacity   var(--stagger-dur) var(--stagger-ease),\n    transform var(--stagger-dur) var(--stagger-ease),\n    filter    var(--stagger-dur) var(--stagger-ease);\n  will-change: transform, opacity, filter;\n}\n.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }\n\n.t-stagger.is-shown .t-stagger-line {\n  opacity: 1;\n  transform: translateY(0);\n  filter: blur(0);\n}\n/* Exit decouples from the stagger: same fade for every line,\n   no Y return, no blur — so the disappearance reads as a\n   single quiet fade instead of a reverse reveal. */\n.t-stagger.is-hiding .t-stagger-line {\n  opacity: 0;\n  transform: translateY(0);\n  filter: blur(0);\n  transition:\n    opacity 200ms ease,\n    transform 0s linear,\n    filter 0s linear;\n  transition-delay: 0s;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-stagger-line { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.5,
-    "block": "Texts",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 1
-  },
-  {
-    "id": "l8-photo-deck",
-    "origin": "dingtalk",
-    "cat": "card",
-    "en": "Photo Deck Deal",
-    "zh": "照片卡片飞入",
-    "goalEn": "photo cards flying in with spring and rotation after a battle",
-    "goalZh": "结算时照片卡片带旋转弹入",
-    "params": [
-      {
-        "k": "Background",
-        "v": "X 0→1 · 700ms · default"
-      },
-      {
-        "k": "Card",
-        "v": "Y 40pt↓ + Angle -5→0 · spring Tension[150] Friction[12]"
-      },
-      {
-        "k": "Card 1",
-        "v": "Y 88pt↓ + X 84pt→ + Angle -17→-4 · spring(150,12)"
-      },
-      {
-        "k": "Opacity",
-        "v": "0→1 · 300ms · default"
-      }
-    ],
-    "specEn": "cards spring in (T150/F12) with rotation · bg slide 700",
-    "specZh": "卡片弹性飞入（T150/F12）+ 旋转 · 背景 700 横移",
-    "source": "Love8 › 交互文档 › 控件 › 2、展示控件 › Love8-冒险结算页照片交互",
-    "code": "card.animate([{opacity:0,transform:'translate(84px,88px) rotate(-17deg) scale(1.04)'},\n  {opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'both'});",
-    "video": null,
-    "frameOnly": true,
-    "duration": null,
-    "block": "进入",
-    "aspect": null,
-    "focus": null,
-    "demo": "deck",
-    "reuse": "mid",
-    "anchor": "center",
-    "number": 2
-  },
-  {
     "id": "f13",
     "cat": "overlay",
     "zh": "卡片原位展开与收起",
@@ -115,7 +30,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 3,
+    "number": 1,
     "poster": "assets/famjoy/F13.jpg"
   },
   {
@@ -154,7 +69,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 40%",
     "anchor": "center",
-    "number": 3,
+    "number": 1,
     "aliases": "相册 缩略图 卡片展开 点击放大 图片放大 共享元素 全屏转场 页面转场 Transitions 页面进退 Page navigation 缩略图原位放大 Thumbnail expansion"
   },
   {
@@ -189,7 +104,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "bottom",
-    "number": 4,
+    "number": 2,
     "aliases": "页面转场 Transitions 画面过渡 Scene changes 内容模糊渐显 Blur-to-focus reveal"
   },
   {
@@ -228,7 +143,7 @@ window.EFFECTS = [
     "aspect": 2.174129353233831,
     "focus": "center 50%",
     "anchor": "center",
-    "number": 5,
+    "number": 3,
     "aliases": "反馈引导 Feedback 加载进度 Loading 环形进度分段填充 Segmented progress ring"
   },
   {
@@ -267,7 +182,7 @@ window.EFFECTS = [
     "aspect": 2.174129353233831,
     "focus": "center 55%",
     "anchor": "center",
-    "number": 6
+    "number": 4
   },
   {
     "id": "reward",
@@ -305,7 +220,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 45%",
     "anchor": "full",
-    "number": 7
+    "number": 5
   },
   {
     "id": "l8-gift-open",
@@ -343,7 +258,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 8,
+    "number": 6,
     "aliases": " 宝箱打开"
   },
   {
@@ -378,7 +293,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "full",
-    "number": 9
+    "number": 7
   },
   {
     "id": "lottery",
@@ -416,7 +331,7 @@ window.EFFECTS = [
     "aspect": 2.167259786476868,
     "focus": "center 32%",
     "anchor": "full",
-    "number": 10
+    "number": 8
   },
   {
     "id": "dd-share-pop",
@@ -459,7 +374,7 @@ window.EFFECTS = [
     "frameOnly": true,
     "family": "popup",
     "anchor": "center",
-    "number": 11
+    "number": 9
   },
   {
     "id": "l8-letter-turn",
@@ -501,7 +416,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "scrollturn",
     "anchor": "center",
-    "number": 12
+    "number": 10
   },
   {
     "id": "l8-input-overflow",
@@ -546,7 +461,7 @@ window.EFFECTS = [
     "demo": "inputoverflow",
     "reuse": "mid",
     "anchor": "center",
-    "number": 13,
+    "number": 11,
     "aliases": "反馈引导 Feedback 输入校验 Validation 输入超限变色提示 Input limit warning"
   },
   {
@@ -592,7 +507,7 @@ window.EFFECTS = [
     "demo": "loadstate",
     "reuse": "high",
     "anchor": "full",
-    "number": 14,
+    "number": 12,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮加载与成功反馈 Button loading and success"
   },
   {
@@ -635,7 +550,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "stagger",
     "anchor": "bottom",
-    "number": 15,
+    "number": 13,
     "aliases": "点击选择 Controls 选中切换 Selection 底栏图标交叉缩放 Tab icon cross-scale"
   },
   {
@@ -673,7 +588,7 @@ window.EFFECTS = [
     "demo": "skeleton",
     "reuse": "high",
     "anchor": "center",
-    "number": 16,
+    "number": 14,
     "aliases": "骨架屏 占位屏 占位加载 skeleton 反馈引导 Feedback 加载进度 Loading 骨架屏渐隐与内容渐显 Skeleton to content fade"
   },
   {
@@ -716,7 +631,7 @@ window.EFFECTS = [
     "reuse": "high",
     "family": "popup",
     "anchor": "center",
-    "number": 17
+    "number": 15
   },
   {
     "id": "mg-invite-bounce",
@@ -761,7 +676,7 @@ window.EFFECTS = [
     "demo": "invite",
     "reuse": "mid",
     "anchor": "bottom",
-    "number": 18,
+    "number": 16,
     "aliases": "点击选择 Controls 按钮反馈 Button feedback 按钮回弹提示 Button attention bounce"
   },
   {
@@ -799,7 +714,1103 @@ window.EFFECTS = [
     "demo": "breathe",
     "reuse": "high",
     "anchor": "bottom",
+    "number": 16
+  },
+  {
+    "id": "hc-number-roll",
+    "origin": "dingtalk",
+    "cat": "data",
+    "en": "Scan Counter Roll",
+    "zh": "扫描数字滚动 30.45→0",
+    "goalEn": "a counter falling from 30.45 to 0 in 700ms while the caption fades in",
+    "goalZh": "数字 700ms 从 30.45 滚到 0，说明文字同时淡入",
+    "params": [
+      {
+        "k": "Number",
+        "v": "30.45→0 · 1100–1800ms · 700ms · (.25,.1)(.25,1)"
+      },
+      {
+        "k": "Guide variant",
+        "v": "30.45→0 · 800–1300ms · 500ms"
+      },
+      {
+        "k": "Copy",
+        "v": "文字和按钮 Opacity 0→1 · 0–400ms · 400ms"
+      }
+    ],
+    "specEn": "30.45→0 700 (.25,.1)(.25,1) · copy 400",
+    "specZh": "30.45→0 700 · 文案 400",
+    "source": "HyCleaner › 交互文档 › 功能页面 › HyCleaner-扫描完成 / 引导页",
+    "code": "// 700ms，ease (.25,.1)(.25,1) 近似\nt=performance.now();\nrequestAnimationFrame(function tick(now){\n  const p=Math.min(1,(now-t)/700), e=1-Math.pow(1-p,2);\n  num.textContent=(30.45*(1-e)).toFixed(2);\n  if(p<1) requestAnimationFrame(tick);\n});",
+    "video": "assets/v/counter.mp4",
+    "poster": "assets/c/counter.jpg",
+    "duration": null,
+    "block": "HyCleaner-扫描完成",
+    "aspect": 2.174129353233831,
+    "focus": "center 32%",
+    "demo": "numroll",
+    "reuse": "high",
+    "anchor": "center",
+    "number": 17,
+    "videoDuration": 5
+  },
+  {
+    "id": "prop-orbit",
+    "cat": "feedback",
+    "en": "Sticker Orbit Combo",
+    "zh": "道具交互 · 贴纸环绕连击",
+    "goalZh": "点击发射爱心，每颗入轨时整圈同步加速前冲约三分之一个位置，轻微放大偏转后回弹。每十次连击庆祝，30 次起基础转速另增 14%",
+    "goalEn": "Every landing pushes the whole orbit forward by one third of a slot, then rebounds. Celebrate every ten taps and increase base speed by 14% at 30.",
+    "params": [
+      {
+        "k": "Launch",
+        "v": "95ms delay · land at 470ms · 6 curved paths"
+      },
+      {
+        "k": "Orbit",
+        "v": "7 slots · 3200ms/turn · replace oldest · back size 79%"
+      },
+      {
+        "k": "Landing",
+        "v": "Each landing · 135ms +0.33 slot / scale 1.08 / tilt ≈4° · 290ms rebound · 460ms settle · tanh limit"
+      },
+      {
+        "k": "Combo",
+        "v": "±7° → ∓4° → 0° · 340ms · hide after 1s + 300ms fade"
+      },
+      {
+        "k": "Burst",
+        "v": "×10, ×20, ×30… · 120ms charge · scale .975 → 1.2 → 1 by 800ms"
+      },
+      {
+        "k": "Speed",
+        "v": "×30 and higher · 1.14×"
+      },
+      {
+        "k": "Exit",
+        "v": "10s hold + 320ms fade · reset on empty"
+      }
+    ],
+    "specZh": "470ms 入轨 · 整圈加速回弹 460ms · 逢十庆祝",
+    "specEn": "470ms flight · 460ms orbit kick · burst every 10",
+    "source": "LOVE8 › 道具交互 › 贴纸环绕第七版",
+    "video": "assets/v/prop-orbit.mp4",
+    "poster": "assets/c/prop-orbit.jpg",
+    "duration": 10.18,
+    "block": "连击",
+    "aspect": 2.16793893129771,
+    "focus": "center 50%",
+    "anchor": "full",
+    "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}",
     "number": 18
+  },
+  {
+    "id": "f01",
+    "cat": "feedback",
+    "zh": "输入框轻微抖动",
+    "en": "Subtle input shake",
+    "goalZh": "校验失败时，输入框左右抖动，幅度逐次减小，最后回到原位。",
+    "goalEn": "Shake the invalid field with decreasing amplitude, then return to its starting position.",
+    "specZh": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
+    "specEn": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F01 输入错误 表单校验 横向抖动 报错 Figma 时间轴导出 校验失败时，输入框左右抖动，幅度逐次减小，最后回到原位。 反馈引导 Feedback 输入校验 Validation",
+    "origin": "figma",
+    "video": "assets/famjoy/F01.mp4",
+    "duration": 2,
+    "block": "F01",
+    "code": "/* 验证码输入框 · 778:34629 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_34629_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_34629_translateX_0 { 0% { animation-timing-function: ease-out; --translateX-transform: 0px; } 2.25% { animation-timing-function: ease-in-out; --translateX-transform: -10px; } 6.5% { animation-timing-function: ease-in-out; --translateX-transform: 9px; } 10.5% { animation-timing-function: ease-in-out; --translateX-transform: -6px; } 14.25% { animation-timing-function: ease-in-out; --translateX-transform: 4px; } 17.5% { animation-timing-function: ease-in-out; --translateX-transform: -2px; } 21% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }",
+    "params": [
+      {
+        "k": "位移",
+        "v": "0、45、130、210、285、350、420ms 对应 0、−10、9、−6、4、−2、0px。"
+      },
+      {
+        "k": "曲线",
+        "v": "首段 ease-out，后续 ease-in-out。"
+      },
+      {
+        "k": "复用",
+        "v": "仅在校验失败时触发一次，保留错误说明和输入焦点。"
+      }
+    ],
+    "scene": "feedback",
+    "number": 19,
+    "poster": "assets/famjoy/F01.jpg"
+  },
+  {
+    "id": "f02",
+    "cat": "overlay",
+    "zh": "气泡菜单缩放展开",
+    "en": "Popover menu scale-in",
+    "goalZh": "点击入口，气泡菜单放大后轻微回弹。关闭时先略微放大，再缩小淡出。",
+    "goalEn": "Scale the popover past its resting size and settle. Expand slightly before shrinking away.",
+    "specZh": "Scale 0 → 1.05 → .97 → 1",
+    "specEn": "Scale 0 → 1.05 → .97 → 1",
+    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F02 下拉菜单 弹出菜单 气泡弹窗 popover Leona 原片 点击入口，气泡菜单放大后轻微回弹。关闭时先略微放大，再缩小淡出。 弹层菜单 Overlays 菜单展开 Menus",
+    "origin": "figma",
+    "video": "assets/famjoy/F02.mp4",
+    "duration": 3,
+    "block": "F02",
+    "code": "[\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1.05\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0.9259\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0.97\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.9259→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.97→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.05\",\n    \"delay\": 2000,\n    \"duration\": 133,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]",
+    "params": [
+      {
+        "k": "入场",
+        "v": "缩放与透明度按 233 / 200 / 233ms 三段联动。"
+      },
+      {
+        "k": "退出",
+        "v": "2000ms 开始放大到 1.05，2133–2333ms 缩至 0 并淡出。"
+      },
+      {
+        "k": "复用",
+        "v": "按触发控件的位置确定菜单锚点。点击外部或再次点击入口时收起。"
+      }
+    ],
+    "scene": "overlay",
+    "number": 20,
+    "poster": "assets/famjoy/F02.jpg"
+  },
+  {
+    "id": "fj-bubble-pop",
+    "origin": "dingtalk",
+    "cat": "overlay",
+    "en": "Bubble Pop · Double Bounce",
+    "zh": "气泡弹窗 · 两段回弹",
+    "goalEn": "a speech bubble popping in: overshoot to 1.05, dip to .97, settle at 1, then swell and fade out",
+    "goalZh": "气泡弹窗弹出：先冲到 1.05 再回压 .97 落到 1，停 2 秒后放大淡出",
+    "params": [
+      {
+        "k": "In",
+        "v": "scale 0 → 1.05 · 233ms · (.33,0)(.67,1)"
+      },
+      {
+        "k": "Dip",
+        "v": "1.05 → .97 · 200ms @233"
+      },
+      {
+        "k": "Settle",
+        "v": ".97 → 1 · 233ms @433"
+      },
+      {
+        "k": "Opacity",
+        "v": "0→1 / 1→.9259 / .9259→1 同拍"
+      },
+      {
+        "k": "Out",
+        "v": "1→1.05 133ms @2000 · 淡出+缩到 0 200ms @2133"
+      }
+    ],
+    "specEn": "scale 0→1.05 233 · .97 200 · 1 233 · out 1.05/0 200 @2133",
+    "specZh": "0→1.05 233 · .97 200 · 1 233 · 退场 200 @2133",
+    "source": "FamJoy › Leona › 气泡弹窗",
+    "code": "b.animate([{transform:'scale(0)'},{transform:'scale(1.05)'}],{duration:233,easing:'cubic-bezier(.33,0,.67,1)',fill:'both'});\nb.animate([{transform:'scale(1.05)'},{transform:'scale(.97)'}],{duration:200,delay:233,fill:'both'});\nb.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:233,delay:433,fill:'both'});\nb.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:133,delay:2000,fill:'both'});\nb.animate([{opacity:1},{opacity:0}],{duration:200,delay:2133,fill:'both'});",
+    "video": null,
+    "duration": null,
+    "block": "气泡弹窗",
+    "aspect": null,
+    "focus": null,
+    "demo": "bubblepop",
+    "reuse": "high",
+    "anchor": "center",
+    "number": 20
+  },
+  {
+    "id": "f03",
+    "cat": "overlay",
+    "zh": "大尺寸底部面板滑入",
+    "en": "Tall bottom sheet slide-in",
+    "goalZh": "底部面板向上滑入，遮罩先于面板稳定。关闭时面板加速滑回底部。",
+    "goalEn": "Slide a tall sheet up over a dimming backdrop. Dismiss it in a shorter downward slide.",
+    "specZh": "Y 812 → 0px · 400ms",
+    "specEn": "Y 812 → 0px · 400ms",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F03 底部弹窗 上拉面板 抽屉 bottom sheet Figma 时间轴导出 底部面板向上滑入，遮罩先于面板稳定。关闭时面板加速滑回底部。 弹层菜单 Overlays 面板与抽屉 Sheets and drawers",
+    "origin": "figma",
+    "video": "assets/famjoy/F03.mp4",
+    "duration": 2,
+    "block": "F03",
+    "code": "/* 蒙层 · 778:37376 */\nanimation: kf_778_37376_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37376_opacity_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); opacity: 0; } 14.998% { opacity: 1; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 1, 1); opacity: 1; } 59.982% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 底部大弹窗 · 778:37377 */\ntranslate: 0px 812px; transform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_778_37377_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37377_translate_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); translate: 0px 812px; } 20.003% { translate: 0px 0px; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); translate: 0px 0px; } 59.982% { translate: 0px 812px; } 100% { translate: 0px 812px; } }",
+    "params": [
+      {
+        "k": "进入",
+        "v": "遮罩 300ms，面板 400ms。两者使用 (.05,.7,.1,1)。"
+      },
+      {
+        "k": "退出",
+        "v": "示例从 1000ms 开始，约 200ms 下移并撤下遮罩。"
+      },
+      {
+        "k": "复用",
+        "v": "用面板实际高度计算滑入距离，避免直接复用示例的 812px。"
+      }
+    ],
+    "scene": "overlay",
+    "number": 21,
+    "poster": "assets/famjoy/F03.jpg"
+  },
+  {
+    "id": "f04",
+    "cat": "overlay",
+    "zh": "底部面板弹性展开",
+    "en": "Bottom sheet bounce",
+    "goalZh": "短面板从底部弹出，纵向拉伸后回落。关闭时先轻微上提，再向下退出。",
+    "goalEn": "Lift a compact sheet from the bottom with a vertical stretch and rebound. Nudge it upward before dismissal.",
+    "specZh": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
+    "specEn": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
+    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F04 底部弹窗 上拉弹窗 底部卡片 回弹 bottom sheet Leona 原片 短面板从底部弹出，纵向拉伸后回落。关闭时先轻微上提，再向下退出。 弹层菜单 Overlays 面板与抽屉 Sheets and drawers",
+    "origin": "figma",
+    "video": "assets/famjoy/F04.mp4",
+    "duration": 3,
+    "block": "F04",
+    "code": "[\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.8→1.04\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↑\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"20pt↓\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.04→1\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"8pt↑\",\n    \"delay\": 333,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"12pt↑\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.01\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.01→0.8\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↓\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→0.2\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.2→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]",
+    "params": [
+      {
+        "k": "入场",
+        "v": "167ms 上移，接 167ms 下落和 200ms 回正。遮罩至 20%。"
+      },
+      {
+        "k": "退场",
+        "v": "2000ms 起上提 12pt，随后 167ms 下移 252pt 并淡出。"
+      },
+      {
+        "k": "原型",
+        "v": "原稿未给出有效的目标动作，播放依据为关联录屏。"
+      },
+      {
+        "k": "复用",
+        "v": "按面板实际高度调整位移，回弹时保持底边贴合屏幕。"
+      }
+    ],
+    "scene": "overlay",
+    "number": 21,
+    "poster": "assets/famjoy/F04.jpg"
+  },
+  {
+    "id": "f05",
+    "cat": "feedback",
+    "zh": "复选框勾选与划线",
+    "en": "Checkbox and strikethrough",
+    "goalZh": "勾选列表项时，同步画出对勾和文字删除线，再用较浅的文字标记完成状态。",
+    "goalEn": "Draw the checkmark and strikethrough together while dimming the completed item.",
+    "specZh": "Scale 1 → .98 → 1 · 300ms",
+    "specEn": "Scale 1 → .98 → 1 · 300ms",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F05 复选框 任务完成 打勾 删除线 勾选 checkbox Figma 时间轴导出 勾选列表项时，同步画出对勾和文字删除线，再用较浅的文字标记完成状态。 点击选择 Controls 选中切换 Selection",
+    "origin": "figma",
+    "video": "assets/famjoy/F05.mp4",
+    "duration": 2,
+    "block": "F05",
+    "code": "/* 选项 · 778:67233 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_67233_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_67233_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.01% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 10.022% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* Task and assignee · 778:70917 */\nanimation: kf_778_70917_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70917_opacity_0 { 0% { animation-timing-function: ease; opacity: 1; } 15.021% { opacity: 0.7; } 100% { opacity: 0.7; } }\n\n/* Vector 4162 · 778:70910 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_70910_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70910_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }\n\n/* 勾选框 · 778:39628 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.5; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.5)); transform-origin: 50% 50%; animation: kf_778_39628_opacity_0 2s linear, kf_778_39628_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39628_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 10.022% { opacity: 1; } 100% { opacity: 1; } } @keyframes kf_778_39628_scale_0 { 0% { --scale-transform: 0.5; } 1.667% { --scale-transform: 0.624016; } 3.333% { --scale-transform: 0.824934; } 5% { --scale-transform: 0.967761; } 6.667% { --scale-transform: 1.030484; } 8.333% { --scale-transform: 1.039241; } 10% { --scale-transform: 1.02574; } 11.667% { --scale-transform: 1.01026; } 13.333% { --scale-transform: 1.000615; } 15% { --scale-transform: 0.997036; } 16.667% { --scale-transform: 0.99702; } 18.333% { --scale-transform: 0.998298; } 20% { --scale-transform: 0.999443; } 21.666% { --scale-transform: 1.000072; } 23.333% { --scale-transform: 1.000258; } 25% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 勾号 · 778:39630 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_39630_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39630_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }",
+    "params": [
+      {
+        "k": "选项",
+        "v": "前 200ms 先压缩后还原，文字 300ms 降至 70%。"
+      },
+      {
+        "k": "完成态",
+        "v": "框从 0.5 放大，约 1.039 后回稳。对号与删除线在 300ms 内画完。"
+      },
+      {
+        "k": "复用",
+        "v": "只在勾选代表完成时加入删除线。取消勾选时同步还原文字。"
+      }
+    ],
+    "scene": "control",
+    "number": 22,
+    "poster": "assets/famjoy/F05.jpg"
+  },
+  {
+    "id": "f06",
+    "cat": "overlay",
+    "zh": "顶部轻提示滑入",
+    "en": "Top toast slide-in",
+    "goalZh": "轻提示从顶部向下滑入并渐显，短暂停留后向上滑出并淡去。",
+    "goalEn": "Slide a toast down from the top and fade it in. After a short hold, reverse the motion.",
+    "specZh": "Y −24 → 0px · 250ms · 停留约 4s",
+    "specEn": "Y −24 → 0px · 250ms · 停留约 4s",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F06 顶部提示 Toast 轻提示 消息提示 横幅 Figma 时间轴导出 轻提示从顶部向下滑入并渐显，短暂停留后向上滑出并淡去。 反馈引导 Feedback 提示引导 Hints and guides",
+    "origin": "figma",
+    "video": "assets/famjoy/F06.mp4",
+    "duration": 5,
+    "block": "F06",
+    "code": "/* toast居中提示 · 778:34122 */\n@property --translateY-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateY-transform: -24px; transform: var(--motion-layout-transform, translate(0px)) translateY(var(--translateY-transform, -24px)); transform-origin: 50% 50%; animation: kf_778_34122_opacity_0 5s linear, kf_778_34122_translateY_0 5s linear; animation-iteration-count: infinite; @keyframes kf_778_34122_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 3.009% { opacity: 1; } 85.001% { animation-timing-function: ease-in; opacity: 1; } 89.001% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_778_34122_translateY_0 { 0% { animation-timing-function: ease; --translateY-transform: -24px; } 5.005% { --translateY-transform: 0px; } 85.001% { animation-timing-function: ease-in; --translateY-transform: 0px; } 89.001% { --translateY-transform: -24px; } 100% { --translateY-transform: -24px; } }",
+    "params": [
+      {
+        "k": "进入",
+        "v": "透明度 0→1 约 150ms，Y −24→0px 约 250ms。"
+      },
+      {
+        "k": "退出",
+        "v": "示例在 4250–4450ms 淡出并向上移回。"
+      },
+      {
+        "k": "复用",
+        "v": "停留时长按文案长度和操作需求调整，顶部位置避开安全区。"
+      }
+    ],
+    "scene": "feedback",
+    "number": 23,
+    "poster": "assets/famjoy/F06.jpg"
+  },
+  {
+    "id": "td-toast-open-close",
+    "origin": "transitions",
+    "cat": "overlay",
+    "en": "Toast open/close",
+    "zh": "浮动提示弹出与收起",
+    "goalEn": "Rises in with fade, blur and scale",
+    "goalZh": "上升出现，带淡入、模糊与缩放",
+    "params": [
+      {
+        "k": "toast-open",
+        "v": "350ms"
+      },
+      {
+        "k": "toast-close",
+        "v": "250ms"
+      },
+      {
+        "k": "toast-distance",
+        "v": "16px"
+      },
+      {
+        "k": "toast-blur",
+        "v": "2px"
+      },
+      {
+        "k": "toast-scale",
+        "v": "0.97"
+      },
+      {
+        "k": "toast-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      }
+    ],
+    "specEn": "Rises in with fade, blur and scale",
+    "specZh": "上升出现，带淡入、模糊与缩放",
+    "source": "Transitions.dev › Essential › Toast open/close",
+    "url": "https://transitions.dev/detail.html?t=toast-open-close",
+    "code": "/* Transitions.dev — Toast open / close */\n\n/*\n  Usage:\n    <div class=\"t-toast\" data-open=\"false\"> … </div>\n\n  Toggle `.is-open` on the toast. It rises from below with a\n  fade + cross-blur + slight scale; opening uses the slower\n  open clock, the resting (closed) transition uses the faster\n  close clock, so a single class gives the open/close asymmetry.\n*/\n\n:root {\n  --toast-open: 350ms;\n  --toast-close: 250ms;\n  --toast-distance: 16px;\n  --toast-blur: 2px;\n  --toast-scale: 0.97;\n  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-toast {\n  opacity: 0;\n  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));\n  filter: blur(var(--toast-blur));\n  will-change: transform, opacity, filter;\n  transition:\n    opacity var(--toast-close) var(--toast-ease),\n    transform var(--toast-close) var(--toast-ease),\n    filter var(--toast-close) var(--toast-ease);\n}\n.t-toast.is-open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n  filter: blur(0);\n  transition:\n    opacity var(--toast-open) var(--toast-ease),\n    transform var(--toast-open) var(--toast-ease),\n    filter var(--toast-open) var(--toast-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-toast { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.35,
+    "block": "Essential",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 23
+  },
+  {
+    "id": "f07",
+    "cat": "card",
+    "zh": "单选卡片切换",
+    "en": "Single-select card transition",
+    "goalZh": "按下时卡片轻微缩小，原卡片的选中样式淡出，新卡片同步显示选中样式。",
+    "goalEn": "Compress the pressed card and crossfade selection from the previous card to the new one.",
+    "specZh": "Scale .98 · 200ms",
+    "specEn": "Scale .98 · 200ms",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F07 单选切换 选项卡片 单选框 radio Figma 时间轴导出 按下时卡片轻微缩小，原卡片的选中样式淡出，新卡片同步显示选中样式。 点击选择 Controls 选中切换 Selection",
+    "origin": "figma",
+    "video": "assets/famjoy/F07.mp4",
+    "duration": 2,
+    "block": "F07",
+    "code": "/* 选项一 · 778:55494 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55494_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55494_scale_0 { 0% { --scale-transform: 1; } 39.976% { animation-timing-function: ease-in-out; --scale-transform: 1; } 44.985% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 49.973% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55488 */\nanimation: kf_778_55488_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55488_opacity_0 { 0% { opacity: 1; } 5.009% { opacity: 0; } 39.976% { opacity: 0; } 49.973% { opacity: 1; } 100% { opacity: 1; } }\n\n/* 选项二 · 778:55432 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55432_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55432_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.009% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 9.997% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55422 */\nanimation: kf_778_55422_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55422_opacity_0 { 0% { opacity: 0; } 9.997% { opacity: 1; } 39.976% { animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); opacity: 1; } 44.985% { opacity: 0; } 100% { opacity: 0; } }",
+    "params": [
+      {
+        "k": "时序",
+        "v": "旧选中样式约 100ms 淡出，新样式约 200ms 显现。"
+      },
+      {
+        "k": "反向",
+        "v": "约 800ms 开始演示反向切换，第二次动作不应由定时器自动触发。"
+      },
+      {
+        "k": "复用",
+        "v": "按下只提供缩放反馈，确认选择后再切换状态。始终保留唯一选中项。"
+      }
+    ],
+    "scene": "control",
+    "number": 24,
+    "poster": "assets/famjoy/F07.jpg"
+  },
+  {
+    "id": "f08",
+    "cat": "overlay",
+    "zh": "悬浮按钮展开菜单",
+    "en": "Floating action menu expansion",
+    "goalZh": "点击悬浮按钮，加号旋转成关闭图标，多个菜单项依次弹出。再次点击时收回。",
+    "goalEn": "Rotate the plus into a close icon and reveal the actions in sequence. Tap again to collapse.",
+    "specZh": "0 / 67 / 133 / 200ms · Scale 1 → 3.2 → 3",
+    "specEn": "0 / 67 / 133 / 200ms · Scale 1 → 3.2 → 3",
+    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F08 FAB 浮动操作按钮 悬浮菜单 快捷菜单 错峰展开 Leona 原片 点击悬浮按钮，加号旋转成关闭图标，多个菜单项依次弹出。再次点击时收回。 弹层菜单 Overlays 菜单展开 Menus",
+    "origin": "figma",
+    "video": "assets/famjoy/F08.mp4",
+    "duration": 4,
+    "block": "F08",
+    "code": "[\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"-45→15\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"15→0\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→-60\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"-60→-45\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"76pt←\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"324pt↑\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 467,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 467,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2000,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2000,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"76pt→\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"324pt↓\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"100pt←\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"542pt↑\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 400,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 400,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2033,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2033,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"100pt→\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"542pt↓\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"158pt←\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"764pt↑\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 333,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 333,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2067,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2067,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"158pt→\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"764pt↓\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"114pt←\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"982pt↑\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2100,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2100,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"114pt→\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"982pt↓\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"页面模糊\",\n    \"property\": \"模糊度\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→90\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"页面模糊\",\n    \"property\": \"模糊度\",\n    \"anchor\": \"中心\",\n    \"value\": \"90→0\",\n    \"delay\": 2400,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色 2 Copy\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→0.07\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0,0,1,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色 2 Copy\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.07→0\",\n    \"delay\": 2400,\n    \"duration\": 167,\n    \"bezier\": \"0,0,1,1\"\n  }\n]",
+    "params": [
+      {
+        "k": "图标",
+        "v": "−45°→15°→0°，回收时 0°→−60°→−45°。"
+      },
+      {
+        "k": "选项",
+        "v": "各自按原标注位移，回落 58pt。回收起点依次为 2000、2033、2067、2100ms。"
+      },
+      {
+        "k": "背景",
+        "v": "模糊 0→90，蒙层至 .07。标注值基于源工程。"
+      },
+      {
+        "k": "复用",
+        "v": "按菜单项数量安排错开时间，收起后隐藏选项并禁用点击。"
+      }
+    ],
+    "scene": "overlay",
+    "number": 25,
+    "poster": "assets/famjoy/F08.jpg"
+  },
+  {
+    "id": "cz-entry-expand",
+    "origin": "dingtalk",
+    "cat": "overlay",
+    "en": "Right-side shortcut rail",
+    "zh": "右侧快捷菜单展开",
+    "goalEn": "Press the circular trigger on the right to reveal four stacked shortcuts.",
+    "goalZh": "右侧圆形入口按下回弹，竖排菜单向下展开，四个图标依次出现",
+    "params": [
+      {
+        "k": "Entry",
+        "v": "Scale 1→0.8 · 200ms · then 0.8→1 · 300ms linear"
+      },
+      {
+        "k": "Panel",
+        "v": "Height 0→1 · 400ms · @500"
+      },
+      {
+        "k": "Icons",
+        "v": "Opacity 0→1 · 200ms · @500, +5ms each"
+      },
+      {
+        "k": "复用",
+        "v": "菜单高度随选项数量变化，收起后移除隐藏选项的点击区域。"
+      }
+    ],
+    "specEn": "pull 200 · release 300 · panel 400 @500 · icons +5ms",
+    "specZh": "压下 200 · 回弹 300 · 面板 400 @500 · 图标逐个 +5ms",
+    "source": "Catzy › 交互文档 › 首页按钮优化",
+    "code": "entry.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:500, easing:'cubic-bezier(.25,.1,.25,1)', fill:'both'});\nrail.animate({clipPath:['inset(0 0 100% round 19px)','inset(0 round 19px)']},{duration:400,delay:500,fill:'both'});\nicons.forEach((el,i)=>el.animate({opacity:[0,1]},{duration:200,delay:500+i*5,fill:'both'}));",
+    "video": "assets/v/cz-entry-expand.mp4",
+    "poster": null,
+    "duration": null,
+    "block": "展开",
+    "aspect": null,
+    "focus": null,
+    "demo": "entry",
+    "reuse": "high",
+    "family": "press",
+    "anchor": "bottom",
+    "number": 25,
+    "aliases": "弹层菜单 Overlays 菜单展开 Menus 悬浮菜单逐项展开 Staggered floating menu"
+  },
+  {
+    "id": "td-dropdown-menu-morph",
+    "origin": "transitions",
+    "cat": "overlay",
+    "en": "Dropdown menu morph",
+    "zh": "下拉菜单变形",
+    "goalEn": "Button morphs into a menu surface",
+    "goalZh": "按钮变形为菜单面板",
+    "params": [
+      {
+        "k": "morph-open-dur",
+        "v": "350ms"
+      },
+      {
+        "k": "morph-close-dur",
+        "v": "250ms"
+      },
+      {
+        "k": "morph-ease",
+        "v": "cubic-bezier(0.34, 1.25, 0.64, 1)"
+      },
+      {
+        "k": "morph-close-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "k": "morph-r-closed",
+        "v": "40px"
+      },
+      {
+        "k": "morph-r-open",
+        "v": "20px"
+      },
+      {
+        "k": "morph-fade-dur",
+        "v": "200ms"
+      },
+      {
+        "k": "morph-slide",
+        "v": "40px"
+      },
+      {
+        "k": "morph-rotate",
+        "v": "45deg"
+      },
+      {
+        "k": "morph-scale",
+        "v": "0.97"
+      },
+      {
+        "k": "morph-blur",
+        "v": "2px"
+      }
+    ],
+    "specEn": "Button morphs into a menu surface",
+    "specZh": "按钮变形为菜单面板",
+    "source": "Transitions.dev › Essential › Dropdown menu morph",
+    "url": "https://transitions.dev/detail.html?t=dropdown-menu-morph",
+    "code": "/* Transitions.dev — Plus to menu morph */\n\n/*\n  Usage:\n    <div class=\"t-morph\" data-open=\"false\">\n      <div class=\"t-morph-menu\"> … menu items … </div>\n      <button class=\"t-morph-plus\" aria-expanded=\"false\">+</button>\n    </div>\n\n  Toggle `data-open` on the container (and `aria-expanded`\n  on the button). CSS animates the surface size + corner\n  radius and cross-fades the plus ↔ menu. Wrap the morph in\n  a relatively-positioned anchor sized to the OPEN footprint\n  if you want it to grow out of a fixed corner.\n*/\n\n:root {\n  --morph-open-dur: 350ms;\n  --morph-close-dur: 250ms;\n  --morph-ease: cubic-bezier(0.34, 1.25, 0.64, 1);\n  --morph-close-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --morph-r-closed: 40px;\n  --morph-r-open: 20px;\n  --morph-fade-dur: 200ms;\n  --morph-slide: 40px;\n  --morph-rotate: 45deg;\n  --morph-scale: 0.97;\n  --morph-blur: 2px;\n}\n\n/* Closed: a small circular button. Open: a rounded panel.\n   Width/height/border-radius animate; the open state uses a\n   bouncier ease than the close. */\n.t-morph {\n  position: relative;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--morph-r-closed);\n  overflow: hidden;\n  transition:\n    width var(--morph-close-dur) var(--morph-close-ease),\n    height var(--morph-close-dur) var(--morph-close-ease),\n    border-radius var(--morph-close-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] {\n  width: 183px;\n  height: 172px;\n  border-radius: var(--morph-r-open);\n  transition:\n    width var(--morph-open-dur) var(--morph-ease),\n    height var(--morph-open-dur) var(--morph-ease),\n    border-radius var(--morph-open-dur) var(--morph-ease);\n}\n/* Plus fades + slides out and the icon rotates into an ×. */\n.t-morph-plus {\n  position: absolute;\n  inset: auto 0 0 auto;\n  width: 40px; height: 40px;\n  display: grid; place-items: center;\n  border: 0; background: transparent; cursor: pointer;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph-plus svg {\n  transition: transform var(--morph-open-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-plus {\n  opacity: 0;\n  transform: translateX(calc(-1 * var(--morph-slide)));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n}\n.t-morph[data-open=\"true\"] .t-morph-plus svg {\n  transform: scale(var(--morph-scale)) rotate(var(--morph-rotate));\n}\n/* Menu starts slid in + scaled + blurred; reveals on open. */\n.t-morph-menu {\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  transform: translateX(var(--morph-slide)) scale(var(--morph-scale));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-menu {\n  opacity: 1;\n  transform: translateX(0) scale(1);\n  filter: blur(0);\n  pointer-events: auto;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-morph, .t-morph-plus, .t-morph-menu { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.35,
+    "block": "Essential",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 25
+  },
+  {
+    "id": "f09",
+    "cat": "overlay",
+    "zh": "居中弹窗缩放渐显",
+    "en": "Centered dialog scale and fade",
+    "goalZh": "遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。",
+    "goalEn": "Dim the background first, then scale and fade the dialog in with a slight bounce. Fade both out together.",
+    "specZh": "100ms 延迟 · Scale .8 → 1",
+    "specEn": "100ms 延迟 · Scale .8 → 1",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F09 模态弹窗 居中弹出 确认弹窗 弹性缩放 modal Figma 时间轴导出 遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。 弹层菜单 Overlays 居中弹窗 Dialogs",
+    "origin": "figma",
+    "video": "assets/famjoy/F09.mp4",
+    "duration": 2,
+    "block": "F09",
+    "code": "/* 蒙层 · 1018:42907 */\nanimation: kf_1018_42907_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42907_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 居中弹窗 · 1018:42908 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.8; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.8)); transform-origin: 50% 50%; animation: kf_1018_42908_opacity_0 2s linear, kf_1018_42908_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42908_opacity_0 { 0% { opacity: 0; } 5.019% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_1018_42908_scale_0 { 0% { --scale-transform: 0.8; } 5.019% { --scale-transform: 0.8; } 6.667% { --scale-transform: 0.826293; } 8.333% { --scale-transform: 0.883072; } 10% { --scale-transform: 0.942742; } 11.667% { --scale-transform: 0.98945; } 13.333% { --scale-transform: 1.017656; } 15% { --scale-transform: 1.028831; } 15.011% { --scale-transform: 1.028858; } 16.667% { --scale-transform: 1.027935; } 18.333% { --scale-transform: 1.020632; } 20% { --scale-transform: 1.011594; } 21.666% { --scale-transform: 1.003807; } 23.333% { --scale-transform: 0.998605; } 25% { --scale-transform: 0.99609; } 26.666% { --scale-transform: 0.995663; } 28.333% { --scale-transform: 0.996486; } 30% { --scale-transform: 0.997795; } 31.666% { --scale-transform: 0.99905; } 33.333% { --scale-transform: 0.999971; } 35% { --scale-transform: 1.000483; } 40% { --scale-transform: 1.000647; } 41.666% { --scale-transform: 1.000205; } 43.333% { --scale-transform: 1.000048; } 100% { --scale-transform: 0.99995; } }",
+    "params": [
+      {
+        "k": "进入",
+        "v": "遮罩 300ms。弹窗从约 100ms 开始，200ms 渐显并弹性放大。"
+      },
+      {
+        "k": "退出",
+        "v": "约 1400–1550ms 淡出遮罩与弹窗。"
+      },
+      {
+        "k": "复用",
+        "v": "以弹窗中心为缩放锚点，遮罩覆盖可操作区域，关闭时恢复原页面焦点。"
+      }
+    ],
+    "scene": "overlay",
+    "number": 26,
+    "poster": "assets/famjoy/F09.jpg"
+  },
+  {
+    "id": "f10",
+    "cat": "switch",
+    "zh": "指示器与内容横滑联动",
+    "en": "Synchronized indicator and page slide",
+    "goalZh": "切换相邻选项时，指示器移到新选项下方，内容同步横向切换一屏。",
+    "goalEn": "Move the indicator to the adjacent option while the content slides by one page.",
+    "specZh": "指示器 1 格 · 内容 1 屏 · 300ms",
+    "specEn": "指示器 1 格 · 内容 1 屏 · 300ms",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F10 标签切换 分页指示器 横向切换 Tab 联动 Figma 时间轴导出 切换相邻选项时，指示器移到新选项下方，内容同步横向切换一屏。 页面转场 Transitions 滑动翻页 Paging slide 横向滑切 分段按钮 横向翻页 页面转场 Transitions 滑动翻页 Paging",
+    "origin": "figma",
+    "video": "assets/famjoy/F10.mp4",
+    "duration": 2,
+    "block": "F10",
+    "code": "/* Tue 25 · 778:43739 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43739_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43739_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Tue 27 · 778:43736 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43736_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43736_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227568 · 778:42780 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_42780_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42780_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: -402px; } 49.983% { animation-timing-function: ease; --translateX-transform: -402px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227569 · 778:42935 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateX-transform: 402px; transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 402px)); transform-origin: 50% 50%; animation: kf_778_42935_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42935_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 402px; } 15% { --translateX-transform: 0px; } 49.983% { animation-timing-function: ease; --translateX-transform: 0px; } 65.002% { --translateX-transform: 402px; } 100% { --translateX-transform: 402px; } }",
+    "params": [
+      {
+        "k": "前进",
+        "v": "示例中指示器 X +53px，旧列表 0→−402px，新列表 402→0px。"
+      },
+      {
+        "k": "返回",
+        "v": "1000–1300ms 演示反向。指示器与列表起止同步，曲线可不同。"
+      },
+      {
+        "k": "复用",
+        "v": "指示器位移取两个选项中心的距离，页面位移取容器宽度。两者同时结束。"
+      },
+      {
+        "k": "分段联动备选",
+        "v": "指示器和内容同步横移 300ms，或使用张力 200、摩擦 23 的弹簧。"
+      }
+    ],
+    "scene": "navigation",
+    "number": 27,
+    "poster": "assets/famjoy/F10.jpg"
+  },
+  {
+    "id": "td-tabs-sliding",
+    "origin": "transitions",
+    "cat": "switch",
+    "en": "Tabs sliding",
+    "zh": "标签滑动",
+    "goalEn": "Pill indicator follows the active tab",
+    "goalZh": "胶囊指示器跟随当前标签",
+    "params": [
+      {
+        "k": "tabs-dur",
+        "v": "250ms"
+      },
+      {
+        "k": "tabs-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "k": "tabs-text-muted",
+        "v": "rgba(15, 15, 15, 0.8)"
+      },
+      {
+        "k": "tabs-text-active",
+        "v": "#0f0f0f"
+      },
+      {
+        "k": "tabs-bar-bg",
+        "v": "#f1f1f1"
+      },
+      {
+        "k": "tabs-pill-bg",
+        "v": "#ffffff"
+      }
+    ],
+    "specEn": "Pill indicator follows the active tab",
+    "specZh": "胶囊指示器跟随当前标签",
+    "source": "Transitions.dev › Essential › Tabs sliding",
+    "url": "https://transitions.dev/detail.html?t=tabs-sliding",
+    "code": "/* Transitions.dev — Tabs sliding */\n\n/*\n  Usage:\n    <div class=\"t-tabs\" role=\"tablist\">\n      <span class=\"t-tabs-pill\" aria-hidden=\"true\"></span>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"true\">Plan</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Debug</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Ask</button>\n    </div>\n\n  Wire-up:\n    On click, flip aria-selected on each tab and write the\n    active tab's offsetLeft / offsetWidth onto the pill:\n      pill.style.transform = `translateX(${tab.offsetLeft}px)`;\n      pill.style.width     = `${tab.offsetWidth}px`;\n    On first paint and resize, write the same values WITHOUT\n    a transition (suspend with `transition: none`, force a\n    reflow, restore) so the pill snaps to position before any\n    animation can run.\n*/\n\n:root {\n  --tabs-dur: 250ms;\n  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --tabs-text-muted: rgba(15, 15, 15, 0.8);\n  --tabs-text-active: #0f0f0f;\n  --tabs-bar-bg: #f1f1f1;\n  --tabs-pill-bg: #ffffff;\n}\n\n/* The bar is just a flex container with padding for the pill\n   to sit inside. Tabs sit on z-index: 1, the pill on z-index: 0,\n   so labels read above the pill background. */\n.t-tabs {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  padding: 3px;\n  border-radius: 48px;\n  background: var(--tabs-bar-bg);\n}\n.t-tab {\n  position: relative;\n  appearance: none;\n  border: 0;\n  background: transparent;\n  height: 30px;\n  padding: 4px 12px;\n  color: var(--tabs-text-muted);\n  cursor: pointer;\n  border-radius: 48px;\n  z-index: 1;\n  transition: color var(--tabs-dur) var(--tabs-ease);\n}\n.t-tab:not([aria-selected=\"true\"]):hover,\n.t-tab[aria-selected=\"true\"] {\n  color: var(--tabs-text-active);\n}\n\n/* The pill: width + transform are written inline by JS so\n   the transition tweens between the previous and next\n   measured positions. */\n.t-tabs-pill {\n  position: absolute;\n  top: 3px;\n  left: 0;\n  height: 30px;\n  width: 0;\n  background: var(--tabs-pill-bg);\n  border-radius: 48px;\n  transform: translateX(0);\n  transition:\n    transform var(--tabs-dur) var(--tabs-ease),\n    width     var(--tabs-dur) var(--tabs-ease);\n  will-change: transform, width;\n  z-index: 0;\n  pointer-events: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-tabs-pill, .t-tab { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.25,
+    "block": "Essential",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 27
+  },
+  {
+    "id": "hn-tab-underline",
+    "origin": "dingtalk",
+    "cat": "switch",
+    "en": "Tab Underline Handoff",
+    "zh": "标签下划线交接",
+    "goalEn": "a tab underline shrinking out as the next one grows in, icons inverting colour over 200ms",
+    "goalZh": "tab 下划线一条收、一条长，图标颜色 200ms 反转",
+    "params": [
+      {
+        "k": "Underline",
+        "v": "width 1→0 / 0→1 · 350ms default"
+      },
+      {
+        "k": "Content",
+        "v": "X 横移 340→329 / 259→185 · 350ms"
+      },
+      {
+        "k": "Icon",
+        "v": "color #FFF ↔ #0D0F13 · 200ms"
+      },
+      {
+        "k": "Fade",
+        "v": "opacity 200ms"
+      }
+    ],
+    "specEn": "underline width 350 · content X 350 · icon color 200",
+    "specZh": "下划线宽度 350 · 内容 X 350 · 图标色 200",
+    "source": "HiNoter › Leona › 录音详情页面 tab 切换效果优化",
+    "code": "ul.animate([{width:oldW+'px',left:oldL+'px'},{width:newW+'px',left:newL+'px'}],\n  {duration:350,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\nicon.animate([{color:'#FFFFFF'},{color:'#0D0F13'}],{duration:200,fill:'both'});",
+    "video": null,
+    "duration": null,
+    "block": "录音详情页面 tab 切换效果优化",
+    "aspect": null,
+    "focus": null,
+    "demo": "tabunderline",
+    "reuse": "high",
+    "anchor": "center",
+    "number": 27
+  },
+  {
+    "id": "f14",
+    "cat": "page",
+    "zh": "页面视差推入与返回",
+    "en": "Page push and pop with parallax",
+    "goalZh": "子页面从右侧推入，父页面向左小幅移动并变暗。返回时两页沿原路径复位。",
+    "goalEn": "Push the child page in from the right while the parent shifts left and dims. Reverse both movements on return.",
+    "specZh": "前进 400ms · 返回 280ms",
+    "specEn": "前进 400ms · 返回 280ms",
+    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F14 页面转场 层级导航 侧滑返回 push pop Figma 时间轴导出 子页面从右侧推入，父页面向左小幅移动并变暗。返回时两页沿原路径复位。 页面转场 Transitions 页面进退 Page navigation",
+    "origin": "figma",
+    "video": "assets/famjoy/F14.mp4",
+    "duration": 2,
+    "block": "F14",
+    "code": "/* 页面1 · 1212:56496 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_56496_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56496_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease-in-out; translate: 0px 0px; } 20.025% { translate: -50px 0px; } 71.011% { animation-timing-function: ease; translate: -50px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }\n\n/* Rectangle 42298 · 1212:56497 */\nanimation: kf_1212_56497_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56497_opacity_0 { 0% { opacity: 0; } 10.016% { animation-timing-function: ease; opacity: 0; } 20.025% { opacity: 1; } 76.02% { animation-timing-function: ease; opacity: 1; } 85.019% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 页面2 · 1212:55878 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_55878_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_55878_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease; translate: 0px 0px; } 29.979% { translate: -401px 0px; } 71.011% { animation-timing-function: ease; translate: -401px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }",
+    "params": [
+      {
+        "k": "前进",
+        "v": "约 200ms 起旧页 200ms 左移 50px，遮罩渐显。新页 400ms 左移 401px。"
+      },
+      {
+        "k": "返回",
+        "v": "约 1420–1700ms 双页回位，1520ms 起遮罩退出。"
+      },
+      {
+        "k": "复用",
+        "v": "子页移动一个容器宽度，父页只移动一小段。返回时同步恢复父页亮度。"
+      }
+    ],
+    "scene": "navigation",
+    "number": 28,
+    "poster": "assets/famjoy/F14.jpg"
+  },
+  {
+    "id": "td-page-side-by-side",
+    "origin": "transitions",
+    "cat": "page",
+    "en": "Page side-by-side",
+    "zh": "页面并排切换",
+    "goalEn": "Forward / back page transition",
+    "goalZh": "前进 / 后退页面过渡",
+    "params": [
+      {
+        "k": "page-slide-dur",
+        "v": "250ms"
+      },
+      {
+        "k": "page-fade-dur",
+        "v": "250ms"
+      },
+      {
+        "k": "page-slide-distance",
+        "v": "8px"
+      },
+      {
+        "k": "page-blur",
+        "v": "3px"
+      },
+      {
+        "k": "page-stagger",
+        "v": "0ms"
+      },
+      {
+        "k": "page-exit-enabled",
+        "v": "1"
+      },
+      {
+        "k": "page-slide-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "k": "page-fade-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      }
+    ],
+    "specEn": "Forward / back page transition",
+    "specZh": "前进 / 后退页面过渡",
+    "source": "Transitions.dev › Essential › Page side-by-side",
+    "url": "https://transitions.dev/detail.html?t=page-side-by-side",
+    "code": "/* Transitions.dev — Page side-by-side */\n\n/*\n  Usage:\n    <div class=\"t-page-slide\" data-page=\"1\">\n      <section class=\"t-page\" data-page-id=\"1\">…</section>\n      <section class=\"t-page\" data-page-id=\"2\">…</section>\n    </div>\n\n  State: set data-page=\"1\" or \"2\" on .t-page-slide.\n  Page 1 exits to the left, page 2 exits to the right.\n  --page-exit-enabled (0/1) disables the outgoing slide.\n*/\n\n:root {\n  --page-slide-dur: 250ms;\n  --page-fade-dur: 250ms;\n  --page-slide-distance: 8px;\n  --page-blur: 3px;\n  --page-stagger: 0ms;\n  --page-exit-enabled: 1;\n  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-page-slide {\n  position: relative;\n}\n.t-page-slide .t-page[data-page-id=\"1\"] {\n  --t-page-from-x: calc(var(--page-slide-distance) * -1);\n}\n.t-page-slide .t-page[data-page-id=\"2\"] {\n  --t-page-from-x: var(--page-slide-distance);\n}\n.t-page-slide .t-page {\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  pointer-events: none;\n  transform: translateX(calc(var(--t-page-from-x, 0px) * var(--page-exit-enabled)));\n  filter: blur(calc(var(--page-blur) * var(--page-exit-enabled)));\n  transition:\n    opacity   var(--page-fade-dur)  var(--page-fade-ease),\n    transform var(--page-slide-dur) var(--page-slide-ease),\n    filter    var(--page-slide-dur) var(--page-slide-ease);\n  will-change: opacity, transform, filter;\n}\n.t-page-slide[data-page=\"1\"] .t-page[data-page-id=\"1\"],\n.t-page-slide[data-page=\"2\"] .t-page[data-page-id=\"2\"] {\n  opacity: 1;\n  pointer-events: auto;\n  transform: translateX(0);\n  filter: blur(0);\n  transition-delay: var(--page-stagger);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-page-slide .t-page { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.25,
+    "block": "Essential",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 28
+  },
+  {
+    "id": "press",
+    "cat": "button",
+    "en": "Button press scale",
+    "zh": "按钮按压缩放",
+    "goalEn": "Scale the button down on press and restore it on release or cancellation.",
+    "goalZh": "按下按钮时向中心缩小，松开或取消后恢复原尺寸。",
+    "params": [
+      {
+        "k": "按下",
+        "v": "D44 建议缩至 0.9，100ms。"
+      },
+      {
+        "k": "还原",
+        "v": "200ms，松开或取消时复位。"
+      },
+      {
+        "k": "原片",
+        "v": "两段浮动按钮录像中，按钮可见宽度约从 120 缩至 96px，约为 0.8 倍。第 2 段回弹略过原尺寸。"
+      },
+      {
+        "k": "复用",
+        "v": "只缩放按钮的视觉层，触摸区域保持不变。按下后滑出也要复位。"
+      }
+    ],
+    "specEn": "D44 · 1 → .9 → 1 · 100 / 200ms",
+    "specZh": "文档标注 1 → 0.9 → 1 · 100 / 200ms",
+    "source": "1 交互库 › 3、输入控件 › 按钮",
+    "code": ".button-face { transition: transform 200ms ease-out; }\nbutton:active .button-face { transform: scale(.9); transition-duration: 100ms; }",
+    "video": "assets/famjoy/D44-2.mp4",
+    "poster": "assets/famjoy/D44-2.jpg",
+    "duration": 2.8833,
+    "block": "D44-2 / D44-3",
+    "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
+    "origin": "dingtalk",
+    "scene": "control",
+    "number": 29,
+    "reuse": "high",
+    "aspect": 2.1653333333333333
+  },
+  {
+    "id": "ic-button-tint",
+    "origin": "dingtalk",
+    "cat": "button",
+    "en": "Button press tint",
+    "zh": "按钮按压变色",
+    "goalEn": "Tint the button on press and restore its color on release or cancellation.",
+    "goalZh": "按下时按钮底色加深，松开或取消时淡回原色。",
+    "params": [
+      {
+        "k": "Fill",
+        "v": "none → #AADDFF · 100ms · linear"
+      },
+      {
+        "k": "Opacity",
+        "v": "fade back 200ms from 100ms"
+      },
+      {
+        "k": "复用",
+        "v": "按压颜色沿用当前主题，松手后恢复，避免与持续选中混淆。"
+      }
+    ],
+    "specEn": "fill 100 linear · revert 200",
+    "specZh": "填色 100ms · 恢复 200ms",
+    "source": "1 交互库 › 3、输入控件 › 按钮",
+    "code": ".action { transition: background-color 200ms linear; }\n.action:active { background-color: #AADDFF; transition-duration: 100ms; }",
+    "video": "assets/famjoy/D44-1.mp4",
+    "poster": "assets/famjoy/D44-1.jpg",
+    "duration": 2.9333,
+    "block": "D44-1",
+    "reuse": "high",
+    "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
+    "scene": "control",
+    "number": 29,
+    "aspect": 2.1653333333333333
+  },
+  {
+    "id": "l8-press-collapse",
+    "origin": "dingtalk",
+    "cat": "button",
+    "en": "Press Collapse",
+    "zh": "按钮压扁回弹",
+    "goalEn": "an action button squashing to 0.8 then springing back while a popover drops",
+    "goalZh": "操作按钮压到 0.8 再回弹，同时浮窗落下",
+    "params": [
+      {
+        "k": "Down",
+        "v": "Scale 1→0.8 · 100ms · default"
+      },
+      {
+        "k": "Up",
+        "v": "Scale 0.8→1 · 200ms · default"
+      },
+      {
+        "k": "Popover",
+        "v": "Y 20pt↓ · 200ms + Opacity 0→1 · 100ms"
+      }
+    ],
+    "specEn": "scale 1→.8 (100) →1 (200) · popover 20pt 200",
+    "specZh": "缩放 1→.8（100）→1（200）· 浮窗下移 20pt 200",
+    "source": "Love8 › 交互文档 › 控件 › 4、反馈控件 › 弹窗 › Love8-相机_功能操作浮窗",
+    "code": "btn.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:300, easing:'cubic-bezier(.25,.1,.5,1)', fill:'both'});",
+    "video": null,
+    "frameOnly": true,
+    "duration": null,
+    "block": "进入",
+    "aspect": null,
+    "focus": null,
+    "demo": "collapse",
+    "reuse": "mid",
+    "family": "press",
+    "anchor": "bottom",
+    "number": 29
+  },
+  {
+    "id": "text-swap",
+    "cat": "text",
+    "en": "Text fade transition",
+    "zh": "文字淡出与替换",
+    "goalEn": "Fade out the old text before fading in its replacement at the same position.",
+    "goalZh": "原文字淡出后，新文字在同一位置淡入。",
+    "params": [
+      {
+        "k": "Out",
+        "v": "300ms linear"
+      },
+      {
+        "k": "In",
+        "v": "300ms linear"
+      },
+      {
+        "k": "复用",
+        "v": "预留最长文案所需空间，避免文字替换带动周围布局跳动。"
+      }
+    ],
+    "specEn": "Fade out 300ms · fade in 300ms · linear",
+    "specZh": "淡出 300ms · 淡入 300ms · 线性",
+    "source": "1 交互库 › 2、展示控件 › 文本",
+    "code": "async function replaceText(node, text) {\n  const fade = node.animate([{opacity:1},{opacity:0}], {duration:300,fill:\"forwards\"});\n  await fade.finished;\n  node.textContent = text;\n  fade.cancel();\n  node.animate([{opacity:0},{opacity:1}], {duration:300});\n}",
+    "video": "assets/famjoy/D43-1.mp4",
+    "poster": "assets/famjoy/D43-1.jpg",
+    "duration": 4.2167,
+    "block": "D43-1",
+    "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
+    "origin": "dingtalk",
+    "scene": "content",
+    "number": 30,
+    "reuse": "high",
+    "aspect": 2.171122994652406
+  },
+  {
+    "id": "td-text-states-swap",
+    "origin": "transitions",
+    "cat": "text",
+    "en": "Text states swap",
+    "zh": "文案状态切换",
+    "goalEn": "Text swap transition with blur",
+    "goalZh": "带模糊的文案切换过渡",
+    "params": [
+      {
+        "k": "text-swap-dur",
+        "v": "150ms"
+      },
+      {
+        "k": "text-swap-translate-y",
+        "v": "4px"
+      },
+      {
+        "k": "text-swap-blur",
+        "v": "2px"
+      },
+      {
+        "k": "text-swap-ease",
+        "v": "ease-in-out"
+      }
+    ],
+    "specEn": "Text swap transition with blur",
+    "specZh": "带模糊的文案切换过渡",
+    "source": "Transitions.dev › Essential › Text states swap",
+    "url": "https://transitions.dev/detail.html?t=text-states-swap",
+    "code": "/* Transitions.dev — Text states swap */\n\n/*\n  Usage:\n    <span class=\"t-text-swap\">Processing…</span>\n\n  Driven by JS (three-phase sequence):\n    1. Add `.is-exit`  -> old text slides up + blurs + fades.\n    2. After --text-swap-dur: change textContent, then add\n       `.is-enter-start` (jumps to below, no transition).\n    3. Force reflow, remove `.is-enter-start` so the new text\n       animates back to 0 with the default transition.\n*/\n\n:root {\n  --text-swap-dur: 150ms;\n  --text-swap-translate-y: 4px;\n  --text-swap-blur: 2px;\n  --text-swap-ease: ease-in-out;\n}\n\n.t-text-swap {\n  display: inline-block;\n  transform: translateY(0);\n  filter: blur(0);\n  opacity: 1;\n  transition:\n    transform var(--text-swap-dur) var(--text-swap-ease),\n    filter    var(--text-swap-dur) var(--text-swap-ease),\n    opacity   var(--text-swap-dur) var(--text-swap-ease);\n  will-change: transform, filter, opacity;\n}\n.t-text-swap.is-exit {\n  transform: translateY(calc(var(--text-swap-translate-y) * -1));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n}\n.t-text-swap.is-enter-start {\n  transform: translateY(var(--text-swap-translate-y));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n  transition: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-text-swap { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.15,
+    "block": "Essential",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 30
+  },
+  {
+    "id": "td-texts-reveal",
+    "origin": "transitions",
+    "cat": "text",
+    "en": "Texts reveal",
+    "zh": "文字揭示",
+    "goalEn": "Two lines rise with offset stagger",
+    "goalZh": "两行文字错峰上升",
+    "params": [
+      {
+        "k": "stagger-dur",
+        "v": "500ms"
+      },
+      {
+        "k": "stagger-distance",
+        "v": "12px"
+      },
+      {
+        "k": "stagger-stagger",
+        "v": "40ms"
+      },
+      {
+        "k": "stagger-blur",
+        "v": "3px"
+      },
+      {
+        "k": "stagger-ease",
+        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+      }
+    ],
+    "specEn": "Two lines rise with offset stagger",
+    "specZh": "两行文字错峰上升",
+    "source": "Transitions.dev › Texts › Texts reveal",
+    "url": "https://transitions.dev/detail.html?t=texts-reveal",
+    "code": "/* Transitions.dev — Texts reveal */\n\n/*\n  Usage:\n    <div class=\"t-stagger\">\n      <strong class=\"t-stagger-line t-stagger-line--1\">…</strong>\n      <span class=\"t-stagger-line t-stagger-line--2\">…</span>\n    </div>\n\n  State:\n    - Add `.is-shown` to play the staggered entrance.\n    - Add `.is-hiding` (and remove `.is-shown`) to fade\n      out in place over a short 200ms — independent of the\n      entrance timing so the exit doesn't replay the stagger.\n\n  Add more lines by adding `.t-stagger-line--N` with\n  `transition-delay: calc(var(--stagger-stagger) * (N - 1))`.\n*/\n\n:root {\n  --stagger-dur: 500ms;\n  --stagger-distance: 12px;\n  --stagger-stagger: 40ms;\n  --stagger-blur: 3px;\n  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* Lines start translated down + blurred + invisible; .is-shown\n   on the parent flips them to their resting state. The second\n   line's transition-delay holds it back by --stagger-stagger\n   so the eye lands on the headline first. */\n.t-stagger-line {\n  display: block;\n  opacity: 0;\n  transform: translateY(var(--stagger-distance));\n  filter: blur(var(--stagger-blur));\n  transition:\n    opacity   var(--stagger-dur) var(--stagger-ease),\n    transform var(--stagger-dur) var(--stagger-ease),\n    filter    var(--stagger-dur) var(--stagger-ease);\n  will-change: transform, opacity, filter;\n}\n.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }\n\n.t-stagger.is-shown .t-stagger-line {\n  opacity: 1;\n  transform: translateY(0);\n  filter: blur(0);\n}\n/* Exit decouples from the stagger: same fade for every line,\n   no Y return, no blur — so the disappearance reads as a\n   single quiet fade instead of a reverse reveal. */\n.t-stagger.is-hiding .t-stagger-line {\n  opacity: 0;\n  transform: translateY(0);\n  filter: blur(0);\n  transition:\n    opacity 200ms ease,\n    transform 0s linear,\n    filter 0s linear;\n  transition-delay: 0s;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-stagger-line { transition: none !important; }\n}",
+    "video": null,
+    "duration": 0.5,
+    "block": "Texts",
+    "aspect": null,
+    "focus": "center 50%",
+    "anchor": "center",
+    "pro": false,
+    "number": 31
+  },
+  {
+    "id": "l8-photo-deck",
+    "origin": "dingtalk",
+    "cat": "card",
+    "en": "Photo Deck Deal",
+    "zh": "照片卡片飞入",
+    "goalEn": "photo cards flying in with spring and rotation after a battle",
+    "goalZh": "结算时照片卡片带旋转弹入",
+    "params": [
+      {
+        "k": "Background",
+        "v": "X 0→1 · 700ms · default"
+      },
+      {
+        "k": "Card",
+        "v": "Y 40pt↓ + Angle -5→0 · spring Tension[150] Friction[12]"
+      },
+      {
+        "k": "Card 1",
+        "v": "Y 88pt↓ + X 84pt→ + Angle -17→-4 · spring(150,12)"
+      },
+      {
+        "k": "Opacity",
+        "v": "0→1 · 300ms · default"
+      }
+    ],
+    "specEn": "cards spring in (T150/F12) with rotation · bg slide 700",
+    "specZh": "卡片弹性飞入（T150/F12）+ 旋转 · 背景 700 横移",
+    "source": "Love8 › 交互文档 › 控件 › 2、展示控件 › Love8-冒险结算页照片交互",
+    "code": "card.animate([{opacity:0,transform:'translate(84px,88px) rotate(-17deg) scale(1.04)'},\n  {opacity:1,transform:'none'}],{duration:620,easing:'cubic-bezier(.34,1.3,.64,1)',fill:'both'});",
+    "video": null,
+    "frameOnly": true,
+    "duration": null,
+    "block": "进入",
+    "aspect": null,
+    "focus": null,
+    "demo": "deck",
+    "reuse": "mid",
+    "anchor": "center",
+    "number": 32
   },
   {
     "id": "sp-coin-rain",
@@ -843,7 +1854,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 19
+    "number": 33
   },
   {
     "id": "sp-crown-success",
@@ -883,7 +1894,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 20
+    "number": 34
   },
   {
     "id": "tc-circle-intro",
@@ -927,7 +1938,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 21
+    "number": 35
   },
   {
     "id": "tc-course-carousel",
@@ -975,7 +1986,7 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 22
+    "number": 36
   },
   {
     "id": "sx-price-shine",
@@ -1015,7 +2026,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 23
+    "number": 37
   },
   {
     "id": "rd-record-swap",
@@ -1055,7 +2066,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 24
+    "number": 38
   },
   {
     "id": "sx-dialog-collapse",
@@ -1095,7 +2106,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 25
+    "number": 39
   },
   {
     "id": "hn-text-carousel-blur",
@@ -1147,7 +2158,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 26
+    "number": 40
   },
   {
     "id": "gm-grid-unlock",
@@ -1187,7 +2198,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 27
+    "number": 41
   },
   {
     "id": "l8-ecg",
@@ -1223,7 +2234,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 28
+    "number": 42
   },
   {
     "id": "l8-waveform",
@@ -1263,7 +2274,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 29
+    "number": 43
   },
   {
     "id": "nu-send-morph",
@@ -1307,7 +2318,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 30
+    "number": 44
   },
   {
     "id": "nu-btn-shine",
@@ -1343,85 +2354,7 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 31
-  },
-  {
-    "id": "fj-home-collapse",
-    "origin": "dingtalk",
-    "cat": "list",
-    "en": "Home Card Collapse",
-    "zh": "首页卡片收起",
-    "goalEn": "the top card squashing flat and fading while the next card rises to take its place",
-    "goalZh": "上面那张卡压扁消失，下面那张卡滑上来补位",
-    "params": [
-      {
-        "k": "Card A",
-        "v": "scaleY 1→.2 + Y -264 · 333ms · (.33,0)(.67,1)"
-      },
-      {
-        "k": "Card A fade",
-        "v": "opacity 1→0 · 100ms @233"
-      },
-      {
-        "k": "Card B",
-        "v": "Y +236 · 333ms"
-      },
-      {
-        "k": "Hint",
-        "v": "opacity 0→1 · 167ms"
-      }
-    ],
-    "specEn": "top card scaleY .2 + y-264 333 · fade 100 · next card y-236 333",
-    "specZh": "上卡 scaleY .2 + y-264 333 · 淡出 100 · 下卡 y-236 333",
-    "source": "FamJoy › Leona › 首页",
-    "code": "a.animate([{transform:'scaleY(1) translateY(0)'},{transform:'scaleY(.2) translateY(-264px)'}],\n  {duration:333,easing:'cubic-bezier(.33,0,.67,1)',fill:'both'});\na.animate([{opacity:1},{opacity:0}],{duration:100,delay:233,fill:'both'});\nb.animate([{transform:'translateY(0)'},{transform:'translateY(-236px)'}],\n  {duration:333,easing:'cubic-bezier(.33,0,.67,1)',fill:'both'});",
-    "video": null,
-    "duration": null,
-    "block": "首页",
-    "aspect": null,
-    "focus": null,
-    "demo": "homecollapse",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 32
-  },
-  {
-    "id": "hc-number-roll",
-    "origin": "dingtalk",
-    "cat": "data",
-    "en": "Scan Counter Roll",
-    "zh": "扫描数字滚动 30.45→0",
-    "goalEn": "a counter falling from 30.45 to 0 in 700ms while the caption fades in",
-    "goalZh": "数字 700ms 从 30.45 滚到 0，说明文字同时淡入",
-    "params": [
-      {
-        "k": "Number",
-        "v": "30.45→0 · 1100–1800ms · 700ms · (.25,.1)(.25,1)"
-      },
-      {
-        "k": "Guide variant",
-        "v": "30.45→0 · 800–1300ms · 500ms"
-      },
-      {
-        "k": "Copy",
-        "v": "文字和按钮 Opacity 0→1 · 0–400ms · 400ms"
-      }
-    ],
-    "specEn": "30.45→0 700 (.25,.1)(.25,1) · copy 400",
-    "specZh": "30.45→0 700 · 文案 400",
-    "source": "HyCleaner › 交互文档 › 功能页面 › HyCleaner-扫描完成 / 引导页",
-    "code": "// 700ms，ease (.25,.1)(.25,1) 近似\nt=performance.now();\nrequestAnimationFrame(function tick(now){\n  const p=Math.min(1,(now-t)/700), e=1-Math.pow(1-p,2);\n  num.textContent=(30.45*(1-e)).toFixed(2);\n  if(p<1) requestAnimationFrame(tick);\n});",
-    "video": "assets/v/counter.mp4",
-    "poster": "assets/c/counter.jpg",
-    "duration": null,
-    "block": "HyCleaner-扫描完成",
-    "aspect": 2.174129353233831,
-    "focus": "center 32%",
-    "demo": "numroll",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 33,
-    "videoDuration": 5
+    "number": 45
   },
   {
     "id": "nm-guide-cards",
@@ -1469,7 +2402,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 34
+    "number": 46
   },
   {
     "id": "td-card-resize",
@@ -1501,7 +2434,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 35
+    "number": 47
   },
   {
     "id": "td-notification-badge",
@@ -1569,7 +2502,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 36
+    "number": 48
   },
   {
     "id": "td-organic-shimmer",
@@ -1597,7 +2530,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 37
+    "number": 49
   },
   {
     "id": "td-shimmer-text",
@@ -1641,12 +2574,12 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 38
+    "number": 50
   },
   {
     "id": "td-accordion",
     "origin": "transitions",
-    "cat": "list",
+    "cat": "card",
     "en": "Accordion",
     "zh": "手风琴展开",
     "goalEn": "Grid-rows height with chevron morph",
@@ -1681,7 +2614,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 39
+    "number": 51
   },
   {
     "id": "td-learn-more-hover",
@@ -1725,7 +2658,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 40
+    "number": 52
   },
   {
     "id": "td-banner-stacking",
@@ -1797,7 +2730,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 41
+    "number": 53
   },
   {
     "id": "td-image-generation-placeholder",
@@ -1825,7 +2758,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 42
+    "number": 54
   },
   {
     "id": "td-to-do-reorder",
@@ -1881,7 +2814,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 43
+    "number": 55
   },
   {
     "id": "td-floating-label",
@@ -1933,7 +2866,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 44
+    "number": 56
   },
   {
     "id": "td-chip-add-and-remove",
@@ -1985,7 +2918,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 45
+    "number": 57
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2037,7 +2970,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 46
+    "number": 58
   },
   {
     "id": "td-file-dropzone",
@@ -2097,7 +3030,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 47
+    "number": 59
   },
   {
     "id": "td-rating-stars",
@@ -2165,7 +3098,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 48
+    "number": 60
   },
   {
     "id": "td-sidebar-collapse",
@@ -2193,7 +3126,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 49
+    "number": 61
   },
   {
     "id": "td-stepper-progress",
@@ -2221,7 +3154,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 50
+    "number": 62
   },
   {
     "id": "td-thinking-states",
@@ -2281,7 +3214,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 51
+    "number": 63
   },
   {
     "id": "td-reasoning-stream",
@@ -2325,7 +3258,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 52
+    "number": 64
   },
   {
     "id": "td-streaming-text",
@@ -2365,7 +3298,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 53
+    "number": 65
   },
   {
     "id": "td-matrix-dot-loader",
@@ -2405,7 +3338,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 54
+    "number": 66
   },
   {
     "id": "td-gooey-plus-menu",
@@ -2433,7 +3366,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 55
+    "number": 67
   },
   {
     "id": "td-card-stack-hover",
@@ -2461,7 +3394,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 56
+    "number": 68
   },
   {
     "id": "td-avatar-group-hover",
@@ -2509,7 +3442,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 57
+    "number": 69
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -2581,7 +3514,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 58
+    "number": 70
   },
   {
     "id": "td-image-open-tilt",
@@ -2609,7 +3542,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 59
+    "number": 71
   },
   {
     "id": "td-3d-tilt",
@@ -2665,7 +3598,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 60
+    "number": 72
   },
   {
     "id": "td-like-button",
@@ -2721,7 +3654,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 61
+    "number": 73
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -2749,7 +3682,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 62
+    "number": 74
   },
   {
     "id": "td-get-pro-button",
@@ -2777,7 +3710,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 63
+    "number": 75
   },
   {
     "id": "td-number-pop-in",
@@ -2845,7 +3778,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
+    "number": 76
   },
   {
     "id": "td-spinning-counter",
@@ -2917,7 +3850,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
+    "number": 76
   },
   {
     "id": "td-number-subtle-change",
@@ -2957,203 +3890,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
-  },
-  {
-    "id": "prop-orbit",
-    "cat": "feedback",
-    "en": "Sticker Orbit Combo",
-    "zh": "道具交互 · 贴纸环绕连击",
-    "goalZh": "点击发射爱心，每颗入轨时整圈同步加速前冲约三分之一个位置，轻微放大偏转后回弹。每十次连击庆祝，30 次起基础转速另增 14%",
-    "goalEn": "Every landing pushes the whole orbit forward by one third of a slot, then rebounds. Celebrate every ten taps and increase base speed by 14% at 30.",
-    "params": [
-      {
-        "k": "Launch",
-        "v": "95ms delay · land at 470ms · 6 curved paths"
-      },
-      {
-        "k": "Orbit",
-        "v": "7 slots · 3200ms/turn · replace oldest · back size 79%"
-      },
-      {
-        "k": "Landing",
-        "v": "Each landing · 135ms +0.33 slot / scale 1.08 / tilt ≈4° · 290ms rebound · 460ms settle · tanh limit"
-      },
-      {
-        "k": "Combo",
-        "v": "±7° → ∓4° → 0° · 340ms · hide after 1s + 300ms fade"
-      },
-      {
-        "k": "Burst",
-        "v": "×10, ×20, ×30… · 120ms charge · scale .975 → 1.2 → 1 by 800ms"
-      },
-      {
-        "k": "Speed",
-        "v": "×30 and higher · 1.14×"
-      },
-      {
-        "k": "Exit",
-        "v": "10s hold + 320ms fade · reset on empty"
-      }
-    ],
-    "specZh": "470ms 入轨 · 整圈加速回弹 460ms · 逢十庆祝",
-    "specEn": "470ms flight · 460ms orbit kick · burst every 10",
-    "source": "LOVE8 › 道具交互 › 贴纸环绕第七版",
-    "video": "assets/v/prop-orbit.mp4",
-    "poster": "assets/c/prop-orbit.jpg",
-    "duration": 10.18,
-    "block": "连击",
-    "aspect": 2.16793893129771,
-    "focus": "center 50%",
-    "anchor": "full",
-    "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}",
-    "number": 65
-  },
-  {
-    "id": "f01",
-    "cat": "feedback",
-    "zh": "输入框轻微抖动",
-    "en": "Subtle input shake",
-    "goalZh": "校验失败时，输入框左右抖动，幅度逐次减小，最后回到原位。",
-    "goalEn": "Shake the invalid field with decreasing amplitude, then return to its starting position.",
-    "specZh": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
-    "specEn": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F01 输入错误 表单校验 横向抖动 报错 Figma 时间轴导出 校验失败时，输入框左右抖动，幅度逐次减小，最后回到原位。 反馈引导 Feedback 输入校验 Validation",
-    "origin": "figma",
-    "video": "assets/famjoy/F01.mp4",
-    "duration": 2,
-    "block": "F01",
-    "code": "/* 验证码输入框 · 778:34629 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_34629_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_34629_translateX_0 { 0% { animation-timing-function: ease-out; --translateX-transform: 0px; } 2.25% { animation-timing-function: ease-in-out; --translateX-transform: -10px; } 6.5% { animation-timing-function: ease-in-out; --translateX-transform: 9px; } 10.5% { animation-timing-function: ease-in-out; --translateX-transform: -6px; } 14.25% { animation-timing-function: ease-in-out; --translateX-transform: 4px; } 17.5% { animation-timing-function: ease-in-out; --translateX-transform: -2px; } 21% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }",
-    "params": [
-      {
-        "k": "位移",
-        "v": "0、45、130、210、285、350、420ms 对应 0、−10、9、−6、4、−2、0px。"
-      },
-      {
-        "k": "曲线",
-        "v": "首段 ease-out，后续 ease-in-out。"
-      },
-      {
-        "k": "复用",
-        "v": "仅在校验失败时触发一次，保留错误说明和输入焦点。"
-      }
-    ],
-    "scene": "feedback",
-    "number": 66,
-    "poster": "assets/famjoy/F01.jpg"
-  },
-  {
-    "id": "f02",
-    "cat": "overlay",
-    "zh": "气泡菜单缩放展开",
-    "en": "Popover menu scale-in",
-    "goalZh": "点击入口，气泡菜单放大后轻微回弹。关闭时先略微放大，再缩小淡出。",
-    "goalEn": "Scale the popover past its resting size and settle. Expand slightly before shrinking away.",
-    "specZh": "Scale 0 → 1.05 → .97 → 1",
-    "specEn": "Scale 0 → 1.05 → .97 → 1",
-    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F02 下拉菜单 弹出菜单 气泡弹窗 popover Leona 原片 点击入口，气泡菜单放大后轻微回弹。关闭时先略微放大，再缩小淡出。 弹层菜单 Overlays 菜单展开 Menus",
-    "origin": "figma",
-    "video": "assets/famjoy/F02.mp4",
-    "duration": 3,
-    "block": "F02",
-    "code": "[\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1.05\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0.9259\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0.97\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.9259→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.97→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.05\",\n    \"delay\": 2000,\n    \"duration\": 133,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]",
-    "params": [
-      {
-        "k": "入场",
-        "v": "缩放与透明度按 233 / 200 / 233ms 三段联动。"
-      },
-      {
-        "k": "退出",
-        "v": "2000ms 开始放大到 1.05，2133–2333ms 缩至 0 并淡出。"
-      },
-      {
-        "k": "复用",
-        "v": "按触发控件的位置确定菜单锚点。点击外部或再次点击入口时收起。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 67,
-    "poster": "assets/famjoy/F02.jpg"
-  },
-  {
-    "id": "fj-bubble-pop",
-    "origin": "dingtalk",
-    "cat": "overlay",
-    "en": "Bubble Pop · Double Bounce",
-    "zh": "气泡弹窗 · 两段回弹",
-    "goalEn": "a speech bubble popping in: overshoot to 1.05, dip to .97, settle at 1, then swell and fade out",
-    "goalZh": "气泡弹窗弹出：先冲到 1.05 再回压 .97 落到 1，停 2 秒后放大淡出",
-    "params": [
-      {
-        "k": "In",
-        "v": "scale 0 → 1.05 · 233ms · (.33,0)(.67,1)"
-      },
-      {
-        "k": "Dip",
-        "v": "1.05 → .97 · 200ms @233"
-      },
-      {
-        "k": "Settle",
-        "v": ".97 → 1 · 233ms @433"
-      },
-      {
-        "k": "Opacity",
-        "v": "0→1 / 1→.9259 / .9259→1 同拍"
-      },
-      {
-        "k": "Out",
-        "v": "1→1.05 133ms @2000 · 淡出+缩到 0 200ms @2133"
-      }
-    ],
-    "specEn": "scale 0→1.05 233 · .97 200 · 1 233 · out 1.05/0 200 @2133",
-    "specZh": "0→1.05 233 · .97 200 · 1 233 · 退场 200 @2133",
-    "source": "FamJoy › Leona › 气泡弹窗",
-    "code": "b.animate([{transform:'scale(0)'},{transform:'scale(1.05)'}],{duration:233,easing:'cubic-bezier(.33,0,.67,1)',fill:'both'});\nb.animate([{transform:'scale(1.05)'},{transform:'scale(.97)'}],{duration:200,delay:233,fill:'both'});\nb.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:233,delay:433,fill:'both'});\nb.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:133,delay:2000,fill:'both'});\nb.animate([{opacity:1},{opacity:0}],{duration:200,delay:2133,fill:'both'});",
-    "video": null,
-    "duration": null,
-    "block": "气泡弹窗",
-    "aspect": null,
-    "focus": null,
-    "demo": "bubblepop",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 67
-  },
-  {
-    "id": "f03",
-    "cat": "overlay",
-    "zh": "大尺寸底部面板滑入",
-    "en": "Tall bottom sheet slide-in",
-    "goalZh": "底部面板向上滑入，遮罩先于面板稳定。关闭时面板加速滑回底部。",
-    "goalEn": "Slide a tall sheet up over a dimming backdrop. Dismiss it in a shorter downward slide.",
-    "specZh": "Y 812 → 0px · 400ms",
-    "specEn": "Y 812 → 0px · 400ms",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F03 底部弹窗 上拉面板 抽屉 bottom sheet Figma 时间轴导出 底部面板向上滑入，遮罩先于面板稳定。关闭时面板加速滑回底部。 弹层菜单 Overlays 面板与抽屉 Sheets and drawers",
-    "origin": "figma",
-    "video": "assets/famjoy/F03.mp4",
-    "duration": 2,
-    "block": "F03",
-    "code": "/* 蒙层 · 778:37376 */\nanimation: kf_778_37376_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37376_opacity_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); opacity: 0; } 14.998% { opacity: 1; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 1, 1); opacity: 1; } 59.982% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 底部大弹窗 · 778:37377 */\ntranslate: 0px 812px; transform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_778_37377_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37377_translate_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); translate: 0px 812px; } 20.003% { translate: 0px 0px; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); translate: 0px 0px; } 59.982% { translate: 0px 812px; } 100% { translate: 0px 812px; } }",
-    "params": [
-      {
-        "k": "进入",
-        "v": "遮罩 300ms，面板 400ms。两者使用 (.05,.7,.1,1)。"
-      },
-      {
-        "k": "退出",
-        "v": "示例从 1000ms 开始，约 200ms 下移并撤下遮罩。"
-      },
-      {
-        "k": "复用",
-        "v": "用面板实际高度计算滑入距离，避免直接复用示例的 812px。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 68,
-    "poster": "assets/famjoy/F03.jpg"
+    "number": 76
   },
   {
     "id": "td-panel-reveal",
@@ -3197,783 +3934,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 69
-  },
-  {
-    "id": "f04",
-    "cat": "overlay",
-    "zh": "底部面板弹性展开",
-    "en": "Bottom sheet bounce",
-    "goalZh": "短面板从底部弹出，纵向拉伸后回落。关闭时先轻微上提，再向下退出。",
-    "goalEn": "Lift a compact sheet from the bottom with a vertical stretch and rebound. Nudge it upward before dismissal.",
-    "specZh": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
-    "specEn": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
-    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F04 底部弹窗 上拉弹窗 底部卡片 回弹 bottom sheet Leona 原片 短面板从底部弹出，纵向拉伸后回落。关闭时先轻微上提，再向下退出。 弹层菜单 Overlays 面板与抽屉 Sheets and drawers",
-    "origin": "figma",
-    "video": "assets/famjoy/F04.mp4",
-    "duration": 3,
-    "block": "F04",
-    "code": "[\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.8→1.04\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↑\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"20pt↓\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.04→1\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"8pt↑\",\n    \"delay\": 333,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"12pt↑\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.01\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.01→0.8\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↓\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→0.2\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.2→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]",
-    "params": [
-      {
-        "k": "入场",
-        "v": "167ms 上移，接 167ms 下落和 200ms 回正。遮罩至 20%。"
-      },
-      {
-        "k": "退场",
-        "v": "2000ms 起上提 12pt，随后 167ms 下移 252pt 并淡出。"
-      },
-      {
-        "k": "原型",
-        "v": "原稿未给出有效的目标动作，播放依据为关联录屏。"
-      },
-      {
-        "k": "复用",
-        "v": "按面板实际高度调整位移，回弹时保持底边贴合屏幕。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 68,
-    "poster": "assets/famjoy/F04.jpg"
-  },
-  {
-    "id": "f05",
-    "cat": "feedback",
-    "zh": "复选框勾选与划线",
-    "en": "Checkbox and strikethrough",
-    "goalZh": "勾选列表项时，同步画出对勾和文字删除线，再用较浅的文字标记完成状态。",
-    "goalEn": "Draw the checkmark and strikethrough together while dimming the completed item.",
-    "specZh": "Scale 1 → .98 → 1 · 300ms",
-    "specEn": "Scale 1 → .98 → 1 · 300ms",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F05 复选框 任务完成 打勾 删除线 勾选 checkbox Figma 时间轴导出 勾选列表项时，同步画出对勾和文字删除线，再用较浅的文字标记完成状态。 点击选择 Controls 选中切换 Selection",
-    "origin": "figma",
-    "video": "assets/famjoy/F05.mp4",
-    "duration": 2,
-    "block": "F05",
-    "code": "/* 选项 · 778:67233 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_67233_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_67233_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.01% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 10.022% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* Task and assignee · 778:70917 */\nanimation: kf_778_70917_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70917_opacity_0 { 0% { animation-timing-function: ease; opacity: 1; } 15.021% { opacity: 0.7; } 100% { opacity: 0.7; } }\n\n/* Vector 4162 · 778:70910 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_70910_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70910_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }\n\n/* 勾选框 · 778:39628 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.5; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.5)); transform-origin: 50% 50%; animation: kf_778_39628_opacity_0 2s linear, kf_778_39628_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39628_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 10.022% { opacity: 1; } 100% { opacity: 1; } } @keyframes kf_778_39628_scale_0 { 0% { --scale-transform: 0.5; } 1.667% { --scale-transform: 0.624016; } 3.333% { --scale-transform: 0.824934; } 5% { --scale-transform: 0.967761; } 6.667% { --scale-transform: 1.030484; } 8.333% { --scale-transform: 1.039241; } 10% { --scale-transform: 1.02574; } 11.667% { --scale-transform: 1.01026; } 13.333% { --scale-transform: 1.000615; } 15% { --scale-transform: 0.997036; } 16.667% { --scale-transform: 0.99702; } 18.333% { --scale-transform: 0.998298; } 20% { --scale-transform: 0.999443; } 21.666% { --scale-transform: 1.000072; } 23.333% { --scale-transform: 1.000258; } 25% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 勾号 · 778:39630 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_39630_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39630_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }",
-    "params": [
-      {
-        "k": "选项",
-        "v": "前 200ms 先压缩后还原，文字 300ms 降至 70%。"
-      },
-      {
-        "k": "完成态",
-        "v": "框从 0.5 放大，约 1.039 后回稳。对号与删除线在 300ms 内画完。"
-      },
-      {
-        "k": "复用",
-        "v": "只在勾选代表完成时加入删除线。取消勾选时同步还原文字。"
-      }
-    ],
-    "scene": "control",
-    "number": 70,
-    "poster": "assets/famjoy/F05.jpg"
-  },
-  {
-    "id": "f06",
-    "cat": "overlay",
-    "zh": "顶部轻提示滑入",
-    "en": "Top toast slide-in",
-    "goalZh": "轻提示从顶部向下滑入并渐显，短暂停留后向上滑出并淡去。",
-    "goalEn": "Slide a toast down from the top and fade it in. After a short hold, reverse the motion.",
-    "specZh": "Y −24 → 0px · 250ms · 停留约 4s",
-    "specEn": "Y −24 → 0px · 250ms · 停留约 4s",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F06 顶部提示 Toast 轻提示 消息提示 横幅 Figma 时间轴导出 轻提示从顶部向下滑入并渐显，短暂停留后向上滑出并淡去。 反馈引导 Feedback 提示引导 Hints and guides",
-    "origin": "figma",
-    "video": "assets/famjoy/F06.mp4",
-    "duration": 5,
-    "block": "F06",
-    "code": "/* toast居中提示 · 778:34122 */\n@property --translateY-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateY-transform: -24px; transform: var(--motion-layout-transform, translate(0px)) translateY(var(--translateY-transform, -24px)); transform-origin: 50% 50%; animation: kf_778_34122_opacity_0 5s linear, kf_778_34122_translateY_0 5s linear; animation-iteration-count: infinite; @keyframes kf_778_34122_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 3.009% { opacity: 1; } 85.001% { animation-timing-function: ease-in; opacity: 1; } 89.001% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_778_34122_translateY_0 { 0% { animation-timing-function: ease; --translateY-transform: -24px; } 5.005% { --translateY-transform: 0px; } 85.001% { animation-timing-function: ease-in; --translateY-transform: 0px; } 89.001% { --translateY-transform: -24px; } 100% { --translateY-transform: -24px; } }",
-    "params": [
-      {
-        "k": "进入",
-        "v": "透明度 0→1 约 150ms，Y −24→0px 约 250ms。"
-      },
-      {
-        "k": "退出",
-        "v": "示例在 4250–4450ms 淡出并向上移回。"
-      },
-      {
-        "k": "复用",
-        "v": "停留时长按文案长度和操作需求调整，顶部位置避开安全区。"
-      }
-    ],
-    "scene": "feedback",
-    "number": 71,
-    "poster": "assets/famjoy/F06.jpg"
-  },
-  {
-    "id": "td-toast-open-close",
-    "origin": "transitions",
-    "cat": "overlay",
-    "en": "Toast open/close",
-    "zh": "浮动提示弹出与收起",
-    "goalEn": "Rises in with fade, blur and scale",
-    "goalZh": "上升出现，带淡入、模糊与缩放",
-    "params": [
-      {
-        "k": "toast-open",
-        "v": "350ms"
-      },
-      {
-        "k": "toast-close",
-        "v": "250ms"
-      },
-      {
-        "k": "toast-distance",
-        "v": "16px"
-      },
-      {
-        "k": "toast-blur",
-        "v": "2px"
-      },
-      {
-        "k": "toast-scale",
-        "v": "0.97"
-      },
-      {
-        "k": "toast-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      }
-    ],
-    "specEn": "Rises in with fade, blur and scale",
-    "specZh": "上升出现，带淡入、模糊与缩放",
-    "source": "Transitions.dev › Essential › Toast open/close",
-    "url": "https://transitions.dev/detail.html?t=toast-open-close",
-    "code": "/* Transitions.dev — Toast open / close */\n\n/*\n  Usage:\n    <div class=\"t-toast\" data-open=\"false\"> … </div>\n\n  Toggle `.is-open` on the toast. It rises from below with a\n  fade + cross-blur + slight scale; opening uses the slower\n  open clock, the resting (closed) transition uses the faster\n  close clock, so a single class gives the open/close asymmetry.\n*/\n\n:root {\n  --toast-open: 350ms;\n  --toast-close: 250ms;\n  --toast-distance: 16px;\n  --toast-blur: 2px;\n  --toast-scale: 0.97;\n  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-toast {\n  opacity: 0;\n  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));\n  filter: blur(var(--toast-blur));\n  will-change: transform, opacity, filter;\n  transition:\n    opacity var(--toast-close) var(--toast-ease),\n    transform var(--toast-close) var(--toast-ease),\n    filter var(--toast-close) var(--toast-ease);\n}\n.t-toast.is-open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n  filter: blur(0);\n  transition:\n    opacity var(--toast-open) var(--toast-ease),\n    transform var(--toast-open) var(--toast-ease),\n    filter var(--toast-open) var(--toast-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-toast { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.35,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 71
-  },
-  {
-    "id": "f07",
-    "cat": "card",
-    "zh": "单选卡片切换",
-    "en": "Single-select card transition",
-    "goalZh": "按下时卡片轻微缩小，原卡片的选中样式淡出，新卡片同步显示选中样式。",
-    "goalEn": "Compress the pressed card and crossfade selection from the previous card to the new one.",
-    "specZh": "Scale .98 · 200ms",
-    "specEn": "Scale .98 · 200ms",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F07 单选切换 选项卡片 单选框 radio Figma 时间轴导出 按下时卡片轻微缩小，原卡片的选中样式淡出，新卡片同步显示选中样式。 点击选择 Controls 选中切换 Selection",
-    "origin": "figma",
-    "video": "assets/famjoy/F07.mp4",
-    "duration": 2,
-    "block": "F07",
-    "code": "/* 选项一 · 778:55494 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55494_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55494_scale_0 { 0% { --scale-transform: 1; } 39.976% { animation-timing-function: ease-in-out; --scale-transform: 1; } 44.985% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 49.973% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55488 */\nanimation: kf_778_55488_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55488_opacity_0 { 0% { opacity: 1; } 5.009% { opacity: 0; } 39.976% { opacity: 0; } 49.973% { opacity: 1; } 100% { opacity: 1; } }\n\n/* 选项二 · 778:55432 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55432_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55432_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.009% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 9.997% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55422 */\nanimation: kf_778_55422_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55422_opacity_0 { 0% { opacity: 0; } 9.997% { opacity: 1; } 39.976% { animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); opacity: 1; } 44.985% { opacity: 0; } 100% { opacity: 0; } }",
-    "params": [
-      {
-        "k": "时序",
-        "v": "旧选中样式约 100ms 淡出，新样式约 200ms 显现。"
-      },
-      {
-        "k": "反向",
-        "v": "约 800ms 开始演示反向切换，第二次动作不应由定时器自动触发。"
-      },
-      {
-        "k": "复用",
-        "v": "按下只提供缩放反馈，确认选择后再切换状态。始终保留唯一选中项。"
-      }
-    ],
-    "scene": "control",
-    "number": 72,
-    "poster": "assets/famjoy/F07.jpg"
-  },
-  {
-    "id": "f08",
-    "cat": "overlay",
-    "zh": "悬浮按钮展开菜单",
-    "en": "Floating action menu expansion",
-    "goalZh": "点击悬浮按钮，加号旋转成关闭图标，多个菜单项依次弹出。再次点击时收回。",
-    "goalEn": "Rotate the plus into a close icon and reveal the actions in sequence. Tap again to collapse.",
-    "specZh": "0 / 67 / 133 / 200ms · Scale 1 → 3.2 → 3",
-    "specEn": "0 / 67 / 133 / 200ms · Scale 1 → 3.2 → 3",
-    "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F08 FAB 浮动操作按钮 悬浮菜单 快捷菜单 错峰展开 Leona 原片 点击悬浮按钮，加号旋转成关闭图标，多个菜单项依次弹出。再次点击时收回。 弹层菜单 Overlays 菜单展开 Menus",
-    "origin": "figma",
-    "video": "assets/famjoy/F08.mp4",
-    "duration": 4,
-    "block": "F08",
-    "code": "[\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"-45→15\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"15→0\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→-60\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑圆十字\",\n    \"property\": \"Angle\",\n    \"anchor\": \"中心\",\n    \"value\": \"-60→-45\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"76pt←\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"324pt↑\",\n    \"delay\": 200,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 467,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 467,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2000,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2000,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"76pt→\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"324pt↓\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"other\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2200,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"100pt←\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"542pt↑\",\n    \"delay\": 133,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 400,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 400,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2033,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2033,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"100pt→\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"542pt↓\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"holiday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2233,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"158pt←\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"764pt↑\",\n    \"delay\": 67,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 333,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 333,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2067,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2067,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"158pt→\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"764pt↓\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"anniversary\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→3.2\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"114pt←\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"982pt↑\",\n    \"delay\": 0,\n    \"duration\": 267,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→3\",\n    \"delay\": 267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↓\",\n    \"delay\": 267,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3→3.2\",\n    \"delay\": 2100,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"58pt↑\",\n    \"delay\": 2100,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"X\",\n    \"anchor\": \"中心\",\n    \"value\": \"114pt→\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"982pt↓\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"birthday\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"3.2→1\",\n    \"delay\": 2300,\n    \"duration\": 267,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"页面模糊\",\n    \"property\": \"模糊度\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→90\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"页面模糊\",\n    \"property\": \"模糊度\",\n    \"anchor\": \"中心\",\n    \"value\": \"90→0\",\n    \"delay\": 2400,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色 2 Copy\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→0.07\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0,0,1,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色 2 Copy\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.07→0\",\n    \"delay\": 2400,\n    \"duration\": 167,\n    \"bezier\": \"0,0,1,1\"\n  }\n]",
-    "params": [
-      {
-        "k": "图标",
-        "v": "−45°→15°→0°，回收时 0°→−60°→−45°。"
-      },
-      {
-        "k": "选项",
-        "v": "各自按原标注位移，回落 58pt。回收起点依次为 2000、2033、2067、2100ms。"
-      },
-      {
-        "k": "背景",
-        "v": "模糊 0→90，蒙层至 .07。标注值基于源工程。"
-      },
-      {
-        "k": "复用",
-        "v": "按菜单项数量安排错开时间，收起后隐藏选项并禁用点击。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 73,
-    "poster": "assets/famjoy/F08.jpg"
-  },
-  {
-    "id": "cz-entry-expand",
-    "origin": "dingtalk",
-    "cat": "overlay",
-    "en": "Right-side shortcut rail",
-    "zh": "右侧快捷菜单展开",
-    "goalEn": "Press the circular trigger on the right to reveal four stacked shortcuts.",
-    "goalZh": "右侧圆形入口按下回弹，竖排菜单向下展开，四个图标依次出现",
-    "params": [
-      {
-        "k": "Entry",
-        "v": "Scale 1→0.8 · 200ms · then 0.8→1 · 300ms linear"
-      },
-      {
-        "k": "Panel",
-        "v": "Height 0→1 · 400ms · @500"
-      },
-      {
-        "k": "Icons",
-        "v": "Opacity 0→1 · 200ms · @500, +5ms each"
-      },
-      {
-        "k": "复用",
-        "v": "菜单高度随选项数量变化，收起后移除隐藏选项的点击区域。"
-      }
-    ],
-    "specEn": "pull 200 · release 300 · panel 400 @500 · icons +5ms",
-    "specZh": "压下 200 · 回弹 300 · 面板 400 @500 · 图标逐个 +5ms",
-    "source": "Catzy › 交互文档 › 首页按钮优化",
-    "code": "entry.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:500, easing:'cubic-bezier(.25,.1,.25,1)', fill:'both'});\nrail.animate({clipPath:['inset(0 0 100% round 19px)','inset(0 round 19px)']},{duration:400,delay:500,fill:'both'});\nicons.forEach((el,i)=>el.animate({opacity:[0,1]},{duration:200,delay:500+i*5,fill:'both'}));",
-    "video": "assets/v/cz-entry-expand.mp4",
-    "poster": null,
-    "duration": null,
-    "block": "展开",
-    "aspect": null,
-    "focus": null,
-    "demo": "entry",
-    "reuse": "high",
-    "family": "press",
-    "anchor": "bottom",
-    "number": 73,
-    "aliases": "弹层菜单 Overlays 菜单展开 Menus 悬浮菜单逐项展开 Staggered floating menu"
-  },
-  {
-    "id": "td-dropdown-menu-morph",
-    "origin": "transitions",
-    "cat": "overlay",
-    "en": "Dropdown menu morph",
-    "zh": "下拉菜单变形",
-    "goalEn": "Button morphs into a menu surface",
-    "goalZh": "按钮变形为菜单面板",
-    "params": [
-      {
-        "k": "morph-open-dur",
-        "v": "350ms"
-      },
-      {
-        "k": "morph-close-dur",
-        "v": "250ms"
-      },
-      {
-        "k": "morph-ease",
-        "v": "cubic-bezier(0.34, 1.25, 0.64, 1)"
-      },
-      {
-        "k": "morph-close-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-        "k": "morph-r-closed",
-        "v": "40px"
-      },
-      {
-        "k": "morph-r-open",
-        "v": "20px"
-      },
-      {
-        "k": "morph-fade-dur",
-        "v": "200ms"
-      },
-      {
-        "k": "morph-slide",
-        "v": "40px"
-      },
-      {
-        "k": "morph-rotate",
-        "v": "45deg"
-      },
-      {
-        "k": "morph-scale",
-        "v": "0.97"
-      },
-      {
-        "k": "morph-blur",
-        "v": "2px"
-      }
-    ],
-    "specEn": "Button morphs into a menu surface",
-    "specZh": "按钮变形为菜单面板",
-    "source": "Transitions.dev › Essential › Dropdown menu morph",
-    "url": "https://transitions.dev/detail.html?t=dropdown-menu-morph",
-    "code": "/* Transitions.dev — Plus to menu morph */\n\n/*\n  Usage:\n    <div class=\"t-morph\" data-open=\"false\">\n      <div class=\"t-morph-menu\"> … menu items … </div>\n      <button class=\"t-morph-plus\" aria-expanded=\"false\">+</button>\n    </div>\n\n  Toggle `data-open` on the container (and `aria-expanded`\n  on the button). CSS animates the surface size + corner\n  radius and cross-fades the plus ↔ menu. Wrap the morph in\n  a relatively-positioned anchor sized to the OPEN footprint\n  if you want it to grow out of a fixed corner.\n*/\n\n:root {\n  --morph-open-dur: 350ms;\n  --morph-close-dur: 250ms;\n  --morph-ease: cubic-bezier(0.34, 1.25, 0.64, 1);\n  --morph-close-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --morph-r-closed: 40px;\n  --morph-r-open: 20px;\n  --morph-fade-dur: 200ms;\n  --morph-slide: 40px;\n  --morph-rotate: 45deg;\n  --morph-scale: 0.97;\n  --morph-blur: 2px;\n}\n\n/* Closed: a small circular button. Open: a rounded panel.\n   Width/height/border-radius animate; the open state uses a\n   bouncier ease than the close. */\n.t-morph {\n  position: relative;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--morph-r-closed);\n  overflow: hidden;\n  transition:\n    width var(--morph-close-dur) var(--morph-close-ease),\n    height var(--morph-close-dur) var(--morph-close-ease),\n    border-radius var(--morph-close-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] {\n  width: 183px;\n  height: 172px;\n  border-radius: var(--morph-r-open);\n  transition:\n    width var(--morph-open-dur) var(--morph-ease),\n    height var(--morph-open-dur) var(--morph-ease),\n    border-radius var(--morph-open-dur) var(--morph-ease);\n}\n/* Plus fades + slides out and the icon rotates into an ×. */\n.t-morph-plus {\n  position: absolute;\n  inset: auto 0 0 auto;\n  width: 40px; height: 40px;\n  display: grid; place-items: center;\n  border: 0; background: transparent; cursor: pointer;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph-plus svg {\n  transition: transform var(--morph-open-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-plus {\n  opacity: 0;\n  transform: translateX(calc(-1 * var(--morph-slide)));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n}\n.t-morph[data-open=\"true\"] .t-morph-plus svg {\n  transform: scale(var(--morph-scale)) rotate(var(--morph-rotate));\n}\n/* Menu starts slid in + scaled + blurred; reveals on open. */\n.t-morph-menu {\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  transform: translateX(var(--morph-slide)) scale(var(--morph-scale));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-menu {\n  opacity: 1;\n  transform: translateX(0) scale(1);\n  filter: blur(0);\n  pointer-events: auto;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-morph, .t-morph-plus, .t-morph-menu { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.35,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 73
-  },
-  {
-    "id": "f09",
-    "cat": "overlay",
-    "zh": "居中弹窗缩放渐显",
-    "en": "Centered dialog scale and fade",
-    "goalZh": "遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。",
-    "goalEn": "Dim the background first, then scale and fade the dialog in with a slight bounce. Fade both out together.",
-    "specZh": "100ms 延迟 · Scale .8 → 1",
-    "specEn": "100ms 延迟 · Scale .8 → 1",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F09 模态弹窗 居中弹出 确认弹窗 弹性缩放 modal Figma 时间轴导出 遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。 弹层菜单 Overlays 居中弹窗 Dialogs",
-    "origin": "figma",
-    "video": "assets/famjoy/F09.mp4",
-    "duration": 2,
-    "block": "F09",
-    "code": "/* 蒙层 · 1018:42907 */\nanimation: kf_1018_42907_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42907_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 居中弹窗 · 1018:42908 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.8; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.8)); transform-origin: 50% 50%; animation: kf_1018_42908_opacity_0 2s linear, kf_1018_42908_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42908_opacity_0 { 0% { opacity: 0; } 5.019% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_1018_42908_scale_0 { 0% { --scale-transform: 0.8; } 5.019% { --scale-transform: 0.8; } 6.667% { --scale-transform: 0.826293; } 8.333% { --scale-transform: 0.883072; } 10% { --scale-transform: 0.942742; } 11.667% { --scale-transform: 0.98945; } 13.333% { --scale-transform: 1.017656; } 15% { --scale-transform: 1.028831; } 15.011% { --scale-transform: 1.028858; } 16.667% { --scale-transform: 1.027935; } 18.333% { --scale-transform: 1.020632; } 20% { --scale-transform: 1.011594; } 21.666% { --scale-transform: 1.003807; } 23.333% { --scale-transform: 0.998605; } 25% { --scale-transform: 0.99609; } 26.666% { --scale-transform: 0.995663; } 28.333% { --scale-transform: 0.996486; } 30% { --scale-transform: 0.997795; } 31.666% { --scale-transform: 0.99905; } 33.333% { --scale-transform: 0.999971; } 35% { --scale-transform: 1.000483; } 40% { --scale-transform: 1.000647; } 41.666% { --scale-transform: 1.000205; } 43.333% { --scale-transform: 1.000048; } 100% { --scale-transform: 0.99995; } }",
-    "params": [
-      {
-        "k": "进入",
-        "v": "遮罩 300ms。弹窗从约 100ms 开始，200ms 渐显并弹性放大。"
-      },
-      {
-        "k": "退出",
-        "v": "约 1400–1550ms 淡出遮罩与弹窗。"
-      },
-      {
-        "k": "复用",
-        "v": "以弹窗中心为缩放锚点，遮罩覆盖可操作区域，关闭时恢复原页面焦点。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 74,
-    "poster": "assets/famjoy/F09.jpg"
-  },
-  {
-    "id": "f10",
-    "cat": "switch",
-    "zh": "指示器与内容横滑联动",
-    "en": "Synchronized indicator and page slide",
-    "goalZh": "切换相邻选项时，指示器移到新选项下方，内容同步横向切换一屏。",
-    "goalEn": "Move the indicator to the adjacent option while the content slides by one page.",
-    "specZh": "指示器 1 格 · 内容 1 屏 · 300ms",
-    "specEn": "指示器 1 格 · 内容 1 屏 · 300ms",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F10 标签切换 分页指示器 横向切换 Tab 联动 Figma 时间轴导出 切换相邻选项时，指示器移到新选项下方，内容同步横向切换一屏。 页面转场 Transitions 滑动翻页 Paging slide 横向滑切 分段按钮 横向翻页 页面转场 Transitions 滑动翻页 Paging",
-    "origin": "figma",
-    "video": "assets/famjoy/F10.mp4",
-    "duration": 2,
-    "block": "F10",
-    "code": "/* Tue 25 · 778:43739 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43739_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43739_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Tue 27 · 778:43736 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43736_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43736_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227568 · 778:42780 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_42780_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42780_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: -402px; } 49.983% { animation-timing-function: ease; --translateX-transform: -402px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227569 · 778:42935 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateX-transform: 402px; transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 402px)); transform-origin: 50% 50%; animation: kf_778_42935_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42935_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 402px; } 15% { --translateX-transform: 0px; } 49.983% { animation-timing-function: ease; --translateX-transform: 0px; } 65.002% { --translateX-transform: 402px; } 100% { --translateX-transform: 402px; } }",
-    "params": [
-      {
-        "k": "前进",
-        "v": "示例中指示器 X +53px，旧列表 0→−402px，新列表 402→0px。"
-      },
-      {
-        "k": "返回",
-        "v": "1000–1300ms 演示反向。指示器与列表起止同步，曲线可不同。"
-      },
-      {
-        "k": "复用",
-        "v": "指示器位移取两个选项中心的距离，页面位移取容器宽度。两者同时结束。"
-      },
-      {
-        "k": "分段联动备选",
-        "v": "指示器和内容同步横移 300ms，或使用张力 200、摩擦 23 的弹簧。"
-      }
-    ],
-    "scene": "navigation",
-    "number": 75,
-    "poster": "assets/famjoy/F10.jpg"
-  },
-  {
-    "id": "td-tabs-sliding",
-    "origin": "transitions",
-    "cat": "switch",
-    "en": "Tabs sliding",
-    "zh": "标签滑动",
-    "goalEn": "Pill indicator follows the active tab",
-    "goalZh": "胶囊指示器跟随当前标签",
-    "params": [
-      {
-        "k": "tabs-dur",
-        "v": "250ms"
-      },
-      {
-        "k": "tabs-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-        "k": "tabs-text-muted",
-        "v": "rgba(15, 15, 15, 0.8)"
-      },
-      {
-        "k": "tabs-text-active",
-        "v": "#0f0f0f"
-      },
-      {
-        "k": "tabs-bar-bg",
-        "v": "#f1f1f1"
-      },
-      {
-        "k": "tabs-pill-bg",
-        "v": "#ffffff"
-      }
-    ],
-    "specEn": "Pill indicator follows the active tab",
-    "specZh": "胶囊指示器跟随当前标签",
-    "source": "Transitions.dev › Essential › Tabs sliding",
-    "url": "https://transitions.dev/detail.html?t=tabs-sliding",
-    "code": "/* Transitions.dev — Tabs sliding */\n\n/*\n  Usage:\n    <div class=\"t-tabs\" role=\"tablist\">\n      <span class=\"t-tabs-pill\" aria-hidden=\"true\"></span>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"true\">Plan</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Debug</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Ask</button>\n    </div>\n\n  Wire-up:\n    On click, flip aria-selected on each tab and write the\n    active tab's offsetLeft / offsetWidth onto the pill:\n      pill.style.transform = `translateX(${tab.offsetLeft}px)`;\n      pill.style.width     = `${tab.offsetWidth}px`;\n    On first paint and resize, write the same values WITHOUT\n    a transition (suspend with `transition: none`, force a\n    reflow, restore) so the pill snaps to position before any\n    animation can run.\n*/\n\n:root {\n  --tabs-dur: 250ms;\n  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --tabs-text-muted: rgba(15, 15, 15, 0.8);\n  --tabs-text-active: #0f0f0f;\n  --tabs-bar-bg: #f1f1f1;\n  --tabs-pill-bg: #ffffff;\n}\n\n/* The bar is just a flex container with padding for the pill\n   to sit inside. Tabs sit on z-index: 1, the pill on z-index: 0,\n   so labels read above the pill background. */\n.t-tabs {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  padding: 3px;\n  border-radius: 48px;\n  background: var(--tabs-bar-bg);\n}\n.t-tab {\n  position: relative;\n  appearance: none;\n  border: 0;\n  background: transparent;\n  height: 30px;\n  padding: 4px 12px;\n  color: var(--tabs-text-muted);\n  cursor: pointer;\n  border-radius: 48px;\n  z-index: 1;\n  transition: color var(--tabs-dur) var(--tabs-ease);\n}\n.t-tab:not([aria-selected=\"true\"]):hover,\n.t-tab[aria-selected=\"true\"] {\n  color: var(--tabs-text-active);\n}\n\n/* The pill: width + transform are written inline by JS so\n   the transition tweens between the previous and next\n   measured positions. */\n.t-tabs-pill {\n  position: absolute;\n  top: 3px;\n  left: 0;\n  height: 30px;\n  width: 0;\n  background: var(--tabs-pill-bg);\n  border-radius: 48px;\n  transform: translateX(0);\n  transition:\n    transform var(--tabs-dur) var(--tabs-ease),\n    width     var(--tabs-dur) var(--tabs-ease);\n  will-change: transform, width;\n  z-index: 0;\n  pointer-events: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-tabs-pill, .t-tab { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.25,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 75
-  },
-  {
-    "id": "hn-tab-underline",
-    "origin": "dingtalk",
-    "cat": "switch",
-    "en": "Tab Underline Handoff",
-    "zh": "标签下划线交接",
-    "goalEn": "a tab underline shrinking out as the next one grows in, icons inverting colour over 200ms",
-    "goalZh": "tab 下划线一条收、一条长，图标颜色 200ms 反转",
-    "params": [
-      {
-        "k": "Underline",
-        "v": "width 1→0 / 0→1 · 350ms default"
-      },
-      {
-        "k": "Content",
-        "v": "X 横移 340→329 / 259→185 · 350ms"
-      },
-      {
-        "k": "Icon",
-        "v": "color #FFF ↔ #0D0F13 · 200ms"
-      },
-      {
-        "k": "Fade",
-        "v": "opacity 200ms"
-      }
-    ],
-    "specEn": "underline width 350 · content X 350 · icon color 200",
-    "specZh": "下划线宽度 350 · 内容 X 350 · 图标色 200",
-    "source": "HiNoter › Leona › 录音详情页面 tab 切换效果优化",
-    "code": "ul.animate([{width:oldW+'px',left:oldL+'px'},{width:newW+'px',left:newL+'px'}],\n  {duration:350,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\nicon.animate([{color:'#FFFFFF'},{color:'#0D0F13'}],{duration:200,fill:'both'});",
-    "video": null,
-    "duration": null,
-    "block": "录音详情页面 tab 切换效果优化",
-    "aspect": null,
-    "focus": null,
-    "demo": "tabunderline",
-    "reuse": "high",
-    "anchor": "center",
-    "number": 75
-  },
-  {
-    "id": "f14",
-    "cat": "page",
-    "zh": "页面视差推入与返回",
-    "en": "Page push and pop with parallax",
-    "goalZh": "子页面从右侧推入，父页面向左小幅移动并变暗。返回时两页沿原路径复位。",
-    "goalEn": "Push the child page in from the right while the parent shifts left and dims. Reverse both movements on return.",
-    "specZh": "前进 400ms · 返回 280ms",
-    "specEn": "前进 400ms · 返回 280ms",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F14 页面转场 层级导航 侧滑返回 push pop Figma 时间轴导出 子页面从右侧推入，父页面向左小幅移动并变暗。返回时两页沿原路径复位。 页面转场 Transitions 页面进退 Page navigation",
-    "origin": "figma",
-    "video": "assets/famjoy/F14.mp4",
-    "duration": 2,
-    "block": "F14",
-    "code": "/* 页面1 · 1212:56496 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_56496_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56496_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease-in-out; translate: 0px 0px; } 20.025% { translate: -50px 0px; } 71.011% { animation-timing-function: ease; translate: -50px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }\n\n/* Rectangle 42298 · 1212:56497 */\nanimation: kf_1212_56497_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56497_opacity_0 { 0% { opacity: 0; } 10.016% { animation-timing-function: ease; opacity: 0; } 20.025% { opacity: 1; } 76.02% { animation-timing-function: ease; opacity: 1; } 85.019% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 页面2 · 1212:55878 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_55878_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_55878_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease; translate: 0px 0px; } 29.979% { translate: -401px 0px; } 71.011% { animation-timing-function: ease; translate: -401px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }",
-    "params": [
-      {
-        "k": "前进",
-        "v": "约 200ms 起旧页 200ms 左移 50px，遮罩渐显。新页 400ms 左移 401px。"
-      },
-      {
-        "k": "返回",
-        "v": "约 1420–1700ms 双页回位，1520ms 起遮罩退出。"
-      },
-      {
-        "k": "复用",
-        "v": "子页移动一个容器宽度，父页只移动一小段。返回时同步恢复父页亮度。"
-      }
-    ],
-    "scene": "navigation",
-    "number": 76,
-    "poster": "assets/famjoy/F14.jpg"
-  },
-  {
-    "id": "td-page-side-by-side",
-    "origin": "transitions",
-    "cat": "page",
-    "en": "Page side-by-side",
-    "zh": "页面并排切换",
-    "goalEn": "Forward / back page transition",
-    "goalZh": "前进 / 后退页面过渡",
-    "params": [
-      {
-        "k": "page-slide-dur",
-        "v": "250ms"
-      },
-      {
-        "k": "page-fade-dur",
-        "v": "250ms"
-      },
-      {
-        "k": "page-slide-distance",
-        "v": "8px"
-      },
-      {
-        "k": "page-blur",
-        "v": "3px"
-      },
-      {
-        "k": "page-stagger",
-        "v": "0ms"
-      },
-      {
-        "k": "page-exit-enabled",
-        "v": "1"
-      },
-      {
-        "k": "page-slide-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      },
-      {
-        "k": "page-fade-ease",
-        "v": "cubic-bezier(0.22, 1, 0.36, 1)"
-      }
-    ],
-    "specEn": "Forward / back page transition",
-    "specZh": "前进 / 后退页面过渡",
-    "source": "Transitions.dev › Essential › Page side-by-side",
-    "url": "https://transitions.dev/detail.html?t=page-side-by-side",
-    "code": "/* Transitions.dev — Page side-by-side */\n\n/*\n  Usage:\n    <div class=\"t-page-slide\" data-page=\"1\">\n      <section class=\"t-page\" data-page-id=\"1\">…</section>\n      <section class=\"t-page\" data-page-id=\"2\">…</section>\n    </div>\n\n  State: set data-page=\"1\" or \"2\" on .t-page-slide.\n  Page 1 exits to the left, page 2 exits to the right.\n  --page-exit-enabled (0/1) disables the outgoing slide.\n*/\n\n:root {\n  --page-slide-dur: 250ms;\n  --page-fade-dur: 250ms;\n  --page-slide-distance: 8px;\n  --page-blur: 3px;\n  --page-stagger: 0ms;\n  --page-exit-enabled: 1;\n  --page-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-page-slide {\n  position: relative;\n}\n.t-page-slide .t-page[data-page-id=\"1\"] {\n  --t-page-from-x: calc(var(--page-slide-distance) * -1);\n}\n.t-page-slide .t-page[data-page-id=\"2\"] {\n  --t-page-from-x: var(--page-slide-distance);\n}\n.t-page-slide .t-page {\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  pointer-events: none;\n  transform: translateX(calc(var(--t-page-from-x, 0px) * var(--page-exit-enabled)));\n  filter: blur(calc(var(--page-blur) * var(--page-exit-enabled)));\n  transition:\n    opacity   var(--page-fade-dur)  var(--page-fade-ease),\n    transform var(--page-slide-dur) var(--page-slide-ease),\n    filter    var(--page-slide-dur) var(--page-slide-ease);\n  will-change: opacity, transform, filter;\n}\n.t-page-slide[data-page=\"1\"] .t-page[data-page-id=\"1\"],\n.t-page-slide[data-page=\"2\"] .t-page[data-page-id=\"2\"] {\n  opacity: 1;\n  pointer-events: auto;\n  transform: translateX(0);\n  filter: blur(0);\n  transition-delay: var(--page-stagger);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-page-slide .t-page { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.25,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 76
-  },
-  {
-    "id": "press",
-    "cat": "button",
-    "en": "Button press scale",
-    "zh": "按钮按压缩放",
-    "goalEn": "Scale the button down on press and restore it on release or cancellation.",
-    "goalZh": "按下按钮时向中心缩小，松开或取消后恢复原尺寸。",
-    "params": [
-      {
-        "k": "按下",
-        "v": "D44 建议缩至 0.9，100ms。"
-      },
-      {
-        "k": "还原",
-        "v": "200ms，松开或取消时复位。"
-      },
-      {
-        "k": "原片",
-        "v": "两段浮动按钮录像中，按钮可见宽度约从 120 缩至 96px，约为 0.8 倍。第 2 段回弹略过原尺寸。"
-      },
-      {
-        "k": "复用",
-        "v": "只缩放按钮的视觉层，触摸区域保持不变。按下后滑出也要复位。"
-      }
-    ],
-    "specEn": "D44 · 1 → .9 → 1 · 100 / 200ms",
-    "specZh": "文档标注 1 → 0.9 → 1 · 100 / 200ms",
-    "source": "1 交互库 › 3、输入控件 › 按钮",
-    "code": ".button-face { transition: transform 200ms ease-out; }\nbutton:active .button-face { transform: scale(.9); transition-duration: 100ms; }",
-    "video": "assets/famjoy/D44-2.mp4",
-    "poster": "assets/famjoy/D44-2.jpg",
-    "duration": 2.8833,
-    "block": "D44-2 / D44-3",
-    "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
-    "origin": "dingtalk",
-    "scene": "control",
-    "number": 77,
-    "reuse": "high",
-    "aspect": 2.1653333333333333
-  },
-  {
-    "id": "ic-button-tint",
-    "origin": "dingtalk",
-    "cat": "button",
-    "en": "Button press tint",
-    "zh": "按钮按压变色",
-    "goalEn": "Tint the button on press and restore its color on release or cancellation.",
-    "goalZh": "按下时按钮底色加深，松开或取消时淡回原色。",
-    "params": [
-      {
-        "k": "Fill",
-        "v": "none → #AADDFF · 100ms · linear"
-      },
-      {
-        "k": "Opacity",
-        "v": "fade back 200ms from 100ms"
-      },
-      {
-        "k": "复用",
-        "v": "按压颜色沿用当前主题，松手后恢复，避免与持续选中混淆。"
-      }
-    ],
-    "specEn": "fill 100 linear · revert 200",
-    "specZh": "填色 100ms · 恢复 200ms",
-    "source": "1 交互库 › 3、输入控件 › 按钮",
-    "code": ".action { transition: background-color 200ms linear; }\n.action:active { background-color: #AADDFF; transition-duration: 100ms; }",
-    "video": "assets/famjoy/D44-1.mp4",
-    "poster": "assets/famjoy/D44-1.jpg",
-    "duration": 2.9333,
-    "block": "D44-1",
-    "reuse": "high",
-    "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
-    "scene": "control",
-    "number": 77,
-    "aspect": 2.1653333333333333
-  },
-  {
-    "id": "l8-press-collapse",
-    "origin": "dingtalk",
-    "cat": "button",
-    "en": "Press Collapse",
-    "zh": "按钮压扁回弹",
-    "goalEn": "an action button squashing to 0.8 then springing back while a popover drops",
-    "goalZh": "操作按钮压到 0.8 再回弹，同时浮窗落下",
-    "params": [
-      {
-        "k": "Down",
-        "v": "Scale 1→0.8 · 100ms · default"
-      },
-      {
-        "k": "Up",
-        "v": "Scale 0.8→1 · 200ms · default"
-      },
-      {
-        "k": "Popover",
-        "v": "Y 20pt↓ · 200ms + Opacity 0→1 · 100ms"
-      }
-    ],
-    "specEn": "scale 1→.8 (100) →1 (200) · popover 20pt 200",
-    "specZh": "缩放 1→.8（100）→1（200）· 浮窗下移 20pt 200",
-    "source": "Love8 › 交互文档 › 控件 › 4、反馈控件 › 弹窗 › Love8-相机_功能操作浮窗",
-    "code": "btn.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:300, easing:'cubic-bezier(.25,.1,.5,1)', fill:'both'});",
-    "video": null,
-    "frameOnly": true,
-    "duration": null,
-    "block": "进入",
-    "aspect": null,
-    "focus": null,
-    "demo": "collapse",
-    "reuse": "mid",
-    "family": "press",
-    "anchor": "bottom",
     "number": 77
-  },
-  {
-    "id": "text-swap",
-    "cat": "text",
-    "en": "Text fade transition",
-    "zh": "文字淡出与替换",
-    "goalEn": "Fade out the old text before fading in its replacement at the same position.",
-    "goalZh": "原文字淡出后，新文字在同一位置淡入。",
-    "params": [
-      {
-        "k": "Out",
-        "v": "300ms linear"
-      },
-      {
-        "k": "In",
-        "v": "300ms linear"
-      },
-      {
-        "k": "复用",
-        "v": "预留最长文案所需空间，避免文字替换带动周围布局跳动。"
-      }
-    ],
-    "specEn": "Fade out 300ms · fade in 300ms · linear",
-    "specZh": "淡出 300ms · 淡入 300ms · 线性",
-    "source": "1 交互库 › 2、展示控件 › 文本",
-    "code": "async function replaceText(node, text) {\n  const fade = node.animate([{opacity:1},{opacity:0}], {duration:300,fill:\"forwards\"});\n  await fade.finished;\n  node.textContent = text;\n  fade.cancel();\n  node.animate([{opacity:0},{opacity:1}], {duration:300});\n}",
-    "video": "assets/famjoy/D43-1.mp4",
-    "poster": "assets/famjoy/D43-1.jpg",
-    "duration": 4.2167,
-    "block": "D43-1",
-    "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
-    "origin": "dingtalk",
-    "scene": "content",
-    "number": 78,
-    "reuse": "high",
-    "aspect": 2.171122994652406
-  },
-  {
-    "id": "td-text-states-swap",
-    "origin": "transitions",
-    "cat": "text",
-    "en": "Text states swap",
-    "zh": "文案状态切换",
-    "goalEn": "Text swap transition with blur",
-    "goalZh": "带模糊的文案切换过渡",
-    "params": [
-      {
-        "k": "text-swap-dur",
-        "v": "150ms"
-      },
-      {
-        "k": "text-swap-translate-y",
-        "v": "4px"
-      },
-      {
-        "k": "text-swap-blur",
-        "v": "2px"
-      },
-      {
-        "k": "text-swap-ease",
-        "v": "ease-in-out"
-      }
-    ],
-    "specEn": "Text swap transition with blur",
-    "specZh": "带模糊的文案切换过渡",
-    "source": "Transitions.dev › Essential › Text states swap",
-    "url": "https://transitions.dev/detail.html?t=text-states-swap",
-    "code": "/* Transitions.dev — Text states swap */\n\n/*\n  Usage:\n    <span class=\"t-text-swap\">Processing…</span>\n\n  Driven by JS (three-phase sequence):\n    1. Add `.is-exit`  -> old text slides up + blurs + fades.\n    2. After --text-swap-dur: change textContent, then add\n       `.is-enter-start` (jumps to below, no transition).\n    3. Force reflow, remove `.is-enter-start` so the new text\n       animates back to 0 with the default transition.\n*/\n\n:root {\n  --text-swap-dur: 150ms;\n  --text-swap-translate-y: 4px;\n  --text-swap-blur: 2px;\n  --text-swap-ease: ease-in-out;\n}\n\n.t-text-swap {\n  display: inline-block;\n  transform: translateY(0);\n  filter: blur(0);\n  opacity: 1;\n  transition:\n    transform var(--text-swap-dur) var(--text-swap-ease),\n    filter    var(--text-swap-dur) var(--text-swap-ease),\n    opacity   var(--text-swap-dur) var(--text-swap-ease);\n  will-change: transform, filter, opacity;\n}\n.t-text-swap.is-exit {\n  transform: translateY(calc(var(--text-swap-translate-y) * -1));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n}\n.t-text-swap.is-enter-start {\n  transform: translateY(var(--text-swap-translate-y));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n  transition: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-text-swap { transition: none !important; }\n}",
-    "video": null,
-    "duration": 0.15,
-    "block": "Essential",
-    "aspect": null,
-    "focus": "center 50%",
-    "anchor": "center",
-    "pro": false,
-    "number": 78
   }
 ];
