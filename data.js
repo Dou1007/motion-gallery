@@ -1288,40 +1288,6 @@ window.EFFECTS = [
     "number": 25
   },
   {
-    "id": "f09",
-    "cat": "overlay",
-    "zh": "居中弹窗缩放渐显",
-    "en": "Centered dialog scale and fade",
-    "goalZh": "遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。",
-    "goalEn": "Dim the background first, then scale and fade the dialog in with a slight bounce. Fade both out together.",
-    "specZh": "100ms 延迟 · Scale .8 → 1",
-    "specEn": "100ms 延迟 · Scale .8 → 1",
-    "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
-    "aliases": "SKILLS Figma FamJoy 0.1 交互规范 F09 模态弹窗 居中弹出 确认弹窗 弹性缩放 modal Figma 时间轴导出 遮罩先淡入，弹窗从中心放大并渐显，轻微回弹后稳定。关闭时两者一起淡出。 弹层菜单 Overlays 居中弹窗 Dialogs",
-    "origin": "figma",
-    "video": "assets/famjoy/F09.mp4",
-    "duration": 2,
-    "block": "F09",
-    "code": "/* 蒙层 · 1018:42907 */\nanimation: kf_1018_42907_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42907_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 居中弹窗 · 1018:42908 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.8; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.8)); transform-origin: 50% 50%; animation: kf_1018_42908_opacity_0 2s linear, kf_1018_42908_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1018_42908_opacity_0 { 0% { opacity: 0; } 5.019% { animation-timing-function: ease; opacity: 0; } 15.011% { opacity: 1; } 70.021% { animation-timing-function: ease-in; opacity: 1; } 77.506% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_1018_42908_scale_0 { 0% { --scale-transform: 0.8; } 5.019% { --scale-transform: 0.8; } 6.667% { --scale-transform: 0.826293; } 8.333% { --scale-transform: 0.883072; } 10% { --scale-transform: 0.942742; } 11.667% { --scale-transform: 0.98945; } 13.333% { --scale-transform: 1.017656; } 15% { --scale-transform: 1.028831; } 15.011% { --scale-transform: 1.028858; } 16.667% { --scale-transform: 1.027935; } 18.333% { --scale-transform: 1.020632; } 20% { --scale-transform: 1.011594; } 21.666% { --scale-transform: 1.003807; } 23.333% { --scale-transform: 0.998605; } 25% { --scale-transform: 0.99609; } 26.666% { --scale-transform: 0.995663; } 28.333% { --scale-transform: 0.996486; } 30% { --scale-transform: 0.997795; } 31.666% { --scale-transform: 0.99905; } 33.333% { --scale-transform: 0.999971; } 35% { --scale-transform: 1.000483; } 40% { --scale-transform: 1.000647; } 41.666% { --scale-transform: 1.000205; } 43.333% { --scale-transform: 1.000048; } 100% { --scale-transform: 0.99995; } }",
-    "params": [
-      {
-        "k": "进入",
-        "v": "遮罩 300ms。弹窗从约 100ms 开始，200ms 渐显并弹性放大。"
-      },
-      {
-        "k": "退出",
-        "v": "约 1400–1550ms 淡出遮罩与弹窗。"
-      },
-      {
-        "k": "复用",
-        "v": "以弹窗中心为缩放锚点，遮罩覆盖可操作区域，关闭时恢复原页面焦点。"
-      }
-    ],
-    "scene": "overlay",
-    "number": 26,
-    "poster": "assets/famjoy/F09.jpg"
-  },
-  {
     "id": "f10",
     "cat": "switch",
     "zh": "指示器与内容横滑联动",
@@ -1356,7 +1322,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 27,
+    "number": 26,
     "poster": "assets/famjoy/F10.jpg"
   },
   {
@@ -1405,7 +1371,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 27
+    "number": 26
   },
   {
     "id": "hn-tab-underline",
@@ -1445,7 +1411,7 @@ window.EFFECTS = [
     "demo": "tabunderline",
     "reuse": "high",
     "anchor": "center",
-    "number": 27
+    "number": 26
   },
   {
     "id": "f14",
@@ -1478,7 +1444,7 @@ window.EFFECTS = [
       }
     ],
     "scene": "navigation",
-    "number": 28,
+    "number": 27,
     "poster": "assets/famjoy/F14.jpg"
   },
   {
@@ -1535,7 +1501,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 28
+    "number": 27
   },
   {
     "id": "press",
@@ -1573,7 +1539,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 点按按钮 按下反馈 按压后恢复 触摸反馈 press release 点击选择 Controls 按钮反馈 Button feedback",
     "origin": "dingtalk",
     "scene": "control",
-    "number": 29,
+    "number": 28,
     "reuse": "high",
     "aspect": 2.1653333333333333
   },
@@ -1610,7 +1576,7 @@ window.EFFECTS = [
     "reuse": "high",
     "aliases": "SKILLS 点击选择 Controls 按钮反馈 Button feedback",
     "scene": "control",
-    "number": 29,
+    "number": 28,
     "aspect": 2.1653333333333333
   },
   {
@@ -1649,7 +1615,7 @@ window.EFFECTS = [
     "reuse": "mid",
     "family": "press",
     "anchor": "bottom",
-    "number": 29
+    "number": 28
   },
   {
     "id": "text-swap",
@@ -1683,7 +1649,7 @@ window.EFFECTS = [
     "aliases": "SKILLS 内容呈现 Content 文字与数字 Text and numbers",
     "origin": "dingtalk",
     "scene": "content",
-    "number": 30,
+    "number": 29,
     "reuse": "high",
     "aspect": 2.171122994652406
   },
@@ -1725,7 +1691,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 30
+    "number": 29
   },
   {
     "id": "td-texts-reveal",
@@ -1769,7 +1735,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 31
+    "number": 30
   },
   {
     "id": "l8-photo-deck",
@@ -1810,7 +1776,7 @@ window.EFFECTS = [
     "demo": "deck",
     "reuse": "mid",
     "anchor": "center",
-    "number": 32
+    "number": 31
   },
   {
     "id": "sp-coin-rain",
@@ -1854,7 +1820,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 33
+    "number": 32
   },
   {
     "id": "sp-crown-success",
@@ -1894,7 +1860,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 34
+    "number": 33
   },
   {
     "id": "tc-circle-intro",
@@ -1938,7 +1904,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 35
+    "number": 34
   },
   {
     "id": "tc-course-carousel",
@@ -1986,7 +1952,7 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 36
+    "number": 35
   },
   {
     "id": "sx-price-shine",
@@ -2026,7 +1992,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 37
+    "number": 36
   },
   {
     "id": "rd-record-swap",
@@ -2066,7 +2032,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 38
+    "number": 37
   },
   {
     "id": "sx-dialog-collapse",
@@ -2106,7 +2072,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 39
+    "number": 38
   },
   {
     "id": "hn-text-carousel-blur",
@@ -2158,7 +2124,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 40
+    "number": 39
   },
   {
     "id": "gm-grid-unlock",
@@ -2198,7 +2164,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 41
+    "number": 40
   },
   {
     "id": "l8-ecg",
@@ -2234,7 +2200,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 42
+    "number": 41
   },
   {
     "id": "l8-waveform",
@@ -2274,7 +2240,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 43
+    "number": 42
   },
   {
     "id": "nu-send-morph",
@@ -2318,7 +2284,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 44
+    "number": 43
   },
   {
     "id": "nu-btn-shine",
@@ -2354,7 +2320,7 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 45
+    "number": 44
   },
   {
     "id": "nm-guide-cards",
@@ -2402,7 +2368,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 46
+    "number": 45
   },
   {
     "id": "td-card-resize",
@@ -2434,7 +2400,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 47
+    "number": 46
   },
   {
     "id": "td-notification-badge",
@@ -2502,7 +2468,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 48
+    "number": 47
   },
   {
     "id": "td-organic-shimmer",
@@ -2530,7 +2496,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 49
+    "number": 48
   },
   {
     "id": "td-shimmer-text",
@@ -2574,7 +2540,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 50
+    "number": 49
   },
   {
     "id": "td-accordion",
@@ -2614,7 +2580,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 51
+    "number": 50
   },
   {
     "id": "td-learn-more-hover",
@@ -2658,7 +2624,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 52
+    "number": 51
   },
   {
     "id": "td-banner-stacking",
@@ -2730,7 +2696,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 53
+    "number": 52
   },
   {
     "id": "td-image-generation-placeholder",
@@ -2758,7 +2724,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 54
+    "number": 53
   },
   {
     "id": "td-to-do-reorder",
@@ -2814,7 +2780,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 55
+    "number": 54
   },
   {
     "id": "td-floating-label",
@@ -2866,7 +2832,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 56
+    "number": 55
   },
   {
     "id": "td-chip-add-and-remove",
@@ -2918,7 +2884,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 57
+    "number": 56
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2970,7 +2936,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 58
+    "number": 57
   },
   {
     "id": "td-file-dropzone",
@@ -3030,7 +2996,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 59
+    "number": 58
   },
   {
     "id": "td-rating-stars",
@@ -3098,7 +3064,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 60
+    "number": 59
   },
   {
     "id": "td-sidebar-collapse",
@@ -3126,7 +3092,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 61
+    "number": 60
   },
   {
     "id": "td-stepper-progress",
@@ -3154,7 +3120,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 62
+    "number": 61
   },
   {
     "id": "td-thinking-states",
@@ -3214,7 +3180,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 63
+    "number": 62
   },
   {
     "id": "td-reasoning-stream",
@@ -3258,7 +3224,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
+    "number": 63
   },
   {
     "id": "td-streaming-text",
@@ -3298,7 +3264,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 65
+    "number": 64
   },
   {
     "id": "td-matrix-dot-loader",
@@ -3338,7 +3304,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 66
+    "number": 65
   },
   {
     "id": "td-gooey-plus-menu",
@@ -3366,7 +3332,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 67
+    "number": 66
   },
   {
     "id": "td-card-stack-hover",
@@ -3394,7 +3360,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 68
+    "number": 67
   },
   {
     "id": "td-avatar-group-hover",
@@ -3442,7 +3408,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 69
+    "number": 68
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -3514,7 +3480,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 70
+    "number": 69
   },
   {
     "id": "td-image-open-tilt",
@@ -3542,7 +3508,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 71
+    "number": 70
   },
   {
     "id": "td-3d-tilt",
@@ -3598,7 +3564,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 72
+    "number": 71
   },
   {
     "id": "td-like-button",
@@ -3654,7 +3620,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 73
+    "number": 72
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -3682,7 +3648,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 74
+    "number": 73
   },
   {
     "id": "td-get-pro-button",
@@ -3710,7 +3676,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 75
+    "number": 74
   },
   {
     "id": "td-number-pop-in",
@@ -3778,7 +3744,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 76
+    "number": 75
   },
   {
     "id": "td-spinning-counter",
@@ -3850,7 +3816,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 76
+    "number": 75
   },
   {
     "id": "td-number-subtle-change",
@@ -3890,7 +3856,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 76
+    "number": 75
   },
   {
     "id": "td-panel-reveal",
@@ -3934,6 +3900,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 77
+    "number": 76
   }
 ];
