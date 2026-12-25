@@ -1,0 +1,37 @@
+{
+  "number": 34,
+  "id": "tc-circle-intro",
+  "zh": "圆形展开开场",
+  "en": "Circle Reveal Intro",
+  "cat": "page",
+  "goalZh": "白色圆从中间展开铺满屏，再让 logo、标题、四行文案每 100ms 上浮 20pt",
+  "goalEn": "a white circle wiping open from the centre, then logo and copy rising 20pt one after another",
+  "specZh": "白圆 0→1 300 · 上浮 20pt 300 decelerate · 错 100ms",
+  "specEn": "circle 0→1 300 (.3,0)(.8,.15) · rise 20pt 300 decel · stagger 100",
+  "params": [
+    {
+      "k": "Circle",
+      "v": "scale 0→1 · 300ms · (.3,0)(.8,.15)"
+    },
+    {
+      "k": "Logo",
+      "v": "y +20 → 0 · 200–500 · decelerate"
+    },
+    {
+      "k": "Title",
+      "v": "y +20 → 0 · 300–600"
+    },
+    {
+      "k": "Lines",
+      "v": "y +20 → 0 · 400/500/600/700 – 700/800/900/1000"
+    },
+    {
+      "k": "Fade",
+      "v": "opacity 300ms linear, same starts"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Talk Chinese › 交互文档 › 旧版文档 › 动效标注 › 转场：启动页→新用户开始（2025-05-06）",
+  "code": "circle.animate([{transform:'scale(0)'},{transform:'scale(1)'}],\n  {duration:300,easing:'cubic-bezier(.3,0,.8,.15)',fill:'both'});\nrise.forEach((el,i)=>{\n  const d=200+i*100;\n  el.animate([{opacity:0},{opacity:1}],{duration:300,delay:d,easing:'linear',fill:'both'});\n  el.animate([{transform:'translateY(20px)'},{transform:'translateY(0)'}],\n    {duration:300,delay:d,easing:'cubic-bezier(0,0,0,1)',fill:'both'});\n});"
+}

@@ -1,0 +1,28 @@
+{
+  "number": 20,
+  "id": "f03",
+  "zh": "大尺寸底部面板滑入",
+  "en": "Tall bottom sheet slide-in",
+  "cat": "overlay",
+  "goalZh": "底部面板向上滑入，遮罩先于面板稳定。关闭时面板加速滑回底部。",
+  "goalEn": "Slide a tall sheet up over a dimming backdrop. Dismiss it in a shorter downward slide.",
+  "specZh": "Y 812 → 0px · 400ms",
+  "specEn": "Y 812 → 0px · 400ms",
+  "params": [
+    {
+      "k": "进入",
+      "v": "遮罩 300ms，面板 400ms。两者使用 (.05,.7,.1,1)。"
+    },
+    {
+      "k": "退出",
+      "v": "示例从 1000ms 开始，约 200ms 下移并撤下遮罩。"
+    },
+    {
+      "k": "复用",
+      "v": "用面板实际高度计算滑入距离，避免直接复用示例的 812px。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* 蒙层 · 778:37376 */\nanimation: kf_778_37376_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37376_opacity_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); opacity: 0; } 14.998% { opacity: 1; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 1, 1); opacity: 1; } 59.982% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 底部大弹窗 · 778:37377 */\ntranslate: 0px 812px; transform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_778_37377_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_37377_translate_0 { 0% { animation-timing-function: cubic-bezier(0.05, 0.7, 0.1, 1); translate: 0px 812px; } 20.003% { translate: 0px 0px; } 50% { animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.15); translate: 0px 0px; } 59.982% { translate: 0px 812px; } 100% { translate: 0px 812px; } }"
+}

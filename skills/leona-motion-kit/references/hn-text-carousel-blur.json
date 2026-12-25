@@ -1,0 +1,45 @@
+{
+  "number": 39,
+  "id": "hn-text-carousel-blur",
+  "zh": "文字轮播与模糊过渡",
+  "en": "Text Carousel · Blur",
+  "cat": "text",
+  "goalZh": "标题一句句从虚焦里清晰、再化开：进场 blur 20→0 收小，退场放大变糊",
+  "goalEn": "headline phrases crossfading out of blur: each one sharpens while scaling down, then blurs away scaling up",
+  "specZh": "进 1.1→1 + blur 20→0 1000 · 出 1→1.1 + blur 0→20 1000 · 每条 3s",
+  "specEn": "in 1.1→1 + blur 20→0 1000 · out 1→1.1 + blur 0→20 1000 · 3s per line",
+  "params": [
+    {
+      "k": "In",
+      "v": "opacity 0→1 · 1000ms · (.25,.1)(.25,1)"
+    },
+    {
+      "k": "In scale",
+      "v": "1.1 → 1 · 1000ms · (.05,.7,.1,1)"
+    },
+    {
+      "k": "In blur",
+      "v": "20px → 0 · 1000ms"
+    },
+    {
+      "k": "Out",
+      "v": "opacity 1→0 · 1000ms · (.33,0)(.25,1)"
+    },
+    {
+      "k": "Out scale",
+      "v": "1 → 1.1 · 1000ms · (.3,0)(.8,.15)"
+    },
+    {
+      "k": "Out blur",
+      "v": "0 → 20px · 1000ms"
+    },
+    {
+      "k": "Cycle",
+      "v": "每条 3s（进 1s · 停 1s · 出 1s）"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "HiNoter › Leona › 登录页：文字轮播",
+  "code": "enter=[[scale 1.1->1 .05,.7,.1,1],[opacity 0->1 .25,.1,.25,1],[blur 20->0 .05,.7,.1,1]] 1000ms\nexit =[[scale 1->1.1 .3,0,.8,.15],[opacity 1->0 .33,0,.25,1],[blur 0->20 .3,0,.8,.15]] 1000ms\n// 每条 3000ms 一整拍：0-1000 进，1000-2000 停，2000-3000 出"
+}

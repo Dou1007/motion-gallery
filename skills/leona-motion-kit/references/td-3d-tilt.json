@@ -1,0 +1,49 @@
+{
+  "number": 71,
+  "id": "td-3d-tilt",
+  "zh": "3D 倾斜",
+  "en": "3D tilt",
+  "cat": "card",
+  "goalZh": "3D 指针倾斜加光标眩光",
+  "goalEn": "3D pointer tilt with cursor glare",
+  "specZh": "3D 指针倾斜加光标眩光",
+  "specEn": "3D pointer tilt with cursor glare",
+  "params": [
+    {
+      "k": "tilt-perspective",
+      "v": "1000px"
+    },
+    {
+      "k": "tilt-return",
+      "v": "1000ms"
+    },
+    {
+      "k": "tilt-return-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "tilt-follow",
+      "v": "400ms"
+    },
+    {
+      "k": "tilt-follow-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "tilt-glare-opacity",
+      "v": "0.32"
+    },
+    {
+      "k": "tilt-glare-fade",
+      "v": "300ms"
+    },
+    {
+      "k": "tilt-glare-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 1,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › 3D tilt",
+  "code": "/* Transitions.dev — Card hover tilt */\n\n/*\n  Usage:\n    <div class=\"t-tilt\">                <!-- flat hit area -->\n      <div class=\"t-tilt-card\">       <!-- the element that tilts -->\n        … card content …\n        <div class=\"t-tilt-glare\"></div>\n      </div>\n    </div>\n\n  Track the pointer on the OUTER `.t-tilt` (it never\n  transforms) and write four custom properties from JS:\n    el.style.setProperty('--tilt-rx', rxDeg + 'deg');\n    el.style.setProperty('--tilt-ry', ryDeg + 'deg');\n    el.style.setProperty('--tilt-gx', gxPct + '%');\n    el.style.setProperty('--tilt-gy', gyPct + '%');\n  Add `.is-tilting` while moving (fast follow) and\n  `.is-hover` to fade the glare in; remove both on leave.\n*/\n\n:root {\n  --tilt-perspective: 1000px;\n  --tilt-return: 1000ms;\n  --tilt-return-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --tilt-follow: 400ms;\n  --tilt-follow-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --tilt-glare-opacity: 0.32;\n  --tilt-glare-fade: 300ms;\n  --tilt-glare-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* The outer wrapper is the flat hit area; touch-action:none\n   lets a finger drag tilt the card instead of scrolling the\n   page, so tap-hold-drag works on mobile. */\n.t-tilt { touch-action: none; }\n/* The card tilts toward the pointer via rotateX/rotateY fed\n   from JS; on leave it eases back to flat. A separate\n   .is-tilting class swaps in a short linear follow while the\n   pointer moves so the tilt tracks the cursor 1:1. */\n.t-tilt-card {\n  position: relative;\n  border-radius: 12px;\n  overflow: hidden;\n  transform:\n    perspective(var(--tilt-perspective))\n    rotateX(var(--tilt-rx, 0deg))\n    rotateY(var(--tilt-ry, 0deg));\n  transform-style: preserve-3d;\n  transition: transform var(--tilt-return) var(--tilt-return-ease);\n  will-change: transform;\n}\n.t-tilt-card.is-tilting {\n  transition: transform var(--tilt-follow) var(--tilt-follow-ease);\n}\n/* Cursor-tracked glare: layered soft circles that add like\n   light (screen blend) at the pointer position. */\n.t-tilt-glare {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  opacity: 0;\n  mix-blend-mode: screen;\n  background:\n    radial-gradient(circle 95px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),\n      rgba(255,255,255,0.48), rgba(255,255,255,0.06) 52%, rgba(255,255,255,0) 84%),\n    radial-gradient(circle 200px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),\n      rgba(255,255,255,0.22), rgba(255,255,255,0.04) 58%, rgba(255,255,255,0) 78%),\n    radial-gradient(circle 360px at var(--tilt-gx, 50%) var(--tilt-gy, 50%),\n      rgba(255,255,255,0.10), rgba(255,255,255,0) 88%);\n  transition: opacity var(--tilt-glare-fade) var(--tilt-glare-ease);\n}\n.t-tilt.is-hover .t-tilt-glare { opacity: var(--tilt-glare-opacity); }\n\n@media (prefers-reduced-motion: reduce) {\n  .t-tilt-card { transform: none !important; transition: none !important; }\n}"
+}

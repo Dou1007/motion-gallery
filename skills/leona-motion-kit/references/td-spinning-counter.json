@@ -1,0 +1,65 @@
+{
+  "number": 75,
+  "id": "td-spinning-counter",
+  "zh": "旋转计数器",
+  "en": "Spinning counter",
+  "cat": "data",
+  "goalZh": "数字在 3D 鼓上滚动到目标值",
+  "goalEn": "Digits roll on a 3D drum to the value",
+  "specZh": "数字在 3D 鼓上滚动到目标值",
+  "specEn": "Digits roll on a 3D drum to the value",
+  "params": [
+    {
+      "k": "reel-step-dur",
+      "v": "130ms"
+    },
+    {
+      "k": "reel-stagger",
+      "v": "90ms"
+    },
+    {
+      "k": "reel-ease",
+      "v": "cubic-bezier(0.35, -0.02, 0.43, 1)"
+    },
+    {
+      "k": "reel-cell",
+      "v": "1.2em"
+    },
+    {
+      "k": "reel-side-scale",
+      "v": "0.7"
+    },
+    {
+      "k": "reel-side-offset",
+      "v": "0.52em"
+    },
+    {
+      "k": "reel-side-blur",
+      "v": "max(0.067em, 0.171em - 2.1px)"
+    },
+    {
+      "k": "reel-side-opacity",
+      "v": "0.17"
+    },
+    {
+      "k": "reel-center-scale",
+      "v": "0.9"
+    },
+    {
+      "k": "reel-center-blur",
+      "v": "0.042em"
+    },
+    {
+      "k": "reel-antic-dur",
+      "v": "100ms"
+    },
+    {
+      "k": "reel-antic-scale",
+      "v": "0.94"
+    }
+  ],
+  "duration": 0.13,
+  "anchor": "center",
+  "source": "Transitions.dev › Texts › Spinning counter",
+  "code": "/* Transitions.dev — Spinning counter */\n\n/*\n  Usage:\n    <div class=\"t-reel\"></div>  <!-- drums built in JS -->\n\n  One .t-reel-col per digit: a hidden sizer for the width, plus ten\n  stacked .t-reel-digit cells. JS places each cell per frame from its\n  distance to the middle of the drum. Digits only roll through the\n  numbers on the way to their target; a digit that does not change\n  stays still. The target lands while still travelling in, with a\n  spring past 100%.\n\n  Sizes: lengths are in em and --reel-side-blur is a curve on the font\n  size; the script measures them on the drum, so any size works.\n\n  The script that drives the drums is in the React tab and the skill recipe.\n*/\n\n:root {\n  --reel-step-dur: 130ms;\n  --reel-stagger: 90ms;\n  --reel-ease: cubic-bezier(0.35, -0.02, 0.43, 1);\n  --reel-cell: 1.2em;\n  --reel-side-scale: 0.7;\n  --reel-side-offset: 0.52em;\n  --reel-side-blur: max(0.067em, 0.171em - 2.1px);\n  --reel-side-opacity: 0.17;\n  --reel-center-scale: 0.9;\n  --reel-center-blur: 0.042em;\n  --reel-antic-dur: 100ms;\n  --reel-antic-scale: 0.94;\n  --reel-antic-lift: 0.125em;\n  --reel-land-dur: 740ms;\n  --reel-land-peak: 1.03;\n}\n\n.t-reel {\n  display: inline-flex;\n  align-items: center;\n  height: var(--reel-cell);\n  font-variant-numeric: tabular-nums;\n}\n.t-reel-col {\n  position: relative;\n  display: inline-block;\n  height: var(--reel-cell);\n  line-height: var(--reel-cell);\n}\n.t-reel-sizer { visibility: hidden; }\n.t-reel-digit {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  will-change: transform, filter, opacity;\n}\n.t-reel-sep {\n  display: inline-block;\n  height: var(--reel-cell);\n  line-height: var(--reel-cell);\n}\n/* JS drives every digit per frame from the tokens above. */\n\n@media (prefers-reduced-motion: reduce) {\n  .t-reel-digit { filter: none !important; }\n}"
+}

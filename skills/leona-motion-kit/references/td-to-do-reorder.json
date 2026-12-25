@@ -1,0 +1,49 @@
+{
+  "number": 54,
+  "id": "td-to-do-reorder",
+  "zh": "待办排序",
+  "en": "To-do reorder",
+  "cat": "list",
+  "goalZh": "拖动一行，列表让出位置",
+  "goalEn": "Drag a row and the list opens a slot",
+  "specZh": "拖动一行，列表让出位置",
+  "specEn": "Drag a row and the list opens a slot",
+  "params": [
+    {
+      "k": "reorder-shift",
+      "v": "220ms"
+    },
+    {
+      "k": "reorder-lift-dur",
+      "v": "180ms"
+    },
+    {
+      "k": "reorder-drop",
+      "v": "260ms"
+    },
+    {
+      "k": "reorder-lift",
+      "v": "1.02"
+    },
+    {
+      "k": "reorder-tilt",
+      "v": "0.6deg"
+    },
+    {
+      "k": "reorder-gap",
+      "v": "6px"
+    },
+    {
+      "k": "reorder-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "reorder-drop-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.26,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › To-do reorder",
+  "code": "/* Transitions.dev — To-do reorder */\n\n/*\n  Usage:\n    <ul class=\"t-reorder\">\n      <li class=\"t-reorder-item\">…</li>\n      <li class=\"t-reorder-item\">…</li>\n    </ul>\n\n  Driven by pointer events (script below). While a row is held it\n  carries `.is-dragging` and a --dy of the pointer's travel; the rows\n  it passes take a transform of exactly one slot. On release the row\n  gets `.is-settling` and a --rest of the distance to its new slot.\n\n  The DOM order only changes when the settle ends, and the inline\n  transforms are cleared in the same frame, so the reorder itself is\n  never visible.\n\n  Rows must be positioned (`position: relative`), or the z-index on\n  the dragged row is ignored and a row dragged downwards passes\n  behind its later siblings.\n*/\n\n:root {\n  --reorder-shift: 220ms;\n  --reorder-lift-dur: 180ms;\n  --reorder-drop: 260ms;\n  --reorder-lift: 1.02;\n  --reorder-tilt: 0.6deg;\n  --reorder-gap: 6px;\n  --reorder-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --reorder-drop-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-reorder {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  gap: var(--reorder-gap);\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n/* Positioned, or the z-index below is ignored and a row dragged\n   downwards passes behind its later siblings. */\n.t-reorder-item {\n  position: relative;\n  z-index: 0;\n  cursor: grab;\n  touch-action: none;\n  user-select: none;\n  -webkit-user-select: none;\n  transform: translateY(0) scale(1) rotate(0deg);\n  transition:\n    transform var(--reorder-shift) var(--reorder-ease),\n    box-shadow var(--reorder-lift-dur) var(--reorder-ease);\n  will-change: transform;\n}\n/* The row under the pointer is off the flow's clock entirely, so it\n   tracks the finger 1:1 instead of easing behind it. */\n.t-reorder-item.is-dragging {\n  z-index: 2;\n  cursor: grabbing;\n  transform:\n    translateY(var(--dy, 0px))\n    scale(var(--reorder-lift))\n    rotate(var(--reorder-tilt));\n  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);\n  transition: box-shadow var(--reorder-lift-dur) var(--reorder-ease);\n}\n.t-reorder-item.is-settling {\n  z-index: 2;\n  animation: t-reorder-land var(--reorder-drop) var(--reorder-drop-ease) forwards;\n}\n@keyframes t-reorder-land {\n  from {\n    transform:\n      translateY(var(--dy, 0px))\n      scale(var(--reorder-lift))\n      rotate(var(--reorder-tilt));\n  }\n  to { transform: translateY(var(--rest, 0px)) scale(1) rotate(0deg); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-reorder-item { transition: none !important; animation: none !important; }\n}"
+}

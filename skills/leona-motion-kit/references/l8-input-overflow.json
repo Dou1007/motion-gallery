@@ -1,0 +1,37 @@
+{
+  "number": 11,
+  "id": "l8-input-overflow",
+  "zh": "输入超限提示",
+  "en": "Input Overflow Alert",
+  "cat": "feedback",
+  "goalZh": "输入框撑开变红，弹吐司提示",
+  "goalEn": "the input bar growing, turning red, and a toast rising",
+  "specZh": "宽度 1000 linear · 变色 300 · 吐司 300",
+  "specEn": "width 1000 linear · color 300 · toast 300",
+  "params": [
+    {
+      "k": "Bar width",
+      "v": "Width 0→1 · 1000ms · linear"
+    },
+    {
+      "k": "Text",
+      "v": "Width 0→1 · 1000ms"
+    },
+    {
+      "k": "Color",
+      "v": "#F8FCFD → #FA5A5A · 300ms · @1000"
+    },
+    {
+      "k": "Toast",
+      "v": "Y 20pt↑ + Opacity · 300ms · @1000"
+    },
+    {
+      "k": "复用",
+      "v": "仅在跨过限制时触发提示，恢复有效输入后清除错误颜色。"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Love8 › 交互文档 › 功能页面 › 文字编辑 › Love8-文字输入过长提示",
+  "code": "bar.animate([{width:'0%'},{width:'100%'}],{duration:1000,easing:'linear',fill:'both'});\nbar.animate([{backgroundColor:'#F8FCFD'},{backgroundColor:'#FA5A5A'}],{duration:300,delay:1000,fill:'both'});"
+}

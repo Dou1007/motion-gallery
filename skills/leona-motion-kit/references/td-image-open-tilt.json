@@ -1,0 +1,21 @@
+{
+  "number": 70,
+  "id": "td-image-open-tilt",
+  "zh": "图片打开倾斜（Pro）",
+  "en": "Image open tilt",
+  "cat": "card",
+  "goalZh": "iPadOS 风格缩放 + 3D 倾斜和弯曲",
+  "goalEn": "iPadOS-style zoom with 3D tilt and bend",
+  "specZh": "iPadOS 风格缩放 + 3D 倾斜和弯曲",
+  "specEn": "iPadOS-style zoom with 3D tilt and bend",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Image open tilt",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=image-open-tilt */\n"
+}

@@ -1,0 +1,28 @@
+{
+  "number": 19,
+  "id": "f02",
+  "zh": "气泡菜单缩放展开",
+  "en": "Popover menu scale-in",
+  "cat": "overlay",
+  "goalZh": "点击入口，气泡菜单放大后轻微回弹。关闭时先略微放大，再缩小淡出。",
+  "goalEn": "Scale the popover past its resting size and settle. Expand slightly before shrinking away.",
+  "specZh": "Scale 0 → 1.05 → .97 → 1",
+  "specEn": "Scale 0 → 1.05 → .97 → 1",
+  "params": [
+    {
+      "k": "入场",
+      "v": "缩放与透明度按 233 / 200 / 233ms 三段联动。"
+    },
+    {
+      "k": "退出",
+      "v": "2000ms 开始放大到 1.05，2133–2333ms 缩至 0 并淡出。"
+    },
+    {
+      "k": "复用",
+      "v": "按触发控件的位置确定菜单锚点。点击外部或再次点击入口时收起。"
+    }
+  ],
+  "duration": 3,
+  "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
+  "code": "[\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1.05\",\n    \"delay\": 0,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0.9259\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0.97\",\n    \"delay\": 233,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.9259→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.97→1\",\n    \"delay\": 433,\n    \"duration\": 233,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.05\",\n    \"delay\": 2000,\n    \"duration\": 133,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"气泡弹窗\",\n    \"property\": \"Scale\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.05→0\",\n    \"delay\": 2133,\n    \"duration\": 200,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]"
+}

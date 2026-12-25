@@ -1,0 +1,29 @@
+{
+  "number": 2,
+  "id": "blur",
+  "zh": "模糊过渡",
+  "en": "Blur In",
+  "cat": "switch",
+  "goalZh": "从虚焦里浮出来的内容",
+  "goalEn": "content arriving out of blur rather than from nothing",
+  "specZh": "模糊 10→0 600ms，与位移同帧",
+  "specEn": "blur 10px→0 600ms, same frame as the move",
+  "params": [
+    {
+      "k": "Blur",
+      "v": "10px → 0 · 600ms"
+    },
+    {
+      "k": "Opacity",
+      "v": "0 → 1 · same frame"
+    },
+    {
+      "k": "复用",
+      "v": "只在内容出现时短暂使用模糊，正文稳定后保持清晰。"
+    }
+  ],
+  "duration": 10.36,
+  "anchor": "bottom",
+  "source": "Otter Sleep › 完整流程：页面之间的转场",
+  "code": ".blur-in{animation:blur-in .6s cubic-bezier(0,0,0,1) both}\n@keyframes blur-in{from{filter:blur(10px);opacity:0}to{filter:blur(0);opacity:1}}"
+}

@@ -1,0 +1,28 @@
+{
+  "number": 28,
+  "id": "text-swap",
+  "zh": "文字淡出与替换",
+  "en": "Text fade transition",
+  "cat": "text",
+  "goalZh": "原文字淡出后，新文字在同一位置淡入。",
+  "goalEn": "Fade out the old text before fading in its replacement at the same position.",
+  "specZh": "淡出 300ms · 淡入 300ms · 线性",
+  "specEn": "Fade out 300ms · fade in 300ms · linear",
+  "params": [
+    {
+      "k": "Out",
+      "v": "300ms linear"
+    },
+    {
+      "k": "In",
+      "v": "300ms linear"
+    },
+    {
+      "k": "复用",
+      "v": "预留最长文案所需空间，避免文字替换带动周围布局跳动。"
+    }
+  ],
+  "duration": 4.2167,
+  "source": "1 交互库 › 2、展示控件 › 文本",
+  "code": "async function replaceText(node, text) {\n  const fade = node.animate([{opacity:1},{opacity:0}], {duration:300,fill:\"forwards\"});\n  await fade.finished;\n  node.textContent = text;\n  fade.cancel();\n  node.animate([{opacity:0},{opacity:1}], {duration:300});\n}"
+}

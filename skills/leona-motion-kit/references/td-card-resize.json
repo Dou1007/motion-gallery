@@ -1,0 +1,25 @@
+{
+  "number": 46,
+  "id": "td-card-resize",
+  "zh": "卡片尺寸变化",
+  "en": "Card resize",
+  "cat": "card",
+  "goalZh": "卡片尺寸平滑过渡",
+  "goalEn": "Smooth card resize transition",
+  "specZh": "卡片尺寸平滑过渡",
+  "specEn": "Smooth card resize transition",
+  "params": [
+    {
+      "k": "resize-dur",
+      "v": "300ms"
+    },
+    {
+      "k": "resize-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.3,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Card resize",
+  "code": "/* Transitions.dev — Card resize */\n\n/*\n  Usage:\n    <div class=\"t-resize\">…</div>\n\n  Put `.t-resize` on any element and change its width/height\n  (directly, or via a state class such as `.is-small`). The\n  transition will tween the two sizes.\n*/\n\n:root {\n  --resize-dur: 300ms;\n  --resize-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-resize {\n  transition:\n    width  var(--resize-dur) var(--resize-ease),\n    height var(--resize-dur) var(--resize-ease);\n  will-change: width, height;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-resize { transition: none !important; }\n}"
+}

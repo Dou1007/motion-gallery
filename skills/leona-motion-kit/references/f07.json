@@ -1,0 +1,28 @@
+{
+  "number": 23,
+  "id": "f07",
+  "zh": "单选卡片切换",
+  "en": "Single-select card transition",
+  "cat": "card",
+  "goalZh": "按下时卡片轻微缩小，原卡片的选中样式淡出，新卡片同步显示选中样式。",
+  "goalEn": "Compress the pressed card and crossfade selection from the previous card to the new one.",
+  "specZh": "Scale .98 · 200ms",
+  "specEn": "Scale .98 · 200ms",
+  "params": [
+    {
+      "k": "时序",
+      "v": "旧选中样式约 100ms 淡出，新样式约 200ms 显现。"
+    },
+    {
+      "k": "反向",
+      "v": "约 800ms 开始演示反向切换，第二次动作不应由定时器自动触发。"
+    },
+    {
+      "k": "复用",
+      "v": "按下只提供缩放反馈，确认选择后再切换状态。始终保留唯一选中项。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* 选项一 · 778:55494 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55494_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55494_scale_0 { 0% { --scale-transform: 1; } 39.976% { animation-timing-function: ease-in-out; --scale-transform: 1; } 44.985% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 49.973% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55488 */\nanimation: kf_778_55488_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55488_opacity_0 { 0% { opacity: 1; } 5.009% { opacity: 0; } 39.976% { opacity: 0; } 49.973% { opacity: 1; } 100% { opacity: 1; } }\n\n/* 选项二 · 778:55432 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_55432_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55432_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.009% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 9.997% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 选中样式 · 778:55422 */\nanimation: kf_778_55422_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_55422_opacity_0 { 0% { opacity: 0; } 9.997% { opacity: 1; } 39.976% { animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1); opacity: 1; } 44.985% { opacity: 0; } 100% { opacity: 0; } }"
+}

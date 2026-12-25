@@ -1,0 +1,28 @@
+{
+  "number": 26,
+  "id": "f14",
+  "zh": "页面视差推入与返回",
+  "en": "Page push and pop with parallax",
+  "cat": "page",
+  "goalZh": "子页面从右侧推入，父页面向左小幅移动并变暗。返回时两页沿原路径复位。",
+  "goalEn": "Push the child page in from the right while the parent shifts left and dims. Reverse both movements on return.",
+  "specZh": "前进 400ms · 返回 280ms",
+  "specEn": "前进 400ms · 返回 280ms",
+  "params": [
+    {
+      "k": "前进",
+      "v": "约 200ms 起旧页 200ms 左移 50px，遮罩渐显。新页 400ms 左移 401px。"
+    },
+    {
+      "k": "返回",
+      "v": "约 1420–1700ms 双页回位，1520ms 起遮罩退出。"
+    },
+    {
+      "k": "复用",
+      "v": "子页移动一个容器宽度，父页只移动一小段。返回时同步恢复父页亮度。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* 页面1 · 1212:56496 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_56496_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56496_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease-in-out; translate: 0px 0px; } 20.025% { translate: -50px 0px; } 71.011% { animation-timing-function: ease; translate: -50px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }\n\n/* Rectangle 42298 · 1212:56497 */\nanimation: kf_1212_56497_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_56497_opacity_0 { 0% { opacity: 0; } 10.016% { animation-timing-function: ease; opacity: 0; } 20.025% { opacity: 1; } 76.02% { animation-timing-function: ease; opacity: 1; } 85.019% { opacity: 0; } 100% { opacity: 0; } }\n\n/* 页面2 · 1212:55878 */\ntransform: var(--motion-layout-transform, translate(0px)); transform-origin: 50% 50%; animation: kf_1212_55878_translate_0 2s linear; animation-iteration-count: infinite; @keyframes kf_1212_55878_translate_0 { 0% { translate: 0px 0px; } 10.016% { animation-timing-function: ease; translate: 0px 0px; } 29.979% { translate: -401px 0px; } 71.011% { animation-timing-function: ease; translate: -401px 0px; } 85.019% { translate: 0px 0px; } 100% { translate: 0px 0px; } }"
+}

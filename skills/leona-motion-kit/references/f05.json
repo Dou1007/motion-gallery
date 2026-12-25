@@ -1,0 +1,28 @@
+{
+  "number": 21,
+  "id": "f05",
+  "zh": "复选框勾选与划线",
+  "en": "Checkbox and strikethrough",
+  "cat": "feedback",
+  "goalZh": "勾选列表项时，同步画出对勾和文字删除线，再用较浅的文字标记完成状态。",
+  "goalEn": "Draw the checkmark and strikethrough together while dimming the completed item.",
+  "specZh": "Scale 1 → .98 → 1 · 300ms",
+  "specEn": "Scale 1 → .98 → 1 · 300ms",
+  "params": [
+    {
+      "k": "选项",
+      "v": "前 200ms 先压缩后还原，文字 300ms 降至 70%。"
+    },
+    {
+      "k": "完成态",
+      "v": "框从 0.5 放大，约 1.039 后回稳。对号与删除线在 300ms 内画完。"
+    },
+    {
+      "k": "复用",
+      "v": "只在勾选代表完成时加入删除线。取消勾选时同步还原文字。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* 选项 · 778:67233 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 1)); transform-origin: 50% 50%; animation: kf_778_67233_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_67233_scale_0 { 0% { animation-timing-function: ease-in-out; --scale-transform: 1; } 5.01% { animation-timing-function: ease-in-out; --scale-transform: 0.98; } 10.022% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* Task and assignee · 778:70917 */\nanimation: kf_778_70917_opacity_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70917_opacity_0 { 0% { animation-timing-function: ease; opacity: 1; } 15.021% { opacity: 0.7; } 100% { opacity: 0.7; } }\n\n/* Vector 4162 · 778:70910 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_70910_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_70910_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }\n\n/* 勾选框 · 778:39628 */\n@property --scale-transform { syntax: '<number>'; initial-value: 1; inherits: false; } --scale-transform: 0.5; transform: var(--motion-layout-transform, translate(0px)) scale(var(--scale-transform, 0.5)); transform-origin: 50% 50%; animation: kf_778_39628_opacity_0 2s linear, kf_778_39628_scale_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39628_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 10.022% { opacity: 1; } 100% { opacity: 1; } } @keyframes kf_778_39628_scale_0 { 0% { --scale-transform: 0.5; } 1.667% { --scale-transform: 0.624016; } 3.333% { --scale-transform: 0.824934; } 5% { --scale-transform: 0.967761; } 6.667% { --scale-transform: 1.030484; } 8.333% { --scale-transform: 1.039241; } 10% { --scale-transform: 1.02574; } 11.667% { --scale-transform: 1.01026; } 13.333% { --scale-transform: 1.000615; } 15% { --scale-transform: 0.997036; } 16.667% { --scale-transform: 0.99702; } 18.333% { --scale-transform: 0.998298; } 20% { --scale-transform: 0.999443; } 21.666% { --scale-transform: 1.000072; } 23.333% { --scale-transform: 1.000258; } 25% { --scale-transform: 1; } 100% { --scale-transform: 1; } }\n\n/* 勾号 · 778:39630 */\n/* Requires pathLength=\"1\" on the SVG path element. */ stroke-dashoffset: 0; animation: kf_778_39630_path-trim_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_39630_path-trim_0 { 0% { animation-timing-function: ease; stroke-dasharray: 0 1; visibility: hidden; } 15.021% { stroke-dasharray: 1 1; visibility: visible; } 100% { stroke-dasharray: 1 1; visibility: visible; } }"
+}

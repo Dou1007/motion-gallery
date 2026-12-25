@@ -1,0 +1,33 @@
+{
+  "number": 8,
+  "id": "lottery",
+  "zh": "转盘抽奖与结果揭示",
+  "en": "Lucky Wheel",
+  "cat": "prop",
+  "goalZh": "转盘减速，结果卡和领取入口接替转盘",
+  "goalEn": "a lucky wheel flow ending in a result card",
+  "specZh": "720° 2000 · 指针阻尼 · 结果 400",
+  "specEn": "720° 2000 · pointer damped · result 400",
+  "params": [
+    {
+      "k": "Spin",
+      "v": "720° · 2000ms"
+    },
+    {
+      "k": "Pointer",
+      "v": "damped 200/160/120ms"
+    },
+    {
+      "k": "Highlights",
+      "v": "100ms × 6"
+    },
+    {
+      "k": "Result",
+      "v": "400ms rise"
+    }
+  ],
+  "duration": 8,
+  "anchor": "full",
+  "source": "Catzy › 转盘 › 转盘：今日小事",
+  "code": "result.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],\n  {duration:400,delay:3200,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'both'});"
+}

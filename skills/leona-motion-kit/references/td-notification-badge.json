@@ -1,0 +1,61 @@
+{
+  "number": 47,
+  "id": "td-notification-badge",
+  "zh": "通知角标弹入",
+  "en": "Notification badge",
+  "cat": "feedback",
+  "goalZh": "沿对角滑入并弹性放大",
+  "goalEn": "Diagonal slide with spring pop-in",
+  "specZh": "沿对角滑入并弹性放大",
+  "specEn": "Diagonal slide with spring pop-in",
+  "params": [
+    {
+      "k": "badge-slide-dur",
+      "v": "260ms"
+    },
+    {
+      "k": "badge-pop-dur",
+      "v": "500ms"
+    },
+    {
+      "k": "badge-pop-close-dur",
+      "v": "180ms"
+    },
+    {
+      "k": "badge-fade-dur",
+      "v": "400ms"
+    },
+    {
+      "k": "badge-fade-close-dur",
+      "v": "180ms"
+    },
+    {
+      "k": "badge-blur",
+      "v": "2px"
+    },
+    {
+      "k": "badge-offset-x",
+      "v": "-8.2px"
+    },
+    {
+      "k": "badge-offset-y",
+      "v": "12.4px"
+    },
+    {
+      "k": "badge-slide-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "badge-pop-ease",
+      "v": "cubic-bezier(0.34, 1.36, 0.64, 1)"
+    },
+    {
+      "k": "badge-close-ease",
+      "v": "cubic-bezier(0.4, 0, 0.2, 1)"
+    }
+  ],
+  "duration": 0.5,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Notification badge",
+  "code": "/* Transitions.dev — Notification badge */\n\n/*\n  Usage:\n    <!-- Place .t-badge inside your trigger (bell icon, button, etc.). -->\n    <!-- The trigger must be position: relative so .t-badge can anchor to it. -->\n    <button class=\"your-trigger\" style=\"position: relative\">\n      <!-- your icon / trigger contents -->\n      <span class=\"t-badge\" data-open=\"false\">\n        <span class=\"t-badge-dot\">1</span>\n      </span>\n    </button>\n\n  State: toggle data-open=\"true\" / \"false\" on .t-badge.\n  Only the badge slides + pops — the trigger itself stays put.\n*/\n\n:root {\n  --badge-slide-dur: 260ms;\n  --badge-pop-dur: 500ms;\n  --badge-pop-close-dur: 180ms;\n  --badge-fade-dur: 400ms;\n  --badge-fade-close-dur: 180ms;\n  --badge-blur: 2px;\n  --badge-offset-x: -8.2px;\n  --badge-offset-y: 12.4px;\n  --badge-slide-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --badge-pop-ease: cubic-bezier(0.34, 1.36, 0.64, 1);\n  --badge-close-ease: cubic-bezier(0.4, 0, 0.2, 1);\n}\n\n@keyframes t-badge-slide-in {\n  from { transform: translate(var(--badge-offset-x), var(--badge-offset-y)); }\n  to   { transform: translate(0, 0); }\n}\n\n/* .t-badge is the absolutely-positioned wrapper for the dot.\n   Adjust top/right (or left/bottom) to anchor it on your trigger. */\n.t-badge {\n  position: absolute;\n  top: -6px;\n  right: -8px;\n  pointer-events: none;\n  will-change: transform;\n}\n.t-badge[data-open=\"true\"] {\n  animation: t-badge-slide-in var(--badge-slide-dur) var(--badge-slide-ease);\n}\n\n.t-badge-dot {\n  display: block;\n  transform-origin: center;\n  transform: scale(1);\n  opacity: 1;\n  filter: blur(0);\n  transition:\n    transform var(--badge-pop-dur)  var(--badge-pop-ease),\n    opacity   var(--badge-fade-dur) var(--badge-pop-ease),\n    filter    var(--badge-pop-dur)  var(--badge-pop-ease);\n  will-change: transform, opacity, filter;\n}\n.t-badge[data-open=\"false\"] .t-badge-dot {\n  transform: scale(0);\n  opacity: 0;\n  filter: blur(var(--badge-blur));\n  transition:\n    transform var(--badge-pop-close-dur)  var(--badge-close-ease),\n    opacity   var(--badge-fade-close-dur) var(--badge-close-ease),\n    filter    var(--badge-pop-close-dur)  var(--badge-close-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-badge, .t-badge-dot { animation: none !important; transition: none !important; }\n}"
+}

@@ -1,0 +1,32 @@
+{
+  "number": 25,
+  "id": "f10",
+  "zh": "指示器与内容横滑联动",
+  "en": "Synchronized indicator and page slide",
+  "cat": "switch",
+  "goalZh": "切换相邻选项时，指示器移到新选项下方，内容同步横向切换一屏。",
+  "goalEn": "Move the indicator to the adjacent option while the content slides by one page.",
+  "specZh": "指示器 1 格 · 内容 1 屏 · 300ms",
+  "specEn": "指示器 1 格 · 内容 1 屏 · 300ms",
+  "params": [
+    {
+      "k": "前进",
+      "v": "示例中指示器 X +53px，旧列表 0→−402px，新列表 402→0px。"
+    },
+    {
+      "k": "返回",
+      "v": "1000–1300ms 演示反向。指示器与列表起止同步，曲线可不同。"
+    },
+    {
+      "k": "复用",
+      "v": "指示器位移取两个选项中心的距离，页面位移取容器宽度。两者同时结束。"
+    },
+    {
+      "k": "分段联动备选",
+      "v": "指示器和内容同步横移 300ms，或使用张力 200、摩擦 23 的弹簧。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* Tue 25 · 778:43739 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43739_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43739_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Tue 27 · 778:43736 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_43736_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_43736_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: 53px; } 49.983% { animation-timing-function: ease-in-out; --translateX-transform: 53px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227568 · 778:42780 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_42780_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42780_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 0px; } 15% { --translateX-transform: -402px; } 49.983% { animation-timing-function: ease; --translateX-transform: -402px; } 65.002% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }\n\n/* Group 2147227569 · 778:42935 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateX-transform: 402px; transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 402px)); transform-origin: 50% 50%; animation: kf_778_42935_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_42935_translateX_0 { 0% { animation-timing-function: ease; --translateX-transform: 402px; } 15% { --translateX-transform: 0px; } 49.983% { animation-timing-function: ease; --translateX-transform: 0px; } 65.002% { --translateX-transform: 402px; } 100% { --translateX-transform: 402px; } }"
+}

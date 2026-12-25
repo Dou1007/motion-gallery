@@ -1,0 +1,33 @@
+{
+  "number": 75,
+  "id": "td-number-subtle-change",
+  "zh": "数字微变化",
+  "en": "Number subtle change",
+  "cat": "data",
+  "goalZh": "变化的数字原地交叉淡入",
+  "goalEn": "Changed digits cross-fade in place",
+  "specZh": "变化的数字原地交叉淡入",
+  "specEn": "Changed digits cross-fade in place",
+  "params": [
+    {
+      "k": "subtle-dur",
+      "v": "455ms"
+    },
+    {
+      "k": "subtle-distance",
+      "v": "0.14em"
+    },
+    {
+      "k": "subtle-blur",
+      "v": "0.042em"
+    },
+    {
+      "k": "subtle-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.46,
+  "anchor": "center",
+  "source": "Transitions.dev › Texts › Number subtle change",
+  "code": "/* Transitions.dev — Number subtle change */\n\n/*\n  Usage:\n    <span class=\"t-subtle-number is-animating\" style=\"--subtle-dir: 1\">\n      1,2\n      <span class=\"t-subtle-slot\">\n        <span class=\"t-subtle-old\" aria-hidden=\"true\">8</span>\n        <span class=\"t-subtle-new\">9</span>\n      </span>\n      4\n    </span>\n\n  Each changed digit gets a .t-subtle-slot with the old digit and the\n  new one; digits that did not change stay plain text. Set --subtle-dir\n  to 1 when the number went up and -1 when it went down.\n\n  Replay: remove `.is-animating`, re-render, force a reflow, re-add it.\n\n  Sizes: --subtle-distance and --subtle-blur are in em, so they follow\n  the font size of the number.\n*/\n\n:root {\n  --subtle-dur: 455ms;\n  --subtle-distance: 0.14em;\n  --subtle-blur: 0.042em;\n  --subtle-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-subtle-number {\n  display: inline-flex;\n  align-items: baseline;\n  font-variant-numeric: tabular-nums;\n}\n.t-subtle-slot { position: relative; display: inline-block; }\n.t-subtle-new { display: inline-block; }\n.t-subtle-old { position: absolute; inset: 0; text-align: center; pointer-events: none; }\n.t-subtle-number.is-animating .t-subtle-new {\n  animation: t-subtle-in var(--subtle-dur) var(--subtle-ease) both;\n}\n.t-subtle-number.is-animating .t-subtle-old {\n  animation: t-subtle-out var(--subtle-dur) var(--subtle-ease) both;\n}\n@keyframes t-subtle-in {\n  from {\n    transform: translateY(calc(var(--subtle-distance) * var(--subtle-dir, 1)));\n    opacity: 0;\n    filter: blur(var(--subtle-blur));\n  }\n}\n@keyframes t-subtle-out {\n  to {\n    transform: translateY(calc(var(--subtle-distance) * var(--subtle-dir, 1) * -1));\n    opacity: 0;\n    filter: blur(var(--subtle-blur));\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-subtle-number .t-subtle-new { animation: none !important; }\n  .t-subtle-number .t-subtle-old { display: none; }\n}"
+}

@@ -1,0 +1,41 @@
+{
+  "number": 22,
+  "id": "td-toast-open-close",
+  "zh": "浮动提示弹出与收起",
+  "en": "Toast open/close",
+  "cat": "overlay",
+  "goalZh": "上升出现，带淡入、模糊与缩放",
+  "goalEn": "Rises in with fade, blur and scale",
+  "specZh": "上升出现，带淡入、模糊与缩放",
+  "specEn": "Rises in with fade, blur and scale",
+  "params": [
+    {
+      "k": "toast-open",
+      "v": "350ms"
+    },
+    {
+      "k": "toast-close",
+      "v": "250ms"
+    },
+    {
+      "k": "toast-distance",
+      "v": "16px"
+    },
+    {
+      "k": "toast-blur",
+      "v": "2px"
+    },
+    {
+      "k": "toast-scale",
+      "v": "0.97"
+    },
+    {
+      "k": "toast-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.35,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Toast open/close",
+  "code": "/* Transitions.dev — Toast open / close */\n\n/*\n  Usage:\n    <div class=\"t-toast\" data-open=\"false\"> … </div>\n\n  Toggle `.is-open` on the toast. It rises from below with a\n  fade + cross-blur + slight scale; opening uses the slower\n  open clock, the resting (closed) transition uses the faster\n  close clock, so a single class gives the open/close asymmetry.\n*/\n\n:root {\n  --toast-open: 350ms;\n  --toast-close: 250ms;\n  --toast-distance: 16px;\n  --toast-blur: 2px;\n  --toast-scale: 0.97;\n  --toast-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-toast {\n  opacity: 0;\n  transform: translateY(var(--toast-distance)) scale(var(--toast-scale));\n  filter: blur(var(--toast-blur));\n  will-change: transform, opacity, filter;\n  transition:\n    opacity var(--toast-close) var(--toast-ease),\n    transform var(--toast-close) var(--toast-ease),\n    filter var(--toast-close) var(--toast-ease);\n}\n.t-toast.is-open {\n  opacity: 1;\n  transform: translateY(0) scale(1);\n  filter: blur(0);\n  transition:\n    opacity var(--toast-open) var(--toast-ease),\n    transform var(--toast-open) var(--toast-ease),\n    filter var(--toast-open) var(--toast-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-toast { transition: none !important; }\n}"
+}

@@ -1,0 +1,29 @@
+{
+  "number": 15,
+  "id": "l8-button-breathe",
+  "zh": "按钮呼吸",
+  "en": "Button Breathe",
+  "cat": "button",
+  "goalZh": "主按钮轻微呼吸，提示可以点",
+  "goalEn": "a primary button gently breathing to invite a tap",
+  "specZh": "缩放 1↔.95 · 各 600ms linear · 循环",
+  "specEn": "scale 1↔.95 · 600ms linear each way · loop",
+  "params": [
+    {
+      "k": "Shrink",
+      "v": "Scale 1 → 0.95 · 600ms · linear"
+    },
+    {
+      "k": "Back",
+      "v": "Scale 0.95 → 1 · 600ms · linear"
+    },
+    {
+      "k": "Loop",
+      "v": "infinite"
+    }
+  ],
+  "duration": null,
+  "anchor": "bottom",
+  "source": "Love8 › 交互文档 › 控件 › 2、展示控件 › 按钮 › Love8-按钮呼吸感",
+  "code": ".btn{animation:breathe 1.2s linear infinite}\n@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(.95)}}"
+}

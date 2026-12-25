@@ -54,7 +54,7 @@
     </form>
 
     <div class="hero-below">
-      <button class="hero-cta" id="ctaBrowse" type="button"><span data-i18n="ctaBrowse"></span></button>
+      <button class="hero-cta" id="ctaInstall" type="button"><span aria-live="polite" data-i18n="ctaInstall"></span></button>
       <div class="stats">
         <div class="stat"><b></b><span data-i18n="sEffects"></span></div>
         <div class="stat"><b></b><span data-i18n="sComponents"></span></div>
@@ -86,7 +86,7 @@
 
 <script src="data.js?v=wave-29-v1"></script>
 <script src="catalog.js?v=wave-29-v1"></script>
-<script src="i18n.js?v=wave-29-v1"></script>
+<script src="i18n.js?v=skill-install-1"></script>
 <script src="scenes.js?v=wave-29-v1"></script>
 <script src="famjoy.js?v=wave-29-v1"></script>
 <script src="motion.js?v=wave-29-v1"></script>
@@ -123,7 +123,7 @@
   const resultbar = document.getElementById('resultbar');
   const resultInfo = document.getElementById('resultInfo');
   const resultClear = document.getElementById('resultClear');
-  const ctaBrowse = document.getElementById('ctaBrowse');
+  const ctaInstall = document.getElementById('ctaInstall');
 
   const label = (e) => (LMK.isZh() ? e.zh : e.en);
   const spec = (e) => (LMK.isZh() ? e.specZh : e.specEn);
@@ -432,11 +432,8 @@
       buildCmd(); buildFilters(); buildGrid();
       qEl.focus();
     });
-    ctaBrowse.addEventListener('click', (ev) => {
-      query = ''; active = 'all';
-      buildCmd(); buildFilters(); buildGrid();
-      filters.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (ev.detail) ctaBrowse.blur();
+    ctaInstall.addEventListener('click', () => {
+      LMK.copy(LMK.installPrompt(), ctaInstall.querySelector('span'), t('installCopied'));
     });
   }
 

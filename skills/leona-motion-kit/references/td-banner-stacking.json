@@ -1,0 +1,65 @@
+{
+  "number": 52,
+  "id": "td-banner-stacking",
+  "zh": "横幅堆叠",
+  "en": "Banner stacking",
+  "cat": "list",
+  "goalZh": "像 toast 一样堆叠三层",
+  "goalEn": "Banners stack like toasts, three deep",
+  "specZh": "像 toast 一样堆叠三层",
+  "specEn": "Banners stack like toasts, three deep",
+  "params": [
+    {
+      "k": "stack-open",
+      "v": "350ms"
+    },
+    {
+      "k": "stack-close",
+      "v": "250ms"
+    },
+    {
+      "k": "stack-rise",
+      "v": "60px"
+    },
+    {
+      "k": "stack-blur",
+      "v": "2px"
+    },
+    {
+      "k": "stack-scale",
+      "v": "0.97"
+    },
+    {
+      "k": "stack-peek",
+      "v": "12px"
+    },
+    {
+      "k": "stack-spread-gap",
+      "v": "8px"
+    },
+    {
+      "k": "stack-depth-scale",
+      "v": "0.06"
+    },
+    {
+      "k": "stack-depth-fade",
+      "v": "0.4"
+    },
+    {
+      "k": "stack-depth1-blur",
+      "v": "1px"
+    },
+    {
+      "k": "stack-depth2-blur",
+      "v": "2px"
+    },
+    {
+      "k": "stack-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.35,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Banner stacking",
+  "code": "/* Transitions.dev — Banner stacking */\n\n/*\n  Usage:\n    <div class=\"t-stack\">\n      <div class=\"t-stack-banner\" data-depth=\"0\">…</div>\n    </div>\n\n  Sonner-style. Append a new banner with .is-enter + data-depth\n  0, step every older banner's data-depth one back, force one\n  reflow, then remove .is-enter in the same task (a rAF hop is\n  skipped when the frame clock is throttled). A fourth banner\n  gets .is-leaving; remove it after --stack-close. Hover spread\n  is geometry in JS: pointer inside the collapsed stack box adds\n  .is-spread, and it holds until the pointer leaves the taller\n  spread column ((stack height + gap) * 2 above).\n*/\n\n:root {\n  --stack-open: 350ms;\n  --stack-close: 250ms;\n  --stack-rise: 60px;\n  --stack-blur: 2px;\n  --stack-scale: 0.97;\n  --stack-peek: 12px;\n  --stack-spread-gap: 8px;\n  --stack-depth-scale: 0.06;\n  --stack-depth-fade: 0.4;\n  --stack-depth1-blur: 1px;\n  --stack-depth2-blur: 2px;\n  --stack-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-stack { position: relative; }\n.t-stack-banner {\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  /* Centre origin so an arriving banner scales like a toast; the\n     push-back depths switch to the bottom edge, which they can do\n     freely because the swap happens at identity. */\n  transform-origin: 50% 50%;\n  /* Explicit blur(0) rather than an unset filter — blur → none is\n     not reliably interpolated, and the cross-blur would snap. */\n  filter: blur(0);\n  will-change: transform, opacity, filter;\n  transition:\n    transform var(--stack-open) var(--stack-ease),\n    opacity var(--stack-open) var(--stack-ease),\n    filter var(--stack-open) var(--stack-ease);\n}\n.t-stack-banner[data-depth=\"0\"] {\n  z-index: 3;\n  transform: translateY(0) scale(1);\n  opacity: 1;\n}\n.t-stack-banner[data-depth=\"1\"] {\n  z-index: 2;\n  transform-origin: 50% 100%;\n  transform: translateY(calc(var(--stack-peek) * -1))\n             scale(calc(1 - var(--stack-depth-scale)));\n  opacity: calc(1 - var(--stack-depth-fade));\n  filter: blur(var(--stack-depth1-blur));\n}\n.t-stack-banner[data-depth=\"2\"] {\n  z-index: 1;\n  transform-origin: 50% 100%;\n  transform: translateY(calc(var(--stack-peek) * -2))\n             scale(calc(1 - var(--stack-depth-scale) * 2));\n  opacity: calc(1 - var(--stack-depth-fade) * 1.6);\n  filter: blur(var(--stack-depth2-blur));\n}\n/* Spread: newest stays put, older ones climb one banner height\n   each (100% = the banner's own height). Driven by a class, not\n   :hover — the gaps between spread banners belong to no element. */\n.t-stack.is-spread .t-stack-banner[data-depth=\"1\"],\n.t-stack.is-spread .t-stack-banner[data-depth=\"2\"] { opacity: 1; filter: blur(0); }\n.t-stack.is-spread .t-stack-banner[data-depth=\"1\"] {\n  transform: translateY(calc((100% + var(--stack-spread-gap)) * -1)) scale(1);\n}\n.t-stack.is-spread .t-stack-banner[data-depth=\"2\"] {\n  transform: translateY(calc((100% + var(--stack-spread-gap)) * -2)) scale(1);\n}\n.t-stack-banner.is-enter {\n  transition: none;\n  transform: translateY(var(--stack-rise)) scale(var(--stack-scale));\n  opacity: 0;\n  filter: blur(var(--stack-blur));\n}\n.t-stack-banner.is-leaving {\n  z-index: 0;\n  transform-origin: 50% 100%;\n  transform: translateY(calc(var(--stack-peek) * -3))\n             scale(calc(1 - var(--stack-depth-scale) * 3));\n  opacity: 0;\n  filter: blur(var(--stack-blur));\n  transition:\n    transform var(--stack-close) var(--stack-ease),\n    opacity var(--stack-close) var(--stack-ease),\n    filter var(--stack-close) var(--stack-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-stack-banner { transition: none !important; transform: none !important; filter: none !important; }\n}"
+}

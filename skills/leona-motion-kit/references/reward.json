@@ -1,0 +1,33 @@
+{
+  "number": 5,
+  "id": "reward",
+  "zh": "开箱领奖",
+  "en": "Chest Reward",
+  "cat": "page",
+  "goalZh": "开箱领奖全流程：开箱、奖品级联、数字、按钮",
+  "goalEn": "a chest reward flow: open, cascade of prizes, counter, CTA",
+  "specZh": "箱 268→434 · 奖品 83ms · CTA 弹性",
+  "specEn": "chest 268→434 · items 83ms · cta spring",
+  "params": [
+    {
+      "k": "Container",
+      "v": "opacity 167ms + y 833ms"
+    },
+    {
+      "k": "Chest",
+      "v": "268ms overshoot → 434ms settle"
+    },
+    {
+      "k": "Items",
+      "v": "83ms stagger"
+    },
+    {
+      "k": "CTA",
+      "v": "300ms spring"
+    }
+  ],
+  "duration": 2,
+  "anchor": "full",
+  "source": "Catzy › 宝箱打开_状态2 + 获得奖励弹窗",
+  "code": "chest.animate([{transform:'scale(.7)',opacity:0},{transform:'scale(1.1)',opacity:1}],\n  {duration:268,easing:'cubic-bezier(.45,0,.44,1)',fill:'both'});\nchest.animate([{transform:'scale(1.1)'},{transform:'scale(1)'}],\n  {duration:434,delay:268,easing:'cubic-bezier(.17,0,.28,1)',fill:'both'});"
+}

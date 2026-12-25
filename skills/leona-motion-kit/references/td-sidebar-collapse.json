@@ -1,0 +1,21 @@
+{
+  "number": 60,
+  "id": "td-sidebar-collapse",
+  "zh": "侧栏收起（Pro）",
+  "en": "Sidebar collapse",
+  "cat": "switch",
+  "goalZh": "标签先淡出，宽度收回后回来",
+  "goalEn": "Labels fade out first, back in after the width",
+  "specZh": "标签先淡出，宽度收回后回来",
+  "specEn": "Labels fade out first, back in after the width",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Sidebar collapse",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=sidebar-collapse */\n"
+}

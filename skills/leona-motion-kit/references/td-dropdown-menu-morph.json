@@ -1,0 +1,61 @@
+{
+  "number": 24,
+  "id": "td-dropdown-menu-morph",
+  "zh": "下拉菜单变形",
+  "en": "Dropdown menu morph",
+  "cat": "overlay",
+  "goalZh": "按钮变形为菜单面板",
+  "goalEn": "Button morphs into a menu surface",
+  "specZh": "按钮变形为菜单面板",
+  "specEn": "Button morphs into a menu surface",
+  "params": [
+    {
+      "k": "morph-open-dur",
+      "v": "350ms"
+    },
+    {
+      "k": "morph-close-dur",
+      "v": "250ms"
+    },
+    {
+      "k": "morph-ease",
+      "v": "cubic-bezier(0.34, 1.25, 0.64, 1)"
+    },
+    {
+      "k": "morph-close-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "morph-r-closed",
+      "v": "40px"
+    },
+    {
+      "k": "morph-r-open",
+      "v": "20px"
+    },
+    {
+      "k": "morph-fade-dur",
+      "v": "200ms"
+    },
+    {
+      "k": "morph-slide",
+      "v": "40px"
+    },
+    {
+      "k": "morph-rotate",
+      "v": "45deg"
+    },
+    {
+      "k": "morph-scale",
+      "v": "0.97"
+    },
+    {
+      "k": "morph-blur",
+      "v": "2px"
+    }
+  ],
+  "duration": 0.35,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Dropdown menu morph",
+  "code": "/* Transitions.dev — Plus to menu morph */\n\n/*\n  Usage:\n    <div class=\"t-morph\" data-open=\"false\">\n      <div class=\"t-morph-menu\"> … menu items … </div>\n      <button class=\"t-morph-plus\" aria-expanded=\"false\">+</button>\n    </div>\n\n  Toggle `data-open` on the container (and `aria-expanded`\n  on the button). CSS animates the surface size + corner\n  radius and cross-fades the plus ↔ menu. Wrap the morph in\n  a relatively-positioned anchor sized to the OPEN footprint\n  if you want it to grow out of a fixed corner.\n*/\n\n:root {\n  --morph-open-dur: 350ms;\n  --morph-close-dur: 250ms;\n  --morph-ease: cubic-bezier(0.34, 1.25, 0.64, 1);\n  --morph-close-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --morph-r-closed: 40px;\n  --morph-r-open: 20px;\n  --morph-fade-dur: 200ms;\n  --morph-slide: 40px;\n  --morph-rotate: 45deg;\n  --morph-scale: 0.97;\n  --morph-blur: 2px;\n}\n\n/* Closed: a small circular button. Open: a rounded panel.\n   Width/height/border-radius animate; the open state uses a\n   bouncier ease than the close. */\n.t-morph {\n  position: relative;\n  width: 40px;\n  height: 40px;\n  border-radius: var(--morph-r-closed);\n  overflow: hidden;\n  transition:\n    width var(--morph-close-dur) var(--morph-close-ease),\n    height var(--morph-close-dur) var(--morph-close-ease),\n    border-radius var(--morph-close-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] {\n  width: 183px;\n  height: 172px;\n  border-radius: var(--morph-r-open);\n  transition:\n    width var(--morph-open-dur) var(--morph-ease),\n    height var(--morph-open-dur) var(--morph-ease),\n    border-radius var(--morph-open-dur) var(--morph-ease);\n}\n/* Plus fades + slides out and the icon rotates into an ×. */\n.t-morph-plus {\n  position: absolute;\n  inset: auto 0 0 auto;\n  width: 40px; height: 40px;\n  display: grid; place-items: center;\n  border: 0; background: transparent; cursor: pointer;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph-plus svg {\n  transition: transform var(--morph-open-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-plus {\n  opacity: 0;\n  transform: translateX(calc(-1 * var(--morph-slide)));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n}\n.t-morph[data-open=\"true\"] .t-morph-plus svg {\n  transform: scale(var(--morph-scale)) rotate(var(--morph-rotate));\n}\n/* Menu starts slid in + scaled + blurred; reveals on open. */\n.t-morph-menu {\n  position: absolute;\n  inset: 0;\n  opacity: 0;\n  transform: translateX(var(--morph-slide)) scale(var(--morph-scale));\n  filter: blur(var(--morph-blur));\n  pointer-events: none;\n  transition:\n    opacity var(--morph-fade-dur) var(--morph-close-ease),\n    transform var(--morph-open-dur) var(--morph-close-ease),\n    filter var(--morph-fade-dur) var(--morph-close-ease);\n}\n.t-morph[data-open=\"true\"] .t-morph-menu {\n  opacity: 1;\n  transform: translateX(0) scale(1);\n  filter: blur(0);\n  pointer-events: auto;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-morph, .t-morph-plus, .t-morph-menu { transition: none !important; }\n}"
+}

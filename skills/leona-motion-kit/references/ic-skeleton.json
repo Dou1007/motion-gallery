@@ -1,0 +1,29 @@
+{
+  "number": 13,
+  "id": "ic-skeleton",
+  "zh": "骨架屏内容揭示",
+  "en": "Skeleton Reveal",
+  "cat": "loading",
+  "goalZh": "骨架微脉冲，加载完成后内容快速淡入",
+  "goalEn": "a pulsing skeleton that content fades into when loaded",
+  "specZh": "脉冲 1.4s 循环 · 内容淡入 200（错开 60）",
+  "specEn": "pulse 1.4s loop · content fade 200 (60ms stagger)",
+  "params": [
+    {
+      "k": "Pulse",
+      "v": "Opacity .55↔1 · 1400ms · loop"
+    },
+    {
+      "k": "Content in",
+      "v": "fade 200ms · staggered 60ms"
+    },
+    {
+      "k": "复用",
+      "v": "按真实内容预留空间。数据已就绪时直接显示，避免占位闪现。"
+    }
+  ],
+  "duration": 5.9667,
+  "anchor": "center",
+  "source": "交互组件库 › 1 交互库 › 转场动画 › Android-骨架装载机",
+  "code": ".sk{animation:pulse 1.4s linear infinite}\n@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}"
+}

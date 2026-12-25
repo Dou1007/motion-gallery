@@ -1,0 +1,21 @@
+{
+  "number": 67,
+  "id": "td-card-stack-hover",
+  "zh": "卡片堆叠悬停（Pro）",
+  "en": "Card stack hover",
+  "cat": "card",
+  "goalZh": "悬停时卡片组带弹性展开",
+  "goalEn": "Stack fans out with a spring on hover",
+  "specZh": "悬停时卡片组带弹性展开",
+  "specEn": "Stack fans out with a spring on hover",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Card stack hover",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=card-stack-hover */\n"
+}

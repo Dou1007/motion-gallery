@@ -1,0 +1,41 @@
+{
+  "number": 45,
+  "id": "nm-guide-cards",
+  "zh": "新手引导 · 卡片对向飞入",
+  "en": "Guide Cards Fly-In",
+  "cat": "card",
+  "goalZh": "页面滑动 375pt，两张卡片从左右带 ±10° 倾斜飞入，再接星星、手机、国家",
+  "goalEn": "the page slides 375pt, then two cards fly in from opposite sides tilted ±10°, with a star, a phone and a country label",
+  "specZh": "页面 x375 500 · 卡片 x128/138 700 @300/500 ±10° · 星星/手机/国家",
+  "specEn": "page x375 500 · cards x128/138 700 @300/500 ±10° · star/phone/country",
+  "params": [
+    {
+      "k": "Page",
+      "v": "Center X 375pt ← · 0–500ms · 500ms · (.25,.1)(.25,1)"
+    },
+    {
+      "k": "Card top",
+      "v": "X 128pt → · 300–1000ms · 700ms · Angle −10°→0° · Opacity 0→1"
+    },
+    {
+      "k": "Card bottom",
+      "v": "X 138pt ← · 500–1200ms · 700ms · Angle 10°→0°"
+    },
+    {
+      "k": "Star",
+      "v": "Opacity 0→1 · 500–1200ms · 700ms · Y 10pt ↑"
+    },
+    {
+      "k": "Phone",
+      "v": "Opacity 0→1 · 300–1000ms · 700ms · Y 46pt ↑"
+    },
+    {
+      "k": "Country",
+      "v": "Opacity 0→1 · 500–1400ms · 900ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Nomeet › 交互文档 › 功能页面 › 新手引导",
+  "code": "page.animate([{transform:'translateX(375px)'},{transform:'translateX(0)'}],{duration:500,fill:'both'});\ntop.animate([{transform:'translateX(128px) rotate(-10deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],\n  {duration:700,delay:300,fill:'both'});\nbottom.animate([{transform:'translateX(-138px) rotate(10deg)',opacity:0},{transform:'translateX(0) rotate(0)',opacity:1}],\n  {duration:700,delay:500,fill:'both'});"
+}

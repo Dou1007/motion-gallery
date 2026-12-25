@@ -1,0 +1,65 @@
+{
+  "number": 69,
+  "id": "td-input-clear-with-dissolve",
+  "zh": "输入清除溶解",
+  "en": "Input clear with dissolve",
+  "cat": "text",
+  "goalZh": "逐词溶解清除",
+  "goalEn": "Clear with per-word dissolve",
+  "specZh": "逐词溶解清除",
+  "specEn": "Clear with per-word dissolve",
+  "params": [
+    {
+      "k": "clear-dur",
+      "v": "1000ms"
+    },
+    {
+      "k": "clear-out-dur",
+      "v": "400ms"
+    },
+    {
+      "k": "clear-in-dur",
+      "v": "400ms"
+    },
+    {
+      "k": "clear-out-fly",
+      "v": "12px"
+    },
+    {
+      "k": "clear-in-fly",
+      "v": "12px"
+    },
+    {
+      "k": "clear-out-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "clear-in-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "clear-blur",
+      "v": "2px"
+    },
+    {
+      "k": "glow-delay",
+      "v": "50ms"
+    },
+    {
+      "k": "glow-peak-at",
+      "v": "0.15"
+    },
+    {
+      "k": "glow-opacity",
+      "v": "0.42"
+    },
+    {
+      "k": "glow-spread",
+      "v": "1.5"
+    }
+  ],
+  "duration": 1,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Input clear with dissolve",
+  "code": "/* Transitions.dev — Input clear with dissolve */\n\n/*\n  Usage:\n    <!-- Drop .t-clear on a wrapper that you've sized like an\n         input field (positioning, padding, border, radius are\n         yours). Inside it stack a real <input>, a mirror that\n         visualizes the value, a fake placeholder for the new\n         empty state, and a glow layer that gets the per-word\n         radial-gradient stack written into it from JS. -->\n    <div class=\"t-clear has-value\">\n      <input type=\"text\" value=\"…\" />\n      <div class=\"t-clear-mirror\" aria-hidden=\"true\">…</div>\n      <div class=\"t-clear-placeholder\" aria-hidden=\"true\">Search</div>\n      <div class=\"t-clear-glow\" aria-hidden=\"true\"></div>\n      <button class=\"t-clear-btn\" aria-label=\"Clear\">…</button>\n    </div>\n\n  Pair with a small JS routine (mirrors the gallery code) that\n  flips `.is-clearing`, animates the mirror's translateY/opacity\n  per frame, mirrors the math on the placeholder, and writes a\n  stack of `radial-gradient(...)` layers onto .t-clear-glow's\n  background so each word gets its own streak. Per-frame JS is\n  unavoidable: the streak's rise/peak/fall envelope cannot be\n  expressed as a static @keyframe.\n*/\n\n:root {\n  --clear-dur: 1000ms;\n  --clear-out-dur: 400ms;\n  --clear-in-dur: 400ms;\n  --clear-out-fly: 12px;\n  --clear-in-fly: 12px;\n  --clear-out-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --clear-in-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --clear-blur: 2px;\n  --glow-delay: 50ms;\n  --glow-peak-at: 0.15;\n  --glow-opacity: 0.42;\n  --glow-spread: 1.5;\n}\n\n/* The wrap clips the glow to its rounded box. The hairline\n   border is `inset` so it sits inside that clip — when the\n   glow's mix-blend-mode darkens its area, the border\n   underneath darkens with it. Bring your own width / height /\n   border-radius / surface color. */\n.t-clear {\n  position: relative;\n  overflow: hidden;\n}\n.t-clear-mirror,\n.t-clear-placeholder {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  align-items: center;\n  pointer-events: none;\n  white-space: nowrap;\n  overflow: hidden;\n  z-index: 2;\n}\n.t-clear-mirror { opacity: 0; }\n.t-clear.has-value .t-clear-mirror,\n.t-clear.is-clearing .t-clear-mirror { opacity: 1; }\n/* Hide the input's own glyphs while the mirror owns them so\n   the cleared text doesn't double-render with the fly-up. */\n.t-clear.has-value > input,\n.t-clear.is-clearing > input {\n  -webkit-text-fill-color: transparent;\n}\n.t-clear.has-value .t-clear-placeholder { opacity: 0; }\n/* The streak overlay: empty by default; JS writes a stack of\n   `radial-gradient(...)` layers into background during a clear,\n   then animates opacity. mix-blend-mode: multiply darkens the\n   underlying input + hairline; flip to `screen` in dark mode\n   so the same alpha values lighten instead of vanish. */\n.t-clear-glow {\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  opacity: 0;\n  z-index: 3;\n  mix-blend-mode: multiply;\n}\n\n/* The transitions live in JS (per-frame transform/opacity/\n   filter writes), so this stylesheet only owns the resting\n   state + the variables that JS reads. Read them with\n   `parseFloat(getComputedStyle(root).getPropertyValue(...))`\n   so live tweaks apply on the next clear without a reload. */\n\n@media (prefers-reduced-motion: reduce) {\n  .t-clear-glow { opacity: 0 !important; }\n}"
+}

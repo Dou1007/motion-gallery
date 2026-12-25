@@ -1,0 +1,33 @@
+{
+  "number": 50,
+  "id": "td-accordion",
+  "zh": "手风琴展开",
+  "en": "Accordion",
+  "cat": "card",
+  "goalZh": "行高展开同时箭头变形",
+  "goalEn": "Grid-rows height with chevron morph",
+  "specZh": "行高展开同时箭头变形",
+  "specEn": "Grid-rows height with chevron morph",
+  "params": [
+    {
+      "k": "acc-expand",
+      "v": "250ms"
+    },
+    {
+      "k": "acc-collapse",
+      "v": "250ms"
+    },
+    {
+      "k": "acc-chevron",
+      "v": "250ms"
+    },
+    {
+      "k": "acc-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.25,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Accordion",
+  "code": "/* Transitions.dev — Accordion expand */\n\n/*\n  Usage:\n    <div class=\"t-acc\" data-open=\"false\">\n      <button class=\"t-acc-head\" aria-expanded=\"false\">\n        Title\n        <span class=\"t-acc-chevron\">\n          <svg viewBox=\"0 0 16 16\"><path d=\"M4 6.5L8 10.5L12 6.5\"/></svg>\n        </span>\n      </button>\n      <div class=\"t-acc-panel\"><div class=\"t-acc-panel-inner\"> … </div></div>\n    </div>\n\n  Toggle `data-open` on the item. The panel animates via\n  grid-template-rows 0fr ↔ 1fr (no JS height measuring) and\n  the chevron flips vertically (scaleY) from a \"v\" to a \"^\".\n*/\n\n:root {\n  --acc-expand: 250ms;\n  --acc-collapse: 250ms;\n  --acc-chevron: 250ms;\n  --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* grid-template-rows 0fr → 1fr gives a clean height animation\n   with no JS measurement; the inner element clips overflow. */\n.t-acc-panel {\n  display: grid;\n  grid-template-rows: 0fr;\n  transition: grid-template-rows var(--acc-collapse) var(--acc-ease);\n}\n.t-acc[data-open=\"true\"] .t-acc-panel {\n  grid-template-rows: 1fr;\n  transition: grid-template-rows var(--acc-expand) var(--acc-ease);\n}\n.t-acc-panel-inner {\n  overflow: hidden;\n  opacity: 0;\n  filter: blur(2px);\n  transition:\n    opacity var(--acc-collapse) var(--acc-ease),\n    filter var(--acc-collapse) var(--acc-ease);\n}\n.t-acc[data-open=\"true\"] .t-acc-panel-inner {\n  opacity: 1;\n  filter: blur(0);\n  transition:\n    opacity var(--acc-expand) var(--acc-ease),\n    filter var(--acc-expand) var(--acc-ease);\n}\n/* Flip the chevron vertically to turn the \"v\" into a \"^\".\n   scaleY(-1) about the centre passes through a flat line at\n   the midpoint (same look as a `d:` path morph) but animates\n   in every browser, unlike CSS `d:` morphing (Chromium only).\n   The chevron path is symmetric about the 16x16 viewBox\n   centre, so the flip lands exactly on the \"^\"; non-scaling\n   -stroke keeps the stroke width constant through the flip. */\n.t-acc-chevron {\n  display: inline-flex;\n  transform: scaleY(1);\n  transform-origin: center;\n  transition: transform var(--acc-chevron) var(--acc-ease);\n}\n.t-acc-chevron path { vector-effect: non-scaling-stroke; }\n.t-acc[data-open=\"true\"] .t-acc-chevron {\n  transform: scaleY(-1);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-acc-panel, .t-acc-panel-inner, .t-acc-chevron {\n    transition: none !important;\n  }\n}"
+}

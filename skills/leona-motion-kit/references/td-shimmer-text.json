@@ -1,0 +1,37 @@
+{
+  "number": 49,
+  "id": "td-shimmer-text",
+  "zh": "文字扫光",
+  "en": "Shimmer text",
+  "cat": "text",
+  "goalZh": "遮罩渐变扫过文字",
+  "goalEn": "Masked gradient sweep across text",
+  "specZh": "遮罩渐变扫过文字",
+  "specEn": "Masked gradient sweep across text",
+  "params": [
+    {
+      "k": "shimmer-dur",
+      "v": "2000ms"
+    },
+    {
+      "k": "shimmer-base",
+      "v": "#7c7c7c"
+    },
+    {
+      "k": "shimmer-highlight",
+      "v": "#0d0d0d"
+    },
+    {
+      "k": "shimmer-band",
+      "v": "400%"
+    },
+    {
+      "k": "shimmer-ease",
+      "v": "linear"
+    }
+  ],
+  "duration": 2,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Shimmer text",
+  "code": "/* Transitions.dev — Shimmer text */\n\n/*\n  Usage:\n    <!-- Duplicate the visible string into data-text so the\n         ::before layer can mask the gradient onto the same\n         glyphs. Keep them in sync if the text changes. -->\n    <span class=\"t-shimmer\" data-text=\"Planning next moves\">\n      Planning next moves\n    </span>\n\n  Pure CSS — no JS, no class toggling. Tune --shimmer-base /\n  --shimmer-highlight in your own theme rules so the colors\n  follow light / dark mode.\n*/\n\n:root {\n  --shimmer-dur: 2000ms;\n  --shimmer-base: #7c7c7c;\n  --shimmer-highlight: #0d0d0d;\n  --shimmer-band: 400%;\n  --shimmer-ease: linear;\n}\n\n/* Two-layer construction:\n   1. The base text renders normally in --shimmer-base.\n   2. ::before duplicates it via content: attr(data-text),\n      paints a transparent → highlight → transparent gradient\n      onto it, and clips that gradient to the glyphs via\n      background-clip: text. Animating background-position\n      sweeps the band across the text. */\n.t-shimmer {\n  position: relative;\n  display: inline-block;\n  color: var(--shimmer-base);\n}\n.t-shimmer::before {\n  content: attr(data-text);\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background-image: linear-gradient(\n    90deg,\n    transparent          0%,\n    transparent         40%,\n    var(--shimmer-highlight) 50%,\n    transparent         60%,\n    transparent        100%\n  );\n  background-size: var(--shimmer-band) 100%;\n  background-repeat: no-repeat;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  -webkit-text-fill-color: transparent;\n  animation: t-shimmer var(--shimmer-dur) var(--shimmer-ease) infinite;\n}\n@keyframes t-shimmer {\n  0%   { background-position: 100% 0; }\n  100% { background-position: 0% 0; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-shimmer::before { animation: none !important; }\n}"
+}

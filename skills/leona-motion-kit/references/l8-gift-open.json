@@ -1,0 +1,29 @@
+{
+  "number": 6,
+  "id": "l8-gift-open",
+  "zh": "礼盒打开",
+  "en": "Gift Box Open",
+  "cat": "overlay",
+  "goalZh": "礼盒缩放渐显，盒盖掀开后，奖励弹窗从礼盒中弹出",
+  "goalEn": "Fade in the gift, lift the lid, then spring the reward dialog into view.",
+  "specZh": "礼盒渐显 300ms · 940ms 开盖 · 1400ms 弹窗",
+  "specEn": "Box fades in 300ms · lid at 940ms · dialog at 1400ms",
+  "params": [
+    {
+      "k": "Box",
+      "v": "0–300ms · opacity 0 → 1 · scale .75 → 1"
+    },
+    {
+      "k": "Lid",
+      "v": "940–1260ms · Y −54px · rotate −16°"
+    },
+    {
+      "k": "Dialog",
+      "v": "1400–1920ms · Y 48 → 0 · scale .65 → 1 · spring"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Love8 › 交互文档 › 功能页面 › 宠物 › Love8-礼盒打开",
+  "code": "function openGift(gift, lid, dialog) {\n  const run=(el,frames,duration,delay=0,easing='ease-out')=>\n    el.animate(frames,{duration,delay,easing,fill:'both'});\n  run(gift,{opacity:[0,1],transform:['scale(.75)','scale(1)']},300,0,'cubic-bezier(.2,.8,.3,1.3)');\n  run(gift,{scale:[1,.93,1.06,1]},300,700);\n  run(lid,{transform:['none','translate(-12px,-54px) rotate(-16deg)'],opacity:[1,1,0]},320,940);\n  gift.animate({transform:['none','translateY(74px) scale(.72)'],opacity:[1,0]},\n    {duration:300,delay:1280,fill:'forwards'});\n  run(dialog,{transform:['translateY(48px) scale(.65)','none'],opacity:[0,1]},520,1400,'cubic-bezier(.24,1.42,.48,1)');\n}"
+}

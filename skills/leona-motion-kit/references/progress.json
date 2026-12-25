@@ -1,0 +1,33 @@
+{
+  "number": 3,
+  "id": "progress",
+  "zh": "分段环形进度",
+  "en": "Stepped Progress Ring",
+  "cat": "data",
+  "goalZh": "横条改为圆环，逐段填充并点亮",
+  "goalEn": "Fill a circular progress indicator in three steps, pulsing on each milestone.",
+  "specZh": "圆环分三次填充 · 每段 600ms · 到位点亮 200ms",
+  "specEn": "Three 600ms arcs · 200ms pulse on arrival",
+  "params": [
+    {
+      "k": "Progress",
+      "v": "SVG pathLength=100 · stroke-dashoffset 100 → 75 → 45 → 15"
+    },
+    {
+      "k": "Steps",
+      "v": "600ms per step · 880ms apart"
+    },
+    {
+      "k": "Pulse",
+      "v": "scale 1 → 1.06 → 1 · 200ms"
+    },
+    {
+      "k": "复用",
+      "v": "用实际进度和步骤数量计算弧长，避免用定时器虚构完成状态。"
+    }
+  ],
+  "duration": 7.033,
+  "anchor": "center",
+  "source": "Love8 › 已匹配引导页 › 进度条",
+  "code": "// SVG circle with pathLength=100 and stroke-dasharray=100\n[100,75,45].forEach((from,i)=>{\n  const delay=i*880;\n  arc.animate({strokeDashoffset:[from,[75,45,15][i]]},{duration:600,delay,fill:'forwards'});\n  dial.animate({scale:[1,1.06,1]},{duration:200,delay:delay+600});\n});"
+}

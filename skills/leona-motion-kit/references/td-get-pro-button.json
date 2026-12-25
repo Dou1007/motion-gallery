@@ -1,0 +1,21 @@
+{
+  "number": 74,
+  "id": "td-get-pro-button",
+  "zh": "升级 Pro 按钮（Pro）",
+  "en": "Get Pro button",
+  "cat": "button",
+  "goalZh": "Pro 渐光从胶囊边缘亮起",
+  "goalEn": "Pro gradient glows in from the pill’s rim",
+  "specZh": "Pro 渐光从胶囊边缘亮起",
+  "specEn": "Pro gradient glows in from the pill’s rim",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Get Pro button",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=get-pro-button */\n"
+}

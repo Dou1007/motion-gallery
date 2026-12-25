@@ -1,0 +1,21 @@
+{
+  "number": 73,
+  "id": "td-delete-with-smoky-dissolve",
+  "zh": "烟雾溶解删除（Pro）",
+  "en": "Delete with smoky dissolve",
+  "cat": "list",
+  "goalZh": "图片撕碎落入烟雾",
+  "goalEn": "Image shreds and falls into smoke",
+  "specZh": "图片撕碎落入烟雾",
+  "specEn": "Image shreds and falls into smoke",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Delete with smoky dissolve",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=delete-with-smoky-dissolve */\n"
+}

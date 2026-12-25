@@ -1,0 +1,53 @@
+{
+  "number": 62,
+  "id": "td-thinking-states",
+  "zh": "思考状态",
+  "en": "Thinking states",
+  "cat": "text",
+  "goalZh": "状态行扫光，然后切换到下一条",
+  "goalEn": "Status line shimmers, then swaps to the next",
+  "specZh": "状态行扫光，然后切换到下一条",
+  "specEn": "Status line shimmers, then swaps to the next",
+  "params": [
+    {
+      "k": "think-hold",
+      "v": "2000ms"
+    },
+    {
+      "k": "think-swap",
+      "v": "150ms"
+    },
+    {
+      "k": "think-gap",
+      "v": "50ms"
+    },
+    {
+      "k": "think-distance",
+      "v": "8px"
+    },
+    {
+      "k": "think-blur",
+      "v": "2px"
+    },
+    {
+      "k": "think-shimmer",
+      "v": "2000ms"
+    },
+    {
+      "k": "think-base",
+      "v": "#7c7c7c"
+    },
+    {
+      "k": "think-highlight",
+      "v": "#0d0d0d"
+    },
+    {
+      "k": "think-ease",
+      "v": "ease-in-out"
+    }
+  ],
+  "duration": 2,
+  "anchor": "center",
+  "source": "Transitions.dev › AI Agents › Thinking states",
+  "code": "/* Transitions.dev — Thinking states */\n\n/*\n  Usage:\n    <span class=\"t-think\" role=\"status\">\n      <span class=\"t-think-sizer\" aria-hidden=\"true\">Longest state here</span>\n      <span class=\"t-think-text\" data-text=\"Thinking…\">Thinking…</span>\n    </span>\n\n  The shimmer runs on ::before (content: attr(data-text),\n  background-clip: text) while a state holds. JS swaps the line\n  every --think-hold: exit the outgoing copy (.is-exit) while\n  the incoming copy enters from below (.is-enter-start →\n  reflow → release), held back by --think-gap. Keep textContent\n  and data-text in sync so the shimmer copy always matches the\n  visible line.\n\n  The hidden sizer holds your longest state and is what gives\n  the box its width: lines are absolutely positioned across\n  that width, so every state centres in a box that never\n  resizes mid-swap. Drop the sizer if the line should hug\n  whatever state is showing, and set text-align: left on\n  .t-think if the states should share a left edge instead.\n*/\n\n:root {\n  --think-hold: 2000ms;\n  --think-swap: 150ms;\n  --think-gap: 50ms;\n  --think-distance: 8px;\n  --think-blur: 2px;\n  --think-shimmer: 2000ms;\n  --think-base: #7c7c7c;\n  --think-highlight: #0d0d0d;\n  --think-ease: ease-in-out;\n}\n\n/* Set your type on .t-think: the sizer only reports the right\n   width if it is set in the same font as the line. */\n.t-think { position: relative; display: inline-block; text-align: center; }\n.t-think-sizer { display: block; visibility: hidden; white-space: nowrap; }\n.t-think-text {\n  position: absolute;\n  top: 0;\n  left: 0;\n  right: 0;\n  display: block;\n  color: var(--think-base);\n  white-space: nowrap;\n  transform: translateY(0);\n  filter: blur(0);\n  opacity: 1;\n  transition:\n    transform var(--think-swap) var(--think-ease),\n    filter var(--think-swap) var(--think-ease),\n    opacity var(--think-swap) var(--think-ease);\n  will-change: transform, filter, opacity;\n}\n/* Shimmer sweeps the glyphs only (background-clip: text). */\n.t-think-text::before {\n  content: attr(data-text);\n  position: absolute;\n  inset: 0;\n  pointer-events: none;\n  background-image: linear-gradient(90deg,\n    transparent 0%, transparent 40%,\n    var(--think-highlight) 50%,\n    transparent 60%, transparent 100%);\n  background-size: 400% 100%;\n  background-repeat: no-repeat;\n  -webkit-background-clip: text;\n  background-clip: text;\n  color: transparent;\n  -webkit-text-fill-color: transparent;\n  animation: t-think-shimmer var(--think-shimmer) linear infinite;\n}\n@keyframes t-think-shimmer {\n  0%   { background-position: 100% 0; }\n  100% { background-position: 0% 0; }\n}\n/* The outgoing line floats over the box so both halves animate. */\n.t-think-text.is-exit {\n  transform: translateY(calc(var(--think-distance) * -1));\n  filter: blur(var(--think-blur));\n  opacity: 0;\n}\n.t-think-text.is-enter-start {\n  transition: none;\n  transform: translateY(var(--think-distance));\n  filter: blur(var(--think-blur));\n  opacity: 0;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-think-text { transition: none !important; transform: none !important; filter: none !important; }\n  .t-think-text::before { display: none !important; }\n}"
+}

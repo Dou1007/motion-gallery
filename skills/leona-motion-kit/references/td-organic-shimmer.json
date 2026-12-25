@@ -1,0 +1,21 @@
+{
+  "number": 48,
+  "id": "td-organic-shimmer",
+  "zh": "有机扫光（Pro）",
+  "en": "Organic shimmer",
+  "cat": "audio",
+  "goalZh": "波浪扫光，边缘辉光锁相",
+  "goalEn": "Wavy shimmer with phase-locked edge glow",
+  "specZh": "波浪扫光，边缘辉光锁相",
+  "specEn": "Wavy shimmer with phase-locked edge glow",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Organic shimmer",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=organic-shimmer */\n"
+}

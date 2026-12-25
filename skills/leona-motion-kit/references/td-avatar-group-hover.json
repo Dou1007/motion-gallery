@@ -1,0 +1,41 @@
+{
+  "number": 68,
+  "id": "td-avatar-group-hover",
+  "zh": "头像组悬停",
+  "en": "Avatar group hover",
+  "cat": "card",
+  "goalZh": "距离衰减抬升，回弹归位",
+  "goalEn": "Distance-falloff lift with bouncy return",
+  "specZh": "距离衰减抬升，回弹归位",
+  "specEn": "Distance-falloff lift with bouncy return",
+  "params": [
+    {
+      "k": "avatar-lift",
+      "v": "-4px"
+    },
+    {
+      "k": "avatar-dur",
+      "v": "320ms"
+    },
+    {
+      "k": "avatar-scale",
+      "v": "1.05"
+    },
+    {
+      "k": "avatar-falloff",
+      "v": "0.45"
+    },
+    {
+      "k": "avatar-ease-in",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "avatar-ease-out",
+      "v": "cubic-bezier(0.34, 3.85, 0.64, 1)"
+    }
+  ],
+  "duration": 0.32,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Avatar group hover",
+  "code": "/* Transitions.dev — Avatar group hover */\n\n/*\n  Usage:\n    <!-- Apply .t-avatar to each item in your group (avatar,\n         chip, badge, button — anything). Bring your own size,\n         shape, and stacking; this stylesheet only owns the\n         hover transform + transition. -->\n    <div class=\"t-avatar-group\">\n      <div class=\"t-avatar\"><!-- your item --></div>\n      <div class=\"t-avatar\"><!-- your item --></div>\n      <!-- … -->\n    </div>\n\n  Wire-up (vanilla JS):\n    On `mouseenter` of any .t-avatar, walk every sibling and\n    set inline:\n      el.style.setProperty('--shift',\n        (lift * Math.pow(falloff, distance)).toFixed(3) + 'px');\n      el.style.setProperty('--scale-active',\n        i === activeIdx ? scale : 1);\n    Set transition-timing-function inline BEFORE the\n    variable writes — use --avatar-ease-in on hover-in and\n    --avatar-ease-out on the root's `mouseleave` (resets\n    --shift to 0 and --scale-active to 1).\n*/\n\n:root {\n  --avatar-lift: -4px;\n  --avatar-dur: 320ms;\n  --avatar-scale: 1.05;\n  --avatar-falloff: 0.45;\n  --avatar-ease-in: cubic-bezier(0.22, 1, 0.36, 1);\n  --avatar-ease-out: cubic-bezier(0.34, 3.85, 0.64, 1);\n}\n\n/* Hover-spring transition only — bring your own avatar/chip\n   styling (size, shape, border, stacking, background). */\n.t-avatar {\n  transform-origin: center;\n  /* translateY before scale so scale doesn't amplify the lift offset. */\n  transform:\n    translateY(var(--shift, 0px))\n    scale(var(--scale-active, 1));\n  transition: transform var(--avatar-dur) var(--avatar-ease-in);\n  will-change: transform;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-avatar { transition: none !important; transform: none !important; }\n}"
+}

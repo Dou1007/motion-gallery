@@ -1,0 +1,33 @@
+{
+  "number": 37,
+  "id": "rd-record-swap",
+  "zh": "数据切换与柱状图重绘",
+  "en": "Record Swap + Bars Redraw",
+  "cat": "data",
+  "goalZh": "旧纪录左移消失、柱子塌下去，新纪录从左边进来、柱子错开依次升起",
+  "goalEn": "the old record sliding out while the bars collapse, then the new one sliding in and the bars rising one by one",
+  "specZh": "旧 -330 700 · 柱子塌 700 · 新进 700 错 200 · 柱子升 500 错 100 decelerate",
+  "specEn": "old x-330 700 · bars down 700 · new in 700 @200 · bars up 500 stagger 100 decel",
+  "params": [
+    {
+      "k": "Old out",
+      "v": "x 0→-330pt + opacity · 700ms"
+    },
+    {
+      "k": "Bars down",
+      "v": "height→0 · 700ms"
+    },
+    {
+      "k": "New in",
+      "v": "x -330pt→0 + opacity · 700ms @+200"
+    },
+    {
+      "k": "Bars up",
+      "v": "height 0→h · 500ms · 错 100ms decelerate"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "际刻骑行 › 交互库 › 功能 › 切换最佳纪录（2025-01-15）",
+  "code": "oldVal.animate([{transform:'translateX(0)',opacity:1},{transform:'translateX(-330px)',opacity:0}],\n  {duration:700,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});\nbars.forEach(b=>b.animate([{height:'100%'},{height:'0%'}],{duration:700,fill:'forwards'}));\nnewVal.animate([{transform:'translateX(-330px)',opacity:0},{transform:'translateX(0)',opacity:1}],\n  {duration:700,delay:200,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});\nbars.forEach((b,i)=>b.animate([{height:'0%'},{height:b.dataset.h}],\n  {duration:500,delay:200+i*100,easing:'cubic-bezier(0,0,0,1)',fill:'forwards'}));"
+}

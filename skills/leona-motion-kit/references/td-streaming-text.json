@@ -1,0 +1,33 @@
+{
+  "number": 64,
+  "id": "td-streaming-text",
+  "zh": "流式文本",
+  "en": "Streaming text",
+  "cat": "text",
+  "goalZh": "单词通过柔和交叉模糊显现",
+  "goalEn": "Words resolve through a soft cross-blur",
+  "specZh": "单词通过柔和交叉模糊显现",
+  "specEn": "Words resolve through a soft cross-blur",
+  "params": [
+    {
+      "k": "stream-gap",
+      "v": "60ms"
+    },
+    {
+      "k": "stream-fade",
+      "v": "350ms"
+    },
+    {
+      "k": "stream-blur",
+      "v": "1px"
+    },
+    {
+      "k": "stream-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.35,
+  "anchor": "center",
+  "source": "Transitions.dev › AI Agents › Streaming text",
+  "code": "/* Transitions.dev — Streaming text */\n\n/*\n  Usage:\n    <div class=\"t-stream\">Your streamed paragraph…</div>\n\n  JS wraps each word in a .t-stream-w span; spans rest visible.\n  To replay the stream: wipe every span with transition: none,\n  force one reflow, restore the transition, then add .is-in word\n  by word every --stream-gap — each word resolves through\n  opacity + a small blur over --stream-fade.\n*/\n\n:root {\n  --stream-gap: 60ms;\n  --stream-fade: 350ms;\n  --stream-blur: 1px;\n  --stream-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-stream-w {\n  opacity: 0;\n  filter: blur(var(--stream-blur));\n  transition:\n    opacity var(--stream-fade) var(--stream-ease),\n    filter var(--stream-fade) var(--stream-ease);\n}\n.t-stream-w.is-in {\n  opacity: 1;\n  filter: blur(0);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-stream-w { transition: none !important; filter: none !important; opacity: 1 !important; }\n}"
+}

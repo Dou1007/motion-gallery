@@ -1,0 +1,37 @@
+{
+  "number": 32,
+  "id": "sp-coin-rain",
+  "zh": "金币雨促销",
+  "en": "Coin Rain Sale",
+  "cat": "celebration",
+  "goalZh": "金币从上往下掉，中间大金币盖章式弹出，再把价格改低",
+  "goalEn": "coins raining down the screen, a big coin stamping in, then the price dropping",
+  "specZh": "金币雨 14 个 1000 错 55 · 大金币 420 弹性 · 改价 300 · CTA 320",
+  "specEn": "rain 14×1000 stagger 55 · big coin 420 spring · price 300 · cta 320",
+  "params": [
+    {
+      "k": "Rain",
+      "v": "14 coins · 1000–1280ms · stagger 55ms"
+    },
+    {
+      "k": "Drift",
+      "v": "±14px 横向摆动 · rotate 0→340°"
+    },
+    {
+      "k": "Big coin",
+      "v": "scale .5→1.08→1 · 420ms spring"
+    },
+    {
+      "k": "Price",
+      "v": "y +10 → 0 · 300ms ease-out"
+    },
+    {
+      "k": "CTA",
+      "v": "y +14 → 0 · 320ms spring"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "ShopSpark › 商业化 · 动效设计 › 金币促销：最后机会 / 全屏弹窗：周会员",
+  "code": "coins.forEach((c,i)=>c.animate([\n  {opacity:0,transform:'translate(0,-46px) rotate(0deg) scale(.8)'},\n  {opacity:1,offset:.12,transform:'translate(12px,40px) rotate(80deg) scale(1)'},\n  {opacity:1,offset:.72,transform:'translate(-12px,'+(end-90)+'px) rotate(260deg)'},\n  {opacity:0,transform:'translate(0,'+end+'px) rotate(340deg)'}\n],{duration:1000+i%5*70,delay:240+i*55,easing:'cubic-bezier(.35,0,.65,1)'}));\nbig.animate([{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'scale(1.08)',offset:.7},{opacity:1,transform:'scale(1)'}],{duration:420,delay:620,easing:'cubic-bezier(.3,1.4,.5,1)'});"
+}

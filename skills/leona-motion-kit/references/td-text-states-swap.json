@@ -1,0 +1,33 @@
+{
+  "number": 28,
+  "id": "td-text-states-swap",
+  "zh": "文案状态切换",
+  "en": "Text states swap",
+  "cat": "text",
+  "goalZh": "带模糊的文案切换过渡",
+  "goalEn": "Text swap transition with blur",
+  "specZh": "带模糊的文案切换过渡",
+  "specEn": "Text swap transition with blur",
+  "params": [
+    {
+      "k": "text-swap-dur",
+      "v": "150ms"
+    },
+    {
+      "k": "text-swap-translate-y",
+      "v": "4px"
+    },
+    {
+      "k": "text-swap-blur",
+      "v": "2px"
+    },
+    {
+      "k": "text-swap-ease",
+      "v": "ease-in-out"
+    }
+  ],
+  "duration": 0.15,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Text states swap",
+  "code": "/* Transitions.dev — Text states swap */\n\n/*\n  Usage:\n    <span class=\"t-text-swap\">Processing…</span>\n\n  Driven by JS (three-phase sequence):\n    1. Add `.is-exit`  -> old text slides up + blurs + fades.\n    2. After --text-swap-dur: change textContent, then add\n       `.is-enter-start` (jumps to below, no transition).\n    3. Force reflow, remove `.is-enter-start` so the new text\n       animates back to 0 with the default transition.\n*/\n\n:root {\n  --text-swap-dur: 150ms;\n  --text-swap-translate-y: 4px;\n  --text-swap-blur: 2px;\n  --text-swap-ease: ease-in-out;\n}\n\n.t-text-swap {\n  display: inline-block;\n  transform: translateY(0);\n  filter: blur(0);\n  opacity: 1;\n  transition:\n    transform var(--text-swap-dur) var(--text-swap-ease),\n    filter    var(--text-swap-dur) var(--text-swap-ease),\n    opacity   var(--text-swap-dur) var(--text-swap-ease);\n  will-change: transform, filter, opacity;\n}\n.t-text-swap.is-exit {\n  transform: translateY(calc(var(--text-swap-translate-y) * -1));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n}\n.t-text-swap.is-enter-start {\n  transform: translateY(var(--text-swap-translate-y));\n  filter: blur(var(--text-swap-blur));\n  opacity: 0;\n  transition: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-text-swap { transition: none !important; }\n}"
+}

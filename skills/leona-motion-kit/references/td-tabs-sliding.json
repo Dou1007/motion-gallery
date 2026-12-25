@@ -1,0 +1,41 @@
+{
+  "number": 25,
+  "id": "td-tabs-sliding",
+  "zh": "标签滑动",
+  "en": "Tabs sliding",
+  "cat": "switch",
+  "goalZh": "胶囊指示器跟随当前标签",
+  "goalEn": "Pill indicator follows the active tab",
+  "specZh": "胶囊指示器跟随当前标签",
+  "specEn": "Pill indicator follows the active tab",
+  "params": [
+    {
+      "k": "tabs-dur",
+      "v": "250ms"
+    },
+    {
+      "k": "tabs-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    {
+      "k": "tabs-text-muted",
+      "v": "rgba(15, 15, 15, 0.8)"
+    },
+    {
+      "k": "tabs-text-active",
+      "v": "#0f0f0f"
+    },
+    {
+      "k": "tabs-bar-bg",
+      "v": "#f1f1f1"
+    },
+    {
+      "k": "tabs-pill-bg",
+      "v": "#ffffff"
+    }
+  ],
+  "duration": 0.25,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Tabs sliding",
+  "code": "/* Transitions.dev — Tabs sliding */\n\n/*\n  Usage:\n    <div class=\"t-tabs\" role=\"tablist\">\n      <span class=\"t-tabs-pill\" aria-hidden=\"true\"></span>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"true\">Plan</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Debug</button>\n      <button class=\"t-tab\" role=\"tab\" aria-selected=\"false\">Ask</button>\n    </div>\n\n  Wire-up:\n    On click, flip aria-selected on each tab and write the\n    active tab's offsetLeft / offsetWidth onto the pill:\n      pill.style.transform = `translateX(${tab.offsetLeft}px)`;\n      pill.style.width     = `${tab.offsetWidth}px`;\n    On first paint and resize, write the same values WITHOUT\n    a transition (suspend with `transition: none`, force a\n    reflow, restore) so the pill snaps to position before any\n    animation can run.\n*/\n\n:root {\n  --tabs-dur: 250ms;\n  --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --tabs-text-muted: rgba(15, 15, 15, 0.8);\n  --tabs-text-active: #0f0f0f;\n  --tabs-bar-bg: #f1f1f1;\n  --tabs-pill-bg: #ffffff;\n}\n\n/* The bar is just a flex container with padding for the pill\n   to sit inside. Tabs sit on z-index: 1, the pill on z-index: 0,\n   so labels read above the pill background. */\n.t-tabs {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 3px;\n  padding: 3px;\n  border-radius: 48px;\n  background: var(--tabs-bar-bg);\n}\n.t-tab {\n  position: relative;\n  appearance: none;\n  border: 0;\n  background: transparent;\n  height: 30px;\n  padding: 4px 12px;\n  color: var(--tabs-text-muted);\n  cursor: pointer;\n  border-radius: 48px;\n  z-index: 1;\n  transition: color var(--tabs-dur) var(--tabs-ease);\n}\n.t-tab:not([aria-selected=\"true\"]):hover,\n.t-tab[aria-selected=\"true\"] {\n  color: var(--tabs-text-active);\n}\n\n/* The pill: width + transform are written inline by JS so\n   the transition tweens between the previous and next\n   measured positions. */\n.t-tabs-pill {\n  position: absolute;\n  top: 3px;\n  left: 0;\n  height: 30px;\n  width: 0;\n  background: var(--tabs-pill-bg);\n  border-radius: 48px;\n  transform: translateX(0);\n  transition:\n    transform var(--tabs-dur) var(--tabs-ease),\n    width     var(--tabs-dur) var(--tabs-ease);\n  will-change: transform, width;\n  z-index: 0;\n  pointer-events: none;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-tabs-pill, .t-tab { transition: none !important; }\n}"
+}

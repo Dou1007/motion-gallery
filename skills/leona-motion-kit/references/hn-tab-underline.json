@@ -1,0 +1,33 @@
+{
+  "number": 25,
+  "id": "hn-tab-underline",
+  "zh": "标签下划线交接",
+  "en": "Tab Underline Handoff",
+  "cat": "switch",
+  "goalZh": "tab 下划线一条收、一条长，图标颜色 200ms 反转",
+  "goalEn": "a tab underline shrinking out as the next one grows in, icons inverting colour over 200ms",
+  "specZh": "下划线宽度 350 · 内容 X 350 · 图标色 200",
+  "specEn": "underline width 350 · content X 350 · icon color 200",
+  "params": [
+    {
+      "k": "Underline",
+      "v": "width 1→0 / 0→1 · 350ms default"
+    },
+    {
+      "k": "Content",
+      "v": "X 横移 340→329 / 259→185 · 350ms"
+    },
+    {
+      "k": "Icon",
+      "v": "color #FFF ↔ #0D0F13 · 200ms"
+    },
+    {
+      "k": "Fade",
+      "v": "opacity 200ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "HiNoter › Leona › 录音详情页面 tab 切换效果优化",
+  "code": "ul.animate([{width:oldW+'px',left:oldL+'px'},{width:newW+'px',left:newL+'px'}],\n  {duration:350,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\nicon.animate([{color:'#FFFFFF'},{color:'#0D0F13'}],{duration:200,fill:'both'});"
+}

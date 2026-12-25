@@ -1,0 +1,33 @@
+{
+  "number": 14,
+  "id": "mg-card-spin",
+  "zh": "奖励卡 3D 旋入",
+  "en": "Card Spin-In (Y axis)",
+  "cat": "card",
+  "goalZh": "翻转奖励卡搭配光芒和操作入口",
+  "goalEn": "a promo card spinning a full turn on its Y axis while it scales up",
+  "specZh": "缩放 500 · Y 轴转 360° 800 · 光环 1→15",
+  "specEn": "scale 500 · rotateY 360° 800 · halo scale 1→15",
+  "params": [
+    {
+      "k": "Card",
+      "v": "Scale 0→1 · 500ms · 100–600ms"
+    },
+    {
+      "k": "Y rotation",
+      "v": "0→360° · 800ms · 100–900ms · default"
+    },
+    {
+      "k": "Glow",
+      "v": "Opacity 0→1 400ms then 1→0 · 500–900ms"
+    },
+    {
+      "k": "Halo",
+      "v": "Scale 1→15 · 500ms · 300–800ms + fade out"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "MeGrow › 设计库 › 交互库 › 皮肤促销弹窗",
+  "code": "card.animate([{opacity:0,transform:'perspective(600px) rotateY(0deg) scale(0)'},\n  {opacity:1,transform:'perspective(600px) rotateY(360deg) scale(1)'}],\n  {duration:800, delay:100, easing:'cubic-bezier(.25,.1,.25,1)', fill:'both'});"
+}

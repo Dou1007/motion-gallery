@@ -1,0 +1,33 @@
+{
+  "number": 4,
+  "id": "coins",
+  "zh": "金币飞入余额",
+  "en": "Coin Fly-in",
+  "cat": "data",
+  "goalZh": "奖励从领取入口分批飞向余额",
+  "goalEn": "coins flying from a pile into the wallet in a wave",
+  "specZh": "每个错 100ms · 缩放 100 · 位移 500 · 落位 400",
+  "specEn": "each +100ms · scale 0→.7 100 · move 500 · settle 400",
+  "params": [
+    {
+      "k": "Stagger",
+      "v": "100ms each"
+    },
+    {
+      "k": "Pop",
+      "v": "scale 0→.7 · 100ms"
+    },
+    {
+      "k": "Fly",
+      "v": "500ms"
+    },
+    {
+      "k": "Settle",
+      "v": ".7→.8 · 400ms"
+    }
+  ],
+  "duration": 1.5,
+  "anchor": "center",
+  "source": "Love8 › 瓜分金币 › 领取钻石",
+  "code": "els.forEach((el,i)=>{const d=i*100;\n  el.animate([{opacity:0,transform:'scale(0)'},{opacity:1,transform:'scale(.7)'}],{duration:100,delay:d,fill:'both'});\n  el.animate([{transform:'translate(0,0) scale(.7)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.7)'}],{duration:500,delay:d,fill:'both'});\n});"
+}

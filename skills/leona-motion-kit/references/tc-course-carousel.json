@@ -1,0 +1,41 @@
+{
+  "number": 35,
+  "id": "tc-course-carousel",
+  "zh": "课程卡展开与文字轮播",
+  "en": "Course Card + Line Carousel",
+  "cat": "card",
+  "goalZh": "课程卡先按高度展开，再三行文字整体上移、中间那行放大变深",
+  "goalEn": "a course card opening by height, then three lines cycling up with the middle one growing and darkening",
+  "specZh": "展开高度 300 · 箭头 90° 200 · 轮播 y-52 600 · 停 1.5s · 收起 200",
+  "specEn": "open height 300 · arrow 90° 200 · cycle y-52 600 · hold 1.5s · close 200",
+  "params": [
+    {
+      "k": "Open",
+      "v": "body height 0→156 · 300ms default"
+    },
+    {
+      "k": "Arrow",
+      "v": "rotate 45°→135° · 200ms"
+    },
+    {
+      "k": "Cycle",
+      "v": "y -52 · 600ms · middle scale 1.2→1"
+    },
+    {
+      "k": "Color",
+      "v": "#0e0e10 ↔ #9a9a93 · 600ms linear"
+    },
+    {
+      "k": "Hold",
+      "v": "1500ms then repeat"
+    },
+    {
+      "k": "Close",
+      "v": "height→0 · 200ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Talk Chinese › 交互文档 › 旧版文档 › 动效标注 › 首页：课程展开/轮播（2025-05-07）",
+  "code": "body.animate([{height:'0px'},{height:'156px'}],{duration:300,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});\narrow.animate([{transform:'rotate(45deg)'},{transform:'rotate(135deg)'}],{duration:200,fill:'both'});\n// 轮播一格：中间行 1.2→1 并变深，下一行 1→1.2 变浅，上一行上移 52px\nnext.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-52px) scale(1.2)'}],\n  {duration:600,delay:300,easing:'cubic-bezier(.25,.1,.25,1)',fill:'both'});"
+}

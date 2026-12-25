@@ -1,0 +1,32 @@
+{
+  "number": 27,
+  "id": "press",
+  "zh": "按钮按压缩放",
+  "en": "Button press scale",
+  "cat": "button",
+  "goalZh": "按下按钮时向中心缩小，松开或取消后恢复原尺寸。",
+  "goalEn": "Scale the button down on press and restore it on release or cancellation.",
+  "specZh": "文档标注 1 → 0.9 → 1 · 100 / 200ms",
+  "specEn": "D44 · 1 → .9 → 1 · 100 / 200ms",
+  "params": [
+    {
+      "k": "按下",
+      "v": "D44 建议缩至 0.9，100ms。"
+    },
+    {
+      "k": "还原",
+      "v": "200ms，松开或取消时复位。"
+    },
+    {
+      "k": "原片",
+      "v": "两段浮动按钮录像中，按钮可见宽度约从 120 缩至 96px，约为 0.8 倍。第 2 段回弹略过原尺寸。"
+    },
+    {
+      "k": "复用",
+      "v": "只缩放按钮的视觉层，触摸区域保持不变。按下后滑出也要复位。"
+    }
+  ],
+  "duration": 2.8833,
+  "source": "1 交互库 › 3、输入控件 › 按钮",
+  "code": ".button-face { transition: transform 200ms ease-out; }\nbutton:active .button-face { transform: scale(.9); transition-duration: 100ms; }"
+}

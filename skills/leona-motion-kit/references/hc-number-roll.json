@@ -1,0 +1,29 @@
+{
+  "number": 16,
+  "id": "hc-number-roll",
+  "zh": "扫描数字滚动 30.45→0",
+  "en": "Scan Counter Roll",
+  "cat": "data",
+  "goalZh": "数字 700ms 从 30.45 滚到 0，说明文字同时淡入",
+  "goalEn": "a counter falling from 30.45 to 0 in 700ms while the caption fades in",
+  "specZh": "30.45→0 700 · 文案 400",
+  "specEn": "30.45→0 700 (.25,.1)(.25,1) · copy 400",
+  "params": [
+    {
+      "k": "Number",
+      "v": "30.45→0 · 1100–1800ms · 700ms · (.25,.1)(.25,1)"
+    },
+    {
+      "k": "Guide variant",
+      "v": "30.45→0 · 800–1300ms · 500ms"
+    },
+    {
+      "k": "Copy",
+      "v": "文字和按钮 Opacity 0→1 · 0–400ms · 400ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "HyCleaner › 交互文档 › 功能页面 › HyCleaner-扫描完成 / 引导页",
+  "code": "// 700ms，ease (.25,.1)(.25,1) 近似\nt=performance.now();\nrequestAnimationFrame(function tick(now){\n  const p=Math.min(1,(now-t)/700), e=1-Math.pow(1-p,2);\n  num.textContent=(30.45*(1-e)).toFixed(2);\n  if(p<1) requestAnimationFrame(tick);\n});"
+}

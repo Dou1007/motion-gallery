@@ -1,0 +1,21 @@
+{
+  "number": 66,
+  "id": "td-gooey-plus-menu",
+  "zh": "粘性加号菜单（Pro）",
+  "en": "Gooey plus menu",
+  "cat": "button",
+  "goalZh": "液体分裂成扇形操作",
+  "goalEn": "Liquid split into a fan of actions",
+  "specZh": "液体分裂成扇形操作",
+  "specEn": "Liquid split into a fan of actions",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Gooey plus menu",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=gooey-plus-menu */\n"
+}

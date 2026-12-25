@@ -1,0 +1,61 @@
+{
+  "number": 75,
+  "id": "td-number-pop-in",
+  "zh": "数字弹入",
+  "en": "Number pop-in",
+  "cat": "data",
+  "goalZh": "数字在 3D 鼓上弹跳切换",
+  "goalEn": "Digits swap on a 3D drum with a bounce",
+  "specZh": "数字在 3D 鼓上弹跳切换",
+  "specEn": "Digits swap on a 3D drum with a bounce",
+  "params": [
+    {
+      "k": "digit-dur",
+      "v": "600ms"
+    },
+    {
+      "k": "digit-exit-dur",
+      "v": "155ms"
+    },
+    {
+      "k": "digit-enter-delay",
+      "v": "50ms"
+    },
+    {
+      "k": "digit-stagger",
+      "v": "40ms"
+    },
+    {
+      "k": "digit-distance",
+      "v": "0.52em"
+    },
+    {
+      "k": "digit-exit-distance",
+      "v": "0.52em"
+    },
+    {
+      "k": "digit-blur",
+      "v": "max(0.067em, 0.171em - 2.1px)"
+    },
+    {
+      "k": "digit-lift",
+      "v": "0.125em"
+    },
+    {
+      "k": "digit-start-scale",
+      "v": "0.7"
+    },
+    {
+      "k": "digit-peak",
+      "v": "1.03"
+    },
+    {
+      "k": "digit-i",
+      "v": "1"
+    }
+  ],
+  "duration": 0.6,
+  "anchor": "center",
+  "source": "Transitions.dev › Texts › Number pop-in",
+  "code": "/* Transitions.dev — Number pop-in */\n\n/*\n  Usage:\n    <span class=\"t-digit-group is-animating\">\n      <span class=\"t-digit\" data-same>1</span>\n      <span class=\"t-digit-slot\">\n        <span class=\"t-digit-old\" aria-hidden=\"true\">2</span>\n        <span class=\"t-digit\">3</span>\n      </span>\n      <span class=\"t-digit-slot\" data-stagger=\"1\">\n        <span class=\"t-digit-old\" aria-hidden=\"true\">4</span>\n        <span class=\"t-digit\">5</span>\n      </span>\n    </span>\n\n  Each changed digit gets a .t-digit-slot holding the old digit\n  (leaves upward) and the new one (rises just after it, pulls back,\n  springs into place past 100%). --digit-dur covers anticipation and\n  spring.\n\n  Replay:\n    - Remove `.is-animating`, re-render the digits, force a reflow,\n      then re-add `.is-animating`.\n    - Use data-stagger=\"1\", \"2\" on a slot to delay it by\n      `n * var(--digit-stagger)`.\n    - Mark the leading digits the old and new number share with\n      data-same: they stay still and only the changed digits swap\n      (1,299 to 1,305: \"1,\" stays, \"305\" swaps).\n\n  Sizes: distances are in em and --digit-blur is a curve on the font\n  size, so the motion fits any number size with no changes.\n*/\n\n:root {\n  --digit-dur: 600ms;\n  --digit-exit-dur: 155ms;\n  --digit-enter-delay: 50ms;\n  --digit-stagger: 40ms;\n  --digit-distance: 0.52em;\n  --digit-exit-distance: 0.52em;\n  --digit-blur: max(0.067em, 0.171em - 2.1px);\n  --digit-lift: 0.125em;\n  --digit-start-scale: 0.7;\n  --digit-peak: 1.03;\n}\n\n.t-digit-group { display: inline-flex; align-items: baseline; }\n.t-digit-slot { position: relative; display: inline-block; }\n.t-digit-old { position: absolute; inset: 0; text-align: center; pointer-events: none; }\n.t-digit { display: inline-block; will-change: transform, opacity, filter; }\n.t-digit-group.is-animating .t-digit {\n  animation: t-digit-in var(--digit-dur) linear both;\n  animation-delay: calc(var(--digit-stagger) * var(--digit-i, 0) + var(--digit-enter-delay));\n}\n.t-digit-group.is-animating .t-digit-old {\n  animation: t-digit-out var(--digit-exit-dur) linear both;\n  animation-delay: calc(var(--digit-stagger) * var(--digit-i, 0));\n}\n.t-digit-group.is-animating [data-stagger=\"1\"] { --digit-i: 1; }\n.t-digit-group.is-animating [data-stagger=\"2\"] { --digit-i: 2; }\n/* Digits that did not change (the leading ones the old and new number\n   share) stay still; only the digits that changed swap. */\n.t-digit-group.is-animating .t-digit[data-same] { animation: none; }\n\n@keyframes t-digit-in {\n  0% { transform: translateY(calc(var(--digit-distance) * 1 + var(--digit-lift) * 0)) scale(var(--digit-start-scale)); opacity: 0; filter: blur(calc(var(--digit-blur) * 1)); }\n  5% { transform: translateY(calc(var(--digit-distance) * 0.941 + var(--digit-lift) * 0.216)) scale(var(--digit-start-scale)); opacity: 0.059; filter: blur(calc(var(--digit-blur) * 1)); }\n  10% { transform: translateY(calc(var(--digit-distance) * 0.755 + var(--digit-lift) * 0.648)) scale(var(--digit-start-scale)); opacity: 0.245; filter: blur(calc(var(--digit-blur) * 1)); }\n  15% { transform: translateY(calc(var(--digit-distance) * 0.475 + var(--digit-lift) * 0.972)) scale(var(--digit-start-scale)); opacity: 0.525; filter: blur(calc(var(--digit-blur) * 1)); }\n  20% { transform: translateY(calc(var(--digit-distance) * 0.206 + var(--digit-lift) * 0.792)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.792)); opacity: 0.794; filter: blur(calc(var(--digit-blur) * 0.9)); }\n  25% { transform: translateY(calc(var(--digit-distance) * 0.041 + var(--digit-lift) * 0.392)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.392)); opacity: 0.959; filter: blur(calc(var(--digit-blur) * 0.75)); }\n  30% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.033)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.033)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.6)); }\n  35% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.194)) scale(calc(1 + (var(--digit-peak) - 1) * 0.711)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.45)); }\n  40% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.272)) scale(calc(1 + (var(--digit-peak) - 1) * 0.997)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.3)); }\n  45% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.238)) scale(calc(1 + (var(--digit-peak) - 1) * 0.87)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.15)); }\n  50% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.146)) scale(calc(1 + (var(--digit-peak) - 1) * 0.535)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  55% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.05)) scale(calc(1 + (var(--digit-peak) - 1) * 0.183)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  60% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.019)) scale(calc(1 + (var(--digit-peak) - 1) * -0.069)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  65% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.05)) scale(calc(1 + (var(--digit-peak) - 1) * -0.185)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  70% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.051)) scale(calc(1 + (var(--digit-peak) - 1) * -0.187)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  75% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.035)) scale(calc(1 + (var(--digit-peak) - 1) * -0.128)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  80% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.016)) scale(calc(1 + (var(--digit-peak) - 1) * -0.057)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  85% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0.002)) scale(calc(1 + (var(--digit-peak) - 1) * -0.007)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  90% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.004)) scale(calc(1 + (var(--digit-peak) - 1) * 0.013)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  95% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * -0.003)) scale(calc(1 + (var(--digit-peak) - 1) * 0.011)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  100% { transform: translateY(calc(var(--digit-distance) * 0 + var(--digit-lift) * 0)) scale(1); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n}\n@keyframes t-digit-out {\n  0% { transform: translateY(calc(var(--digit-exit-distance) * 0)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0)); }\n  10% { transform: translateY(calc(var(--digit-exit-distance) * -0.009)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.009)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.009)); }\n  20% { transform: translateY(calc(var(--digit-exit-distance) * -0.042)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.042)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.042)); }\n  30% { transform: translateY(calc(var(--digit-exit-distance) * -0.112)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.112)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.112)); }\n  40% { transform: translateY(calc(var(--digit-exit-distance) * -0.252)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.252)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.252)); }\n  50% { transform: translateY(calc(var(--digit-exit-distance) * -0.5)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.5)); opacity: 0.833; filter: blur(calc(var(--digit-blur) * 0.5)); }\n  60% { transform: translateY(calc(var(--digit-exit-distance) * -0.748)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.748)); opacity: 0.42; filter: blur(calc(var(--digit-blur) * 0.748)); }\n  70% { transform: translateY(calc(var(--digit-exit-distance) * -0.888)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.888)); opacity: 0.187; filter: blur(calc(var(--digit-blur) * 0.888)); }\n  80% { transform: translateY(calc(var(--digit-exit-distance) * -0.958)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.958)); opacity: 0.069; filter: blur(calc(var(--digit-blur) * 0.958)); }\n  90% { transform: translateY(calc(var(--digit-exit-distance) * -0.991)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.991)); opacity: 0.015; filter: blur(calc(var(--digit-blur) * 0.991)); }\n  100% { transform: translateY(calc(var(--digit-exit-distance) * -1)) scale(calc(1 + (var(--digit-start-scale) - 1) * 1)); opacity: 0; filter: blur(calc(var(--digit-blur) * 1)); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-digit-group .t-digit { animation: none !important; }\n  .t-digit-group .t-digit-old { display: none; }\n}"
+}

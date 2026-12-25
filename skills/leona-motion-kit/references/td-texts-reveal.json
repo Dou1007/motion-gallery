@@ -1,0 +1,37 @@
+{
+  "number": 30,
+  "id": "td-texts-reveal",
+  "zh": "文字揭示",
+  "en": "Texts reveal",
+  "cat": "text",
+  "goalZh": "两行文字错峰上升",
+  "goalEn": "Two lines rise with offset stagger",
+  "specZh": "两行文字错峰上升",
+  "specEn": "Two lines rise with offset stagger",
+  "params": [
+    {
+      "k": "stagger-dur",
+      "v": "500ms"
+    },
+    {
+      "k": "stagger-distance",
+      "v": "12px"
+    },
+    {
+      "k": "stagger-stagger",
+      "v": "40ms"
+    },
+    {
+      "k": "stagger-blur",
+      "v": "3px"
+    },
+    {
+      "k": "stagger-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.5,
+  "anchor": "center",
+  "source": "Transitions.dev › Texts › Texts reveal",
+  "code": "/* Transitions.dev — Texts reveal */\n\n/*\n  Usage:\n    <div class=\"t-stagger\">\n      <strong class=\"t-stagger-line t-stagger-line--1\">…</strong>\n      <span class=\"t-stagger-line t-stagger-line--2\">…</span>\n    </div>\n\n  State:\n    - Add `.is-shown` to play the staggered entrance.\n    - Add `.is-hiding` (and remove `.is-shown`) to fade\n      out in place over a short 200ms — independent of the\n      entrance timing so the exit doesn't replay the stagger.\n\n  Add more lines by adding `.t-stagger-line--N` with\n  `transition-delay: calc(var(--stagger-stagger) * (N - 1))`.\n*/\n\n:root {\n  --stagger-dur: 500ms;\n  --stagger-distance: 12px;\n  --stagger-stagger: 40ms;\n  --stagger-blur: 3px;\n  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* Lines start translated down + blurred + invisible; .is-shown\n   on the parent flips them to their resting state. The second\n   line's transition-delay holds it back by --stagger-stagger\n   so the eye lands on the headline first. */\n.t-stagger-line {\n  display: block;\n  opacity: 0;\n  transform: translateY(var(--stagger-distance));\n  filter: blur(var(--stagger-blur));\n  transition:\n    opacity   var(--stagger-dur) var(--stagger-ease),\n    transform var(--stagger-dur) var(--stagger-ease),\n    filter    var(--stagger-dur) var(--stagger-ease);\n  will-change: transform, opacity, filter;\n}\n.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }\n\n.t-stagger.is-shown .t-stagger-line {\n  opacity: 1;\n  transform: translateY(0);\n  filter: blur(0);\n}\n/* Exit decouples from the stagger: same fade for every line,\n   no Y return, no blur — so the disappearance reads as a\n   single quiet fade instead of a reverse reveal. */\n.t-stagger.is-hiding .t-stagger-line {\n  opacity: 0;\n  transform: translateY(0);\n  filter: blur(0);\n  transition:\n    opacity 200ms ease,\n    transform 0s linear,\n    filter 0s linear;\n  transition-delay: 0s;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-stagger-line { transition: none !important; }\n}"
+}

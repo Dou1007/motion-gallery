@@ -1,0 +1,53 @@
+{
+  "number": 58,
+  "id": "td-file-dropzone",
+  "zh": "文件拖放上传",
+  "en": "File dropzone",
+  "cat": "feedback",
+  "goalZh": "拖入、上传，然后安静地打勾",
+  "goalEn": "Drag over, upload, then a quiet check",
+  "specZh": "拖入、上传，然后安静地打勾",
+  "specEn": "Drag over, upload, then a quiet check",
+  "params": [
+    {
+      "k": "dropzone-dur",
+      "v": "150ms"
+    },
+    {
+      "k": "dropzone-scale",
+      "v": "1.01"
+    },
+    {
+      "k": "dropzone-lift",
+      "v": "3px"
+    },
+    {
+      "k": "dropzone-upload",
+      "v": "1200ms"
+    },
+    {
+      "k": "dropzone-swap",
+      "v": "200ms"
+    },
+    {
+      "k": "dropzone-row-in",
+      "v": "250ms"
+    },
+    {
+      "k": "dropzone-row-out",
+      "v": "150ms"
+    },
+    {
+      "k": "dropzone-row-distance",
+      "v": "4px"
+    },
+    {
+      "k": "dropzone-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 1.2,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › File dropzone",
+  "code": "/* Transitions.dev — File dropzone */\n\n/*\n  Usage:\n    <div class=\"t-dropzone\" role=\"button\" tabindex=\"0\">\n      <span class=\"t-dropzone-icon\"><svg><!-- upload --></svg></span>\n      <span>Drop files to upload</span>\n    </div>\n    <div class=\"t-dropzone-files\">\n      <div class=\"t-dropzone-file\" data-state=\"open\">\n        <div class=\"t-dropzone-row\">\n          <svg><!-- file --></svg>\n          <div class=\"t-dropzone-meta\">\n            <div class=\"t-dropzone-name\">brand-guide.pdf</div>\n            <div class=\"t-dropzone-bar\"><i></i></div>\n          </div>\n          <div class=\"t-dropzone-status\">\n            <span class=\"t-dropzone-pct\">0%</span>\n            <span class=\"t-dropzone-check\"><svg><!-- check --></svg></span>\n          </div>\n        </div>\n      </div>\n    </div>\n\n  Set `data-drag-over` on the zone while a file is over it (dragenter\n  on, dragleave off): the border darkens, the zone grows a hair and the\n  icon lifts.\n\n  Each upload appends a `.t-dropzone-file` with data-state=\"closed\" and\n  flips it to \"open\" two frames later, so it fades and nudges down into\n  the slot. The previous file goes to \"closed\" at the same time and is\n  removed once it has faded. The slot has a fixed height and files stack\n  in it, so the zone and the row never shift.\n\n  JS writes the bar's `scale` every frame for --dropzone-upload. When it\n  reaches 100% set `data-done` on the file: the bar folds away so the\n  name settles to the centre, and the percentage cross-blurs into the\n  check.\n*/\n\n:root {\n  --dropzone-dur: 150ms;\n  --dropzone-scale: 1.01;\n  --dropzone-lift: 3px;\n  --dropzone-upload: 1200ms;\n  --dropzone-swap: 200ms;\n  --dropzone-row-in: 250ms;\n  --dropzone-row-out: 150ms;\n  --dropzone-row-distance: 4px;\n  --dropzone-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-dropzone {\n  height: 132px;\n  border-radius: 16px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  border: 1.5px dashed rgba(0, 0, 0, 0.14);\n  cursor: pointer;\n  transition:\n    border-color var(--dropzone-dur) ease,\n    background-color var(--dropzone-dur) ease,\n    scale var(--dropzone-dur) var(--dropzone-ease);\n}\n/* A file is over the zone: border darkens, zone grows a hair. */\n.t-dropzone[data-drag-over] {\n  border-color: #17181c;\n  background: rgba(0, 0, 0, 0.04);\n  scale: var(--dropzone-scale);\n}\n.t-dropzone-icon {\n  display: grid;\n  place-items: center;\n  transition: translate var(--dropzone-dur) var(--dropzone-ease);\n}\n.t-dropzone[data-drag-over] .t-dropzone-icon {\n  translate: 0 calc(var(--dropzone-lift) * -1);\n}\n\n/* A fixed slot the file rows stack in, so nothing around them moves.\n   The negative margin cancels the file padding kept for the shadow. */\n.t-dropzone-files {\n  position: relative;\n  height: 50px;\n  margin: -3px;\n}\n.t-dropzone-file {\n  position: absolute;\n  inset: 0;\n  padding: 3px;\n  overflow: hidden;\n}\n.t-dropzone-row {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  height: 44px;\n  padding: 0 14px;\n  border-radius: 16px;\n  background: #fff;\n  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 3px rgba(0, 0, 0, 0.04);\n  transition:\n    opacity var(--dropzone-row-in) var(--dropzone-ease),\n    translate var(--dropzone-row-in) var(--dropzone-ease);\n}\n/* New rows start here and open a frame later; old rows leave from here. */\n.t-dropzone-file[data-state=\"closed\"] .t-dropzone-row {\n  opacity: 0;\n  translate: 0 calc(var(--dropzone-row-distance) * -1);\n  transition:\n    opacity var(--dropzone-row-out) ease-out,\n    translate var(--dropzone-row-out) ease-out;\n}\n.t-dropzone-meta {\n  flex: 1;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 5px;\n}\n.t-dropzone-bar {\n  height: 3px;\n  border-radius: 3px;\n  background: #e8e8ea;\n  overflow: hidden;\n  transition:\n    opacity var(--dropzone-swap) ease,\n    height var(--dropzone-swap) var(--dropzone-ease),\n    margin-top var(--dropzone-swap) var(--dropzone-ease);\n}\n.t-dropzone-bar i {\n  display: block;\n  height: 100%;\n  background: #17181c;\n  transform-origin: left;\n  scale: 0 1;\n}\n/* Done: the bar folds away so the name settles to the centre. */\n.t-dropzone-file[data-done] .t-dropzone-bar {\n  opacity: 0;\n  height: 0;\n  margin-top: -5px;\n}\n.t-dropzone-status {\n  position: relative;\n  width: 18px;\n  height: 18px;\n  flex: none;\n}\n.t-dropzone-status > * {\n  position: absolute;\n  inset: 0;\n  display: grid;\n  place-items: center;\n  transition:\n    opacity var(--dropzone-swap) ease-in-out,\n    scale var(--dropzone-swap) ease-in-out,\n    filter var(--dropzone-swap) ease-in-out;\n}\n.t-dropzone-pct {\n  font-size: 9.5px;\n  font-variant-numeric: tabular-nums;\n}\n.t-dropzone-status .t-dropzone-check { opacity: 0; scale: 0.5; filter: blur(2px); }\n.t-dropzone-file[data-done] .t-dropzone-check { opacity: 1; scale: 1; filter: blur(0); }\n.t-dropzone-file[data-done] .t-dropzone-pct { opacity: 0; scale: 0.5; filter: blur(2px); }\n\n/* Reduced motion: keep the fades and colour changes, drop the movement. */\n@media (prefers-reduced-motion: reduce) {\n  .t-dropzone,\n  .t-dropzone-icon,\n  .t-dropzone-row,\n  .t-dropzone-bar,\n  .t-dropzone-status > * {\n    transition-property: opacity, border-color, background-color !important;\n  }\n  .t-dropzone[data-drag-over] { scale: 1; }\n  .t-dropzone[data-drag-over] .t-dropzone-icon,\n  .t-dropzone-file[data-state=\"closed\"] .t-dropzone-row { translate: none; }\n}"
+}

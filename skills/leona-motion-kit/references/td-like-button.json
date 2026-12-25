@@ -1,0 +1,49 @@
+{
+  "number": 72,
+  "id": "td-like-button",
+  "zh": "点赞按钮",
+  "en": "Like button",
+  "cat": "button",
+  "goalZh": "心形填充并迸发粒子",
+  "goalEn": "Heart fills and bursts particles",
+  "specZh": "心形填充并迸发粒子",
+  "specEn": "Heart fills and bursts particles",
+  "params": [
+    {
+      "k": "like-color",
+      "v": "#f40051"
+    },
+    {
+      "k": "like-fill",
+      "v": "150ms"
+    },
+    {
+      "k": "like-pop",
+      "v": "350ms"
+    },
+    {
+      "k": "like-pop-ease",
+      "v": "cubic-bezier(0.34, 1.96, 0.64, 1)"
+    },
+    {
+      "k": "like-particle-dur",
+      "v": "600ms"
+    },
+    {
+      "k": "like-particle-dist",
+      "v": "20px"
+    },
+    {
+      "k": "like-particle-size",
+      "v": "2.5px"
+    },
+    {
+      "k": "like-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.6,
+  "anchor": "center",
+  "source": "Transitions.dev › Effects › Like button",
+  "code": "/* Transitions.dev — Like button */\n\n/*\n  Usage:\n    <button class=\"t-like\" data-liked=\"false\">\n      <span class=\"t-like-icon\"><svg class=\"t-like-heart\">…</svg></span>\n      <span class=\"t-like-particles\"><i></i>…8 total…<i></i></span>\n      Like\n    </button>\n\n  Toggle `data-liked` to fill the heart + spring-pop it. Add\n  `.is-bursting` (then remove it after the particle duration)\n  to fire the burst; set each dot's --px/--py/--pdur/--pdelay/\n  --p-end-scale/--psize in JS per like for an organic spray.\n*/\n\n:root {\n  --like-color: #f40051;\n  --like-fill: 150ms;\n  --like-pop: 350ms;\n  --like-pop-ease: cubic-bezier(0.34, 1.96, 0.64, 1);\n  --like-particle-dur: 600ms;\n  --like-particle-dist: 20px;\n  --like-particle-size: 2.5px;\n  --like-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-like-heart { color: currentColor; transition: color var(--like-fill) var(--like-ease); }\n.t-like-heart path {\n  fill: transparent; stroke: currentColor;\n  transition: fill var(--like-fill) var(--like-ease), stroke var(--like-fill) var(--like-ease);\n}\n.t-like[data-liked=\"true\"] .t-like-heart { color: var(--like-color); }\n.t-like[data-liked=\"true\"] .t-like-heart path { fill: currentColor; }\n/* Pop scale lives on an HTML wrapper, never the <svg> itself:\n   transforming an inline SVG makes Chromium rasterise it at 1×\n   (pixelated on hi-DPI). Wrapping keeps the vector crisp. */\n.t-like[data-liked=\"true\"] .t-like-icon { animation: t-like-pop var(--like-pop) var(--like-pop-ease); }\n@keyframes t-like-pop { 0% { transform: scale(1); } 30% { transform: scale(0.82); } 100% { transform: scale(1); } }\n\n/* Particle burst — 8 dots flung along per-particle vectors. */\n.t-like-particles { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; color: var(--like-color); }\n.t-like-particles i {\n  position: absolute;\n  left: calc(var(--like-particle-size) * var(--psize, 1) / -2);\n  top: calc(var(--like-particle-size) * var(--psize, 1) / -2);\n  width: calc(var(--like-particle-size) * var(--psize, 1));\n  height: calc(var(--like-particle-size) * var(--psize, 1));\n  border-radius: 50%; background: currentColor; opacity: 0;\n}\n@keyframes t-like-burst {\n  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }\n  20%  { opacity: 1; transform: translate(calc(var(--px) * 0.25), calc(var(--py) * 0.25)) scale(1); }\n  100% { opacity: 0; transform: translate(var(--px), var(--py)) scale(var(--p-end-scale, 0.6)); }\n}\n.t-like.is-bursting .t-like-particles i {\n  animation: t-like-burst var(--pdur, var(--like-particle-dur)) ease-out var(--pdelay, 0ms) forwards;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-like-icon, .t-like-particles i { animation: none !important; }\n}"
+}

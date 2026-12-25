@@ -1,0 +1,33 @@
+{
+  "number": 33,
+  "id": "sp-crown-success",
+  "zh": "皇冠购买成功",
+  "en": "Crown Success",
+  "cat": "celebration",
+  "goalZh": "皇冠掉下来、星光向外炸一圈，再上购买成功文案和按钮",
+  "goalEn": "a crown dropping in with a spark ring, then the success copy and OK button arriving",
+  "specZh": "皇冠 460 弹性 · 8 点星光 640 错 28 · 文案 380 · 按钮 300",
+  "specEn": "crown 460 spring · 8 sparks 640 stagger 28 · copy 380 · button 300",
+  "params": [
+    {
+      "k": "Crown",
+      "v": "y -48 → 0 · scale .55→1.12→1 · 460ms spring"
+    },
+    {
+      "k": "Sparks",
+      "v": "8 dots · 640ms · stagger 28ms"
+    },
+    {
+      "k": "Copy",
+      "v": "y +12 → 0 · 380ms · 380/480ms"
+    },
+    {
+      "k": "Button",
+      "v": "scale .92 → 1 · 300ms spring"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "ShopSpark › 商业化 · 动效设计 › vip 挽留弹窗（购买成功）",
+  "code": "crown.animate([\n  {opacity:0,transform:'translateY(-48px) scale(.55)'},\n  {opacity:1,transform:'translateY(0) scale(1.12)',offset:.72},\n  {opacity:1,transform:'translateY(0) scale(1)'}\n],{duration:460,delay:180,easing:'cubic-bezier(.3,1.5,.5,1)'});\nsparks.forEach((s,i)=>s.animate([\n  {opacity:0,transform:'translate('+dx+'px,'+dy+'px) scale(.2)'},\n  {opacity:1,offset:.45,transform:'translate('+dx*.3+'px,'+dy*.3+'px) scale(1.15)'},\n  {opacity:0,transform:'translate(0,0) scale(.5)'}\n],{duration:640,delay:260+i*28,easing:'cubic-bezier(.2,.6,.3,1)'}));"
+}

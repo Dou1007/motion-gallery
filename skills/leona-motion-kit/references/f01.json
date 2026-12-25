@@ -1,0 +1,28 @@
+{
+  "number": 18,
+  "id": "f01",
+  "zh": "输入框轻微抖动",
+  "en": "Subtle input shake",
+  "cat": "feedback",
+  "goalZh": "校验失败时，输入框左右抖动，幅度逐次减小，最后回到原位。",
+  "goalEn": "Shake the invalid field with decreasing amplitude, then return to its starting position.",
+  "specZh": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
+  "specEn": "420ms · X −10 → +9 → −6 → +4 → −2 → 0",
+  "params": [
+    {
+      "k": "位移",
+      "v": "0、45、130、210、285、350、420ms 对应 0、−10、9、−6、4、−2、0px。"
+    },
+    {
+      "k": "曲线",
+      "v": "首段 ease-out，后续 ease-in-out。"
+    },
+    {
+      "k": "复用",
+      "v": "仅在校验失败时触发一次，保留错误说明和输入焦点。"
+    }
+  ],
+  "duration": 2,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* 验证码输入框 · 778:34629 */\n@property --translateX-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } transform: var(--motion-layout-transform, translate(0px)) translateX(var(--translateX-transform, 0px)); transform-origin: 50% 50%; animation: kf_778_34629_translateX_0 2s linear; animation-iteration-count: infinite; @keyframes kf_778_34629_translateX_0 { 0% { animation-timing-function: ease-out; --translateX-transform: 0px; } 2.25% { animation-timing-function: ease-in-out; --translateX-transform: -10px; } 6.5% { animation-timing-function: ease-in-out; --translateX-transform: 9px; } 10.5% { animation-timing-function: ease-in-out; --translateX-transform: -6px; } 14.25% { animation-timing-function: ease-in-out; --translateX-transform: 4px; } 17.5% { animation-timing-function: ease-in-out; --translateX-transform: -2px; } 21% { --translateX-transform: 0px; } 100% { --translateX-transform: 0px; } }"
+}

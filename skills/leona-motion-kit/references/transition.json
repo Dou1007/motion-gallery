@@ -1,0 +1,29 @@
+{
+  "number": 7,
+  "id": "transition",
+  "zh": "页面转场",
+  "en": "Page Transition",
+  "cat": "page",
+  "goalZh": "两段式转场：旧页先走，新页再逐级铺",
+  "goalEn": "a two-stage page transition: old page out, then new page in",
+  "specZh": "旧页 600+100 · 淡出 300 · 新页错 100",
+  "specEn": "old out 600+100ms · fade 300 · new 100ms apart",
+  "params": [
+    {
+      "k": "Old out",
+      "v": "y -120pt 600ms + 100ms stagger"
+    },
+    {
+      "k": "Fade",
+      "v": "300ms at 1500ms"
+    },
+    {
+      "k": "New in",
+      "v": "100ms apart from 1500ms"
+    }
+  ],
+  "duration": 3,
+  "anchor": "full",
+  "source": "Catzy › 旅行 › 旅行转场改版",
+  "code": "oldItems.forEach((el,i)=>el.animate(\n  [{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-16px)'}],\n  {duration:400,delay:i*100,easing:'cubic-bezier(0,0,0,1)',fill:'both'}));\nnewItems.forEach((el,i)=>el.animate(\n  [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],\n  {duration:600,delay:900+i*100,easing:'cubic-bezier(0,0,0,1)',fill:'both'}));"
+}

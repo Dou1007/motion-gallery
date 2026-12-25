@@ -1,0 +1,21 @@
+{
+  "number": 53,
+  "id": "td-image-generation-placeholder",
+  "zh": "图像生成占位（Pro）",
+  "en": "Image generation placeholder",
+  "cat": "loading",
+  "goalZh": "点状噪声唤醒，然后解析成图",
+  "goalEn": "Dot noise wakes, then resolves into the image",
+  "specZh": "点状噪声唤醒，然后解析成图",
+  "specEn": "Dot noise wakes, then resolves into the image",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Image generation placeholder",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=image-generation-placeholder */\n"
+}

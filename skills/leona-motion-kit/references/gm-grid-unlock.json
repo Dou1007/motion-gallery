@@ -1,0 +1,33 @@
+{
+  "number": 40,
+  "id": "gm-grid-unlock",
+  "zh": "九宫格逐个清晰",
+  "en": "Grid De-blur Stagger",
+  "cat": "list",
+  "goalZh": "九宫格从 30px 虚焦里一格一格变清楚",
+  "goalEn": "nine tiles coming into focus one after another out of a 30px blur",
+  "specZh": "blur 30→0 400 · 透明度 .35→1 · 错 100ms · 曲线 (.25,.03)(.25,1)",
+  "specEn": "blur 30→0 400 · opacity .35→1 · stagger 100 · curve (.25,.03)(.25,1)",
+  "params": [
+    {
+      "k": "Blur",
+      "v": "30px → 0 · 400ms"
+    },
+    {
+      "k": "Opacity",
+      "v": ".35 → 1 · same 400ms"
+    },
+    {
+      "k": "Stagger",
+      "v": "100ms per tile · start 600ms"
+    },
+    {
+      "k": "Curve",
+      "v": "(.25,.03)(.25,1)"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Guma › Leona › 九宫格解锁",
+  "code": "tiles.forEach((t,i)=>t.animate(\n  [{filter:'blur(30px)',opacity:.35},{filter:'blur(0)',opacity:1}],\n  {duration:400,delay:600+i*100,easing:'cubic-bezier(.25,.03,.25,1)',fill:'both'}));"
+}

@@ -1,0 +1,37 @@
+{
+  "number": 19,
+  "id": "fj-bubble-pop",
+  "zh": "气泡弹窗 · 两段回弹",
+  "en": "Bubble Pop · Double Bounce",
+  "cat": "overlay",
+  "goalZh": "气泡弹窗弹出：先冲到 1.05 再回压 .97 落到 1，停 2 秒后放大淡出",
+  "goalEn": "a speech bubble popping in: overshoot to 1.05, dip to .97, settle at 1, then swell and fade out",
+  "specZh": "0→1.05 233 · .97 200 · 1 233 · 退场 200 @2133",
+  "specEn": "scale 0→1.05 233 · .97 200 · 1 233 · out 1.05/0 200 @2133",
+  "params": [
+    {
+      "k": "In",
+      "v": "scale 0 → 1.05 · 233ms · (.33,0)(.67,1)"
+    },
+    {
+      "k": "Dip",
+      "v": "1.05 → .97 · 200ms @233"
+    },
+    {
+      "k": "Settle",
+      "v": ".97 → 1 · 233ms @433"
+    },
+    {
+      "k": "Opacity",
+      "v": "0→1 / 1→.9259 / .9259→1 同拍"
+    },
+    {
+      "k": "Out",
+      "v": "1→1.05 133ms @2000 · 淡出+缩到 0 200ms @2133"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "FamJoy › Leona › 气泡弹窗",
+  "code": "b.animate([{transform:'scale(0)'},{transform:'scale(1.05)'}],{duration:233,easing:'cubic-bezier(.33,0,.67,1)',fill:'both'});\nb.animate([{transform:'scale(1.05)'},{transform:'scale(.97)'}],{duration:200,delay:233,fill:'both'});\nb.animate([{transform:'scale(.97)'},{transform:'scale(1)'}],{duration:233,delay:433,fill:'both'});\nb.animate([{transform:'scale(1)'},{transform:'scale(1.05)'}],{duration:133,delay:2000,fill:'both'});\nb.animate([{opacity:1},{opacity:0}],{duration:200,delay:2133,fill:'both'});"
+}

@@ -1,0 +1,33 @@
+{
+  "number": 1,
+  "id": "card-expand",
+  "zh": "图库缩略图展开",
+  "en": "Gallery Zoom",
+  "cat": "overlay",
+  "goalZh": "从图库缩略图原位放大到大图，再返回网格",
+  "goalEn": "a thumbnail growing into a full detail card",
+  "specZh": "缩略图原位放大 400ms · 背景淡入 600ms",
+  "specEn": "scale .425→1 + move 400ms (.2,0,0,1) · bg 600ms",
+  "params": [
+    {
+      "k": "Move",
+      "v": "scale .425→1 + x/y · 400ms · (.2,0,0,1)"
+    },
+    {
+      "k": "Backdrop",
+      "v": "opacity 0→1 · 600ms"
+    },
+    {
+      "k": "Return",
+      "v": "reverse 400ms"
+    },
+    {
+      "k": "复用",
+      "v": "按起止边界计算位移和缩放，保持图片比例，返回前重新获取原图位置。"
+    }
+  ],
+  "duration": 3,
+  "anchor": "center",
+  "source": "ShopSpark › 模版详情页 › 点击模板进入详情",
+  "code": "img.animate([\n  {transform:'translate('+dx+'px,'+dy+'px) scale(.425)',borderRadius:'10px'},\n  {transform:'translate(0,0) scale(1)',borderRadius:'14px'}\n],{duration:400,easing:'cubic-bezier(.2,0,0,1)',fill:'forwards'});"
+}

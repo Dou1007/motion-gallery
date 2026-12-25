@@ -1,0 +1,37 @@
+{
+  "number": 12,
+  "id": "l8-loading-success",
+  "zh": "圆形发送键加载与完成",
+  "en": "Send, Load and Confirm",
+  "cat": "loading",
+  "goalZh": "圆形发送按钮保持位置，箭头切换加载和成功",
+  "goalEn": "Press the circular send key, change its arrow into a spinner, then spring in a checkmark.",
+  "specZh": "按压 100 · 加载 200 @200 · 成功弹性(380,20)",
+  "specEn": "press 100 · loader 200 @200 · success spring(380,20)",
+  "params": [
+    {
+      "k": "Button",
+      "v": "Scale 1→0.85 · 100ms · then 0.85→1 · 300ms"
+    },
+    {
+      "k": "Send icon",
+      "v": "Opacity 1→0 · 200ms · @100"
+    },
+    {
+      "k": "Loader",
+      "v": "Opacity 0→1 · 200ms · @200"
+    },
+    {
+      "k": "Success",
+      "v": "Scale 0→1 · spring Tension[380] Friction[20]"
+    },
+    {
+      "k": "复用",
+      "v": "等待期间防止重复提交。只有收到成功结果才显示对勾，失败时允许重试。"
+    }
+  ],
+  "duration": null,
+  "anchor": "full",
+  "source": "Love8 › 交互文档 › 功能页面 › 相机 › Love8-相机_ 编辑功能加载中",
+  "code": "btn.animate([{transform:'scale(1)'},{transform:'scale(.85)'}],{duration:100,fill:'both'});\ncheck.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.34,1.4,.64,1)',fill:'both'});"
+}

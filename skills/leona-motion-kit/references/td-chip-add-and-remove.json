@@ -1,0 +1,45 @@
+{
+  "number": 56,
+  "id": "td-chip-add-and-remove",
+  "zh": "标签添加与移除",
+  "en": "Chip add and remove",
+  "cat": "switch",
+  "goalZh": "模糊进出，间隙跟随",
+  "goalEn": "Blurs in and out, the gap follows",
+  "specZh": "模糊进出，间隙跟随",
+  "specEn": "Blurs in and out, the gap follows",
+  "params": [
+    {
+      "k": "chips-enter",
+      "v": "200ms"
+    },
+    {
+      "k": "chips-enter-delay",
+      "v": "40ms"
+    },
+    {
+      "k": "chips-exit",
+      "v": "100ms"
+    },
+    {
+      "k": "chips-collapse",
+      "v": "180ms"
+    },
+    {
+      "k": "chips-scale",
+      "v": "0.9"
+    },
+    {
+      "k": "chips-blur",
+      "v": "3px"
+    },
+    {
+      "k": "chips-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.2,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Chip add and remove",
+  "code": "/* Transitions.dev — Chip add and remove */\n\n/*\n  Usage:\n    <div class=\"t-chips\">\n      <div class=\"t-chip-wrap\" data-state=\"open\">\n        <div class=\"t-chip-clip\">\n          <span class=\"t-chip\">Design\n            <button class=\"t-chip-x\" aria-label=\"Remove Design\">&times;</button>\n          </span>\n        </div>\n      </div>\n      <button class=\"t-chip-add\">Add</button>\n    </div>\n\n  Each chip sits in .t-chip-wrap, whose width JS sets in px from a\n  measure of .t-chip-clip (max-content). The gap then opens and\n  closes on a plain width transition, with no wrapping mid-way.\n\n  Add: insert the wrapper with data-state=\"closed\" and width 0px,\n  measure the clip, force a reflow, then set data-state=\"open\" and\n  the measured width. The chip fades, scales and unblurs in after\n  a short delay, so the gap leads.\n\n  Remove: pin the current width in px, reflow, then set\n  data-state=\"closed\" and width 0px. The chip fades out first and\n  the gap folds after it. Drop the wrapper once\n  --chips-exit + --chips-collapse has passed.\n*/\n\n:root {\n  --chips-enter: 200ms;\n  --chips-enter-delay: 40ms;\n  --chips-exit: 100ms;\n  --chips-collapse: 180ms;\n  --chips-scale: 0.9;\n  --chips-blur: 3px;\n  --chips-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n/* One line that never wraps, so only the gap moves. */\n.t-chips {\n  display: flex;\n  align-items: center;\n  flex-wrap: nowrap;\n}\n/* JS sets the width in px; the transition does the rest. */\n.t-chip-wrap {\n  flex: none;\n  overflow: hidden;\n  transition: width var(--chips-enter) var(--chips-ease);\n}\n/* Closing: the chip fades first, then the gap folds after it. */\n.t-chip-wrap[data-state=\"closed\"] {\n  transition: width var(--chips-collapse) var(--chips-ease) var(--chips-exit);\n}\n/* The right padding is the gap between chips. */\n.t-chip-clip {\n  width: max-content;\n  padding: 2px 5px 2px 1px;\n}\n.t-chip {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  height: 28px;\n  padding: 0 4px 0 10px;\n  border-radius: 14px;\n  background: #fff;\n  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 3px 0 rgba(0, 0, 0, 0.04);\n  white-space: nowrap;\n  transition:\n    opacity var(--chips-enter) var(--chips-ease) var(--chips-enter-delay),\n    scale var(--chips-enter) var(--chips-ease) var(--chips-enter-delay),\n    filter var(--chips-enter) var(--chips-ease) var(--chips-enter-delay);\n}\n.t-chip-wrap[data-state=\"closed\"] .t-chip {\n  opacity: 0;\n  scale: var(--chips-scale);\n  filter: blur(var(--chips-blur));\n  transition:\n    opacity var(--chips-exit) ease-out,\n    scale var(--chips-exit) ease-out,\n    filter var(--chips-exit) ease-out;\n}\n.t-chip-x {\n  display: grid;\n  place-items: center;\n  width: 20px;\n  height: 20px;\n  padding: 0;\n  border: 0;\n  border-radius: 10px;\n  background: transparent;\n  cursor: pointer;\n  transition: background-color 120ms ease;\n}\n.t-chip-x:hover { background: rgba(0, 0, 0, 0.04); }\n.t-chip-add { flex: none; }\n\n@media (prefers-reduced-motion: reduce) {\n  .t-chip-wrap,\n  .t-chip { transition: none !important; }\n}"
+}

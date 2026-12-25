@@ -1,11 +1,12 @@
 window.LMK = (function () {
   const STR = {
     en: {
+      ctaInstall: 'Copy Skill install prompt', installCopied: 'Copied · Paste into your AI',
       brand: 'Motion Kit', brandSub: 'Leona',
       navIndex: 'Index', navAbout: 'About',
       kicker: 'Leona · Motion index · 1266 keyframes',
       heroA: 'UI motion library', heroB: '',
-      lede: 'Explore {n} effects, preview the motion and copy a prompt for your project.',
+      lede: 'Explore {n} effects. Paste the installation prompt into your AI once, then copy a prompt from any card.',
       searchPh: 'Describe what you need — try “dialog”, “shimmer” or “3D tilt”',
       allCat: 'All types', clearSearch: 'Clear', searchGo: 'Search', ctaBrowse: 'Browse all {n} effects',
       noResults: 'No effects match', noResultsHint: 'Try a different word, or clear the search and start again.',
@@ -30,11 +31,12 @@ window.LMK = (function () {
       notFound: 'Effect not found'
     },
     zh: {
+      ctaInstall: '复制安装 Skill', installCopied: '已复制，粘贴给 AI',
       brand: '动效工具包', brandSub: 'Leona',
       navIndex: '索引', navAbout: '关于',
       kicker: 'Leona · 动效索引 · 1266 条关键帧',
       heroA: 'UI 动效库', heroB: '',
-      lede: '浏览 {n} 个动效，对照视频和动效预览，复制提示词到你的项目。',
+      lede: '浏览 {n} 组动效。首次使用，把安装指令粘贴给 AI，之后复制卡片上的调用词即可。',
       searchPh: '描述你想要的动效，例如「弹窗」「扫光」「3D 倾斜」',
       allCat: '全部分类', clearSearch: '清除', searchGo: '搜索', ctaBrowse: '浏览全部 {n} 个效果',
       noResults: '没有找到匹配的效果', noResultsHint: '换个词试试，或者清除搜索和筛选重新开始。',
@@ -112,42 +114,32 @@ window.LMK = (function () {
   };
   const catName = (c) => (isZh() ? (CAT_NAME[c] || [c, c])[1] : (CAT_NAME[c] || [c, c])[0]);
 
-  // A prompt that tells an agent to USE this skill, not to reinvent the timing.
-  function promptFor(e, meta) {
-    meta = meta || {};
+  function installPrompt() {
+    const repo = 'https://github.com/Dou1007/motion-gallery/tree/main/skills/leona-motion-kit';
+    const zip = 'https://dou1007.github.io/motion-gallery/leona-motion-kit.zip';
+    return isZh()
+      ? '请为当前 AI 环境安装 leona-motion-kit。优先使用内置 Skill 安装器安装此 GitHub 子目录：' + repo +
+        '\n也可下载并解压 ' + zip + ' ，将 leona-motion-kit 文件夹放入当前工具支持的用户 Skill 目录。只安装该 Skill，先检查内容，不运行其中的示例代码。已有同名版本时先确认再覆盖。' +
+        '\n检查 SKILL.md、references/index.md 和索引对应的 JSON 文件能否读取，告诉我安装位置及是否需要重启或新开会话。如果无法联网、写入或不支持 Skill，请说明限制和手动安装步骤。'
+      : 'Install leona-motion-kit in this AI environment using the built-in Skill installer for this GitHub directory: ' + repo +
+        '\nAlternatively extract ' + zip + ' and place its leona-motion-kit folder in your supported user skills directory. Inspect the files first. Install only this skill, do not run examples, and ask before overwriting an existing version.' +
+        '\nVerify SKILL.md, references/index.md and the indexed JSON files. Report the location and whether a restart or new session is needed. If networking, file access or skills are unavailable, explain the limitation and manual steps.';
+  }
 
-    const paramLines = e.params.map((p) => '   - ' + paramLabel(p.k) + ': ' + p.v).join('\n');
-    if (isZh()) {
-      return '用 leona-motion-kit 这个 skill，把「' + e.zh + '」这个动效做到我的项目里。\n\n' +
-        '1. 先加载 skill：调用 skill 工具，name 传 "leona-motion-kit"。\n' +
-        '2. 在 skill 里查效果 id: ' + e.id + '（' + catName(e.cat) + '）：' +
-        '分类见网站目录，细节在 references/skills-import.md, references/effects.md 与 references/flows.md。\n' +
-        '3. 动作要求：' + e.goalZh + '。如旧版条目不同，请用以下参数：\n' + paramLines + '\n' +
-        '4. 按我项目的技术栈落地：优先用 transform 和 opacity，按参数使用 SVG 或其他必要属性。\n' +
-        '   动画要能被新操作打断；prefers-reduced-motion 下只保留透明度。\n' +
-        '   不要改布局和文案。\n' +
-        '5. 动手前先问我要放在哪个页面 / 组件。\n\n' +
-        '（如果 skill 没安装，就按第 3 步的参数直接实现。）';
-    }
-    return 'Use the "leona-motion-kit" skill to build the ' + e.en + ' effect in my project.\n\n' +
-      '1. Load the skill: call the skill tool with name "leona-motion-kit".\n' +
-      '2. Look up effect id: ' + e.id + ' (' + catName(e.cat) + '): see the website catalog for categories, ' +
-      'the details in references/skills-import.md, references/effects.md and references/flows.md.\n' +
-      '3. Motion: ' + e.goalEn + '. Use these values for missing or conflicting presets:\n' + paramLines + '\n' +
-      '4. Apply it to my stack: prefer transform and opacity, using SVG or other properties as specified.\n' +
-      '   Keep it interruptible; respect prefers-reduced-motion (opacity only).\n' +
-      '   Do not change layout or copy.\n' +
-      '5. Ask me which screen / component it goes into before writing code.\n\n' +
-      '(If the skill is not installed, implement from the timings in step 3.)';
+  function promptFor(e) {
+    return isZh()
+      ? '请调用 $leona-motion-kit，在我的项目中实现「' + e.zh + '」（ID: ' + e.id + '）。读取 references/' + e.id + '.json，按其中的参数和时序适配当前组件。目标不明确时再问我。'
+      : 'Use $leona-motion-kit to implement “' + e.en + '” (ID: ' + e.id + ') in my project. Read references/' + e.id + '.json and apply its parameters and timing to the current component. Ask only if the target is unclear.';
   }
 
   function copy(text, btn, doneLabel) {
+    if (btn?.classList.contains("done")) return;
     const done = () => {
       if (!btn) return;
       const old = btn.textContent;
       btn.textContent = doneLabel || t('copied');
       btn.classList.add('done');
-      setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      setTimeout(() => { btn.textContent = btn.dataset.i18n ? t(btn.dataset.i18n) : old; btn.classList.remove('done'); }, 1600);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
@@ -161,11 +153,14 @@ window.LMK = (function () {
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    if (copied) done();
+    else window.prompt(isZh() ? '请手动复制以下指令' : 'Copy this prompt manually', text);
     document.body.removeChild(ta);
   }
 
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
 
-  return { t, isZh, setLang, mountToggle, onChange: (fn) => onChange.push(fn), promptFor, copy, paramLabel, catName, get lang() { return lang; } };
+  return { t, isZh, setLang, mountToggle, onChange: (fn) => onChange.push(fn), installPrompt, promptFor, copy, paramLabel, catName, get lang() { return lang; } };
 })();

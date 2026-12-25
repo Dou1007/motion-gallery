@@ -1,0 +1,33 @@
+{
+  "number": 9,
+  "id": "dd-share-pop",
+  "zh": "分享弹窗 · 过冲",
+  "en": "Share Pop · Overshoot",
+  "cat": "overlay",
+  "goalZh": "分享弹窗越过目标点上冲，随后吐司提示",
+  "goalEn": "a share sheet overshooting upward, then a toast",
+  "specZh": "弹窗 500/700 过冲 · 吐司 @800",
+  "specEn": "dialog 500/700 overshoot · toast @800",
+  "params": [
+    {
+      "k": "Dialog scale",
+      "v": "0.7→1 · 500ms @100 · [0.14,0.39][-0.15,1.27]"
+    },
+    {
+      "k": "Dialog Y",
+      "v": "80pt↑ · 700ms @100 · [0.52,-0.02][0.06,1.51]"
+    },
+    {
+      "k": "Opacity",
+      "v": "0→1 · 300ms @100"
+    },
+    {
+      "k": "Toast",
+      "v": "Y 20pt↑ + fade · 500/300ms @800"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "奶酪单词 › 动效标注 › 20250514-大声说出来520分享",
+  "code": ".sheet{animation:sheet-in .7s cubic-bezier(.52,-.02,.06,1.51) both}\n@keyframes sheet-in{from{opacity:0;transform:translateY(80px) scale(.7)}to{opacity:1;transform:none}}"
+}

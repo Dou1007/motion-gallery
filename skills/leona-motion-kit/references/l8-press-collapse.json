@@ -1,0 +1,29 @@
+{
+  "number": 27,
+  "id": "l8-press-collapse",
+  "zh": "按钮压扁回弹",
+  "en": "Press Collapse",
+  "cat": "button",
+  "goalZh": "操作按钮压到 0.8 再回弹，同时浮窗落下",
+  "goalEn": "an action button squashing to 0.8 then springing back while a popover drops",
+  "specZh": "缩放 1→.8（100）→1（200）· 浮窗下移 20pt 200",
+  "specEn": "scale 1→.8 (100) →1 (200) · popover 20pt 200",
+  "params": [
+    {
+      "k": "Down",
+      "v": "Scale 1→0.8 · 100ms · default"
+    },
+    {
+      "k": "Up",
+      "v": "Scale 0.8→1 · 200ms · default"
+    },
+    {
+      "k": "Popover",
+      "v": "Y 20pt↓ · 200ms + Opacity 0→1 · 100ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "bottom",
+  "source": "Love8 › 交互文档 › 控件 › 4、反馈控件 › 弹窗 › Love8-相机_功能操作浮窗",
+  "code": "btn.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:300, easing:'cubic-bezier(.25,.1,.5,1)', fill:'both'});"
+}

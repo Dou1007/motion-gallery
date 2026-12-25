@@ -1,0 +1,45 @@
+{
+  "number": 17,
+  "id": "prop-orbit",
+  "zh": "道具交互 · 贴纸环绕连击",
+  "en": "Sticker Orbit Combo",
+  "cat": "feedback",
+  "goalZh": "点击发射爱心，每颗入轨时整圈同步加速前冲约三分之一个位置，轻微放大偏转后回弹。每十次连击庆祝，30 次起基础转速另增 14%",
+  "goalEn": "Every landing pushes the whole orbit forward by one third of a slot, then rebounds. Celebrate every ten taps and increase base speed by 14% at 30.",
+  "specZh": "470ms 入轨 · 整圈加速回弹 460ms · 逢十庆祝",
+  "specEn": "470ms flight · 460ms orbit kick · burst every 10",
+  "params": [
+    {
+      "k": "Launch",
+      "v": "95ms delay · land at 470ms · 6 curved paths"
+    },
+    {
+      "k": "Orbit",
+      "v": "7 slots · 3200ms/turn · replace oldest · back size 79%"
+    },
+    {
+      "k": "Landing",
+      "v": "Each landing · 135ms +0.33 slot / scale 1.08 / tilt ≈4° · 290ms rebound · 460ms settle · tanh limit"
+    },
+    {
+      "k": "Combo",
+      "v": "±7° → ∓4° → 0° · 340ms · hide after 1s + 300ms fade"
+    },
+    {
+      "k": "Burst",
+      "v": "×10, ×20, ×30… · 120ms charge · scale .975 → 1.2 → 1 by 800ms"
+    },
+    {
+      "k": "Speed",
+      "v": "×30 and higher · 1.14×"
+    },
+    {
+      "k": "Exit",
+      "v": "10s hold + 320ms fade · reset on empty"
+    }
+  ],
+  "duration": 10.18,
+  "anchor": "full",
+  "source": "LOVE8 › 道具交互 › 贴纸环绕第七版",
+  "code": "// Each tap appends {born: performance.now(), number: combo, slot}.\n// Call advance once per frame, then orbit for each sticker.\nconst clamp=t=>Math.min(1,Math.max(0,t));\nfunction landingMotion(stickers, now) {\n  let kick = 0, stretch = 0, angle = 0;\n  for (const s of stickers) {\n    const ms = now - s.born - 470;\n    if (ms < 0 || ms >= 460) continue;\n    const wave = (t) => .5 - .5 * Math.cos(Math.PI * clamp(t));\n    const forward = wave(ms / 135);\n    const spring = wave((ms - 135) / 155);\n    const rest = wave((ms - 290) / 170);\n    kick += forward - 1.08 * spring + .08 * rest;\n    const pulse = forward - 1.2 * spring + .2 * rest;\n    stretch += pulse;\n    angle += (s.number % 2 ? 1 : -.8) * pulse;\n  }\n  return {\n    travel: .062 * Math.tanh(kick),\n    scale: 1 + .105 * Math.tanh(stretch),\n    angle: 5 * Math.tanh(angle),\n  };\n}\nlet phase=0;\nfunction advance(dt,combo,stickers,now){\n  phase += dt * Math.PI * 2 / 3200 * (combo >= 30 ? 1.14 : 1);\n  return landingMotion(stickers,now);\n}\nfunction orbit(slot,cx,cy,motion){\n  const p=phase+2*Math.PI*(slot/7+motion.travel);\n  const a=p+.085*Math.sin(2*p),z=Math.sin(a);\n  const x=96*Math.cos(a)*motion.scale,y=54*z*motion.scale;\n  const tilt=-Math.PI/22+motion.angle*Math.PI/180;\n  const c=Math.cos(tilt),s=Math.sin(tilt);\n  return {x:cx+x*c-y*s,y:cy+x*s+y*c,behind:z<0,scale:.895+.105*z};\n}"
+}

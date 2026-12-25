@@ -1,0 +1,29 @@
+{
+  "number": 41,
+  "id": "l8-ecg",
+  "zh": "心电图",
+  "en": "Heartbeat Line",
+  "cat": "data",
+  "goalZh": "一条心电图从左画到右，光点跟着笔尖走",
+  "goalEn": "a heartbeat trace drawing itself across the screen, a dot riding the tip",
+  "specZh": "描边揭示 1300 linear + 光点跟随",
+  "specEn": "stroke draw 1300 linear + dot follows",
+  "params": [
+    {
+      "k": "Draw",
+      "v": "dashoffset path长度 → 0 · 1300ms linear"
+    },
+    {
+      "k": "Dot",
+      "v": "x 0 → 300 · 1300ms linear"
+    },
+    {
+      "k": "Asset",
+      "v": "原为 Lottie（1300ms），现用 SVG 折线"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Love8 › Leona › OB页面匹配成功交互 › 心电图",
+  "code": "const len=path.getTotalLength();\npath.style.strokeDasharray=len;\npath.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:1300,easing:'linear',fill:'both'});"
+}

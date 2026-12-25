@@ -1,0 +1,32 @@
+{
+  "number": 20,
+  "id": "f04",
+  "zh": "底部面板弹性展开",
+  "en": "Bottom sheet bounce",
+  "cat": "overlay",
+  "goalZh": "短面板从底部弹出，纵向拉伸后回落。关闭时先轻微上提，再向下退出。",
+  "goalEn": "Lift a compact sheet from the bottom with a vertical stretch and rebound. Nudge it upward before dismissal.",
+  "specZh": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
+  "specEn": "Y ↑252 ↓20 ↑8pt · Scale Y .8 → 1.04 → 1",
+  "params": [
+    {
+      "k": "入场",
+      "v": "167ms 上移，接 167ms 下落和 200ms 回正。遮罩至 20%。"
+    },
+    {
+      "k": "退场",
+      "v": "2000ms 起上提 12pt，随后 167ms 下移 252pt 并淡出。"
+    },
+    {
+      "k": "原型",
+      "v": "原稿未给出有效的目标动作，播放依据为关联录屏。"
+    },
+    {
+      "k": "复用",
+      "v": "按面板实际高度调整位移，回弹时保持底边贴合屏幕。"
+    }
+  ],
+  "duration": 3,
+  "source": "FamJoy 0.1 › 交互规范 › Leona 原片",
+  "code": "[\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.8→1.04\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→1\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↑\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"20pt↓\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.04→1\",\n    \"delay\": 167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"8pt↑\",\n    \"delay\": 333,\n    \"duration\": 200,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"12pt↑\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→1.01\",\n    \"delay\": 2000,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"缩放 Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"1.01→0.8\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"1→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.67,1\"\n  },\n  {\n    \"layer\": \"上拉弹窗\",\n    \"property\": \"Y\",\n    \"anchor\": \"中心\",\n    \"value\": \"252pt↓\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.17,0,0.83,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0→0.2\",\n    \"delay\": 0,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  },\n  {\n    \"layer\": \"黑色 纯色\",\n    \"property\": \"Opacity\",\n    \"anchor\": \"中心\",\n    \"value\": \"0.2→0\",\n    \"delay\": 2167,\n    \"duration\": 167,\n    \"bezier\": \"0.33,0,0.67,1\"\n  }\n]"
+}

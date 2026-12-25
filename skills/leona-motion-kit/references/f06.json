@@ -1,0 +1,28 @@
+{
+  "number": 22,
+  "id": "f06",
+  "zh": "顶部轻提示滑入",
+  "en": "Top toast slide-in",
+  "cat": "overlay",
+  "goalZh": "轻提示从顶部向下滑入并渐显，短暂停留后向上滑出并淡去。",
+  "goalEn": "Slide a toast down from the top and fade it in. After a short hold, reverse the motion.",
+  "specZh": "Y −24 → 0px · 250ms · 停留约 4s",
+  "specEn": "Y −24 → 0px · 250ms · 停留约 4s",
+  "params": [
+    {
+      "k": "进入",
+      "v": "透明度 0→1 约 150ms，Y −24→0px 约 250ms。"
+    },
+    {
+      "k": "退出",
+      "v": "示例在 4250–4450ms 淡出并向上移回。"
+    },
+    {
+      "k": "复用",
+      "v": "停留时长按文案长度和操作需求调整，顶部位置避开安全区。"
+    }
+  ],
+  "duration": 5,
+  "source": "FamJoy 0.1 › 交互规范 › Figma 时间轴导出",
+  "code": "/* toast居中提示 · 778:34122 */\n@property --translateY-transform { syntax: '<length>'; initial-value: 0px; inherits: false; } --translateY-transform: -24px; transform: var(--motion-layout-transform, translate(0px)) translateY(var(--translateY-transform, -24px)); transform-origin: 50% 50%; animation: kf_778_34122_opacity_0 5s linear, kf_778_34122_translateY_0 5s linear; animation-iteration-count: infinite; @keyframes kf_778_34122_opacity_0 { 0% { animation-timing-function: ease; opacity: 0; } 3.009% { opacity: 1; } 85.001% { animation-timing-function: ease-in; opacity: 1; } 89.001% { opacity: 0; } 100% { opacity: 0; } } @keyframes kf_778_34122_translateY_0 { 0% { animation-timing-function: ease; --translateY-transform: -24px; } 5.005% { --translateY-transform: 0px; } 85.001% { animation-timing-function: ease-in; --translateY-transform: 0px; } 89.001% { --translateY-transform: -24px; } 100% { --translateY-transform: -24px; } }"
+}

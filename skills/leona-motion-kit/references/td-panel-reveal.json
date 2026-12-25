@@ -1,0 +1,37 @@
+{
+  "number": 76,
+  "id": "td-panel-reveal",
+  "zh": "面板展开",
+  "en": "Panel reveal",
+  "cat": "card",
+  "goalZh": "面板打开 / 关闭过渡",
+  "goalEn": "Panel open / close transition",
+  "specZh": "面板打开 / 关闭过渡",
+  "specEn": "Panel open / close transition",
+  "params": [
+    {
+      "k": "panel-open-dur",
+      "v": "400ms"
+    },
+    {
+      "k": "panel-close-dur",
+      "v": "350ms"
+    },
+    {
+      "k": "panel-translate-y",
+      "v": "calc(187px * 0.5)"
+    },
+    {
+      "k": "panel-blur",
+      "v": "2px"
+    },
+    {
+      "k": "panel-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.4,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Panel reveal",
+  "code": "/* Transitions.dev — Panel reveal */\n\n/*\n  Usage:\n    <div class=\"t-panel-slide\" data-open=\"false\">\n      <!-- your panel contents -->\n    </div>\n\n  The panel slides on the Y axis, fades opacity 0 ↔ 1,\n  and cross-blurs --panel-blur ↔ 0, all on the same\n  duration / ease so a shorter travel (e.g. 50% of the\n  panel height) still reads as a full open / close.\n  Wrap it in your own container with `overflow: hidden`\n  if you want the closed state fully clipped. Set\n  --panel-translate-y to the travel distance (e.g. half\n  the panel's own height).\n*/\n\n:root {\n  --panel-open-dur: 400ms;\n  --panel-close-dur: 350ms;\n  --panel-translate-y: calc(187px * 0.5);\n  --panel-blur: 2px;\n  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-panel-slide {\n  transform: translateY(var(--panel-translate-y));\n  opacity: 0;\n  filter: blur(var(--panel-blur));\n  pointer-events: none;\n  transition:\n    transform var(--panel-close-dur) var(--panel-ease),\n    opacity   var(--panel-close-dur) var(--panel-ease),\n    filter    var(--panel-close-dur) var(--panel-ease);\n  will-change: transform, opacity, filter;\n}\n.t-panel-slide[data-open=\"true\"] {\n  transform: translateY(0);\n  opacity: 1;\n  filter: blur(0);\n  pointer-events: auto;\n  transition:\n    transform var(--panel-open-dur) var(--panel-ease),\n    opacity   var(--panel-open-dur) var(--panel-ease),\n    filter    var(--panel-open-dur) var(--panel-ease);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-panel-slide { transition: none !important; }\n}"
+}

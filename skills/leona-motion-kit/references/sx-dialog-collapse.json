@@ -1,0 +1,33 @@
+{
+  "number": 38,
+  "id": "sx-dialog-collapse",
+  "zh": "教程弹窗收回入口",
+  "en": "Tutorial Dialog Collapse",
+  "cat": "overlay",
+  "goalZh": "教程卡弹性出现，关闭时缩回拉它出来的入口按钮，按钮再弹一下",
+  "goalEn": "a tutorial card springing in, then on close shrinking back into the button that opened it, which pops",
+  "specZh": "遮罩 300 · 弹窗 spring(300,18) · 收回 200 · 入口 1→.9→1 100/100",
+  "specEn": "scrim 300 · dialog spring(300,18) · collapse 200 · entry 1→.9→1 100/100",
+  "params": [
+    {
+      "k": "Scrim",
+      "v": "opacity 0→.55 · 300ms"
+    },
+    {
+      "k": "Dialog in",
+      "v": "scale .8→1 · 340ms spring(300,18)"
+    },
+    {
+      "k": "Collapse",
+      "v": "scale→.2 + 位移到入口 · 200ms"
+    },
+    {
+      "k": "Entry pop",
+      "v": "scale 1→.9 · 100ms → 1 · 100ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "手写输入法 › 交互库 › 功能 › 教程弹窗收回（2025-07-10）",
+  "code": "dialog.animate([{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:340,delay:100,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'both'});\n// 关闭：缩回入口\nconst r=dialog.getBoundingClientRect(), e=entry.getBoundingClientRect();\ndialog.animate([\n  {opacity:1,transform:'none'},\n  {opacity:0,transform:`translate(${e.left-r.left}px,${e.top-r.top}px) scale(.2)`}\n],{duration:200,easing:'cubic-bezier(.25,.1,.25,1)',fill:'forwards'});\nentry.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1)'}],\n  {duration:200,delay:200,fill:'both'});"
+}

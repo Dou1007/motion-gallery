@@ -1,0 +1,45 @@
+{
+  "number": 57,
+  "id": "td-list-row-enter-and-exit",
+  "zh": "列表行进入与退出",
+  "en": "List row enter and exit",
+  "cat": "list",
+  "goalZh": "新行从顶部展开，删除行折叠",
+  "goalEn": "New rows open from the top, removed rows fold",
+  "specZh": "新行从顶部展开，删除行折叠",
+  "specEn": "New rows open from the top, removed rows fold",
+  "params": [
+    {
+      "k": "rows-enter",
+      "v": "250ms"
+    },
+    {
+      "k": "rows-exit",
+      "v": "150ms"
+    },
+    {
+      "k": "rows-collapse",
+      "v": "200ms"
+    },
+    {
+      "k": "rows-distance",
+      "v": "4px"
+    },
+    {
+      "k": "rows-flash-dur",
+      "v": "1200ms"
+    },
+    {
+      "k": "rows-flash",
+      "v": "rgba(23, 24, 28, 0.06)"
+    },
+    {
+      "k": "rows-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 1.2,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › List row enter and exit",
+  "code": "/* Transitions.dev — List row enter and exit */\n\n/*\n  Usage:\n    <div class=\"t-rows\">\n      <div class=\"t-row\" data-state=\"open\">\n        <div class=\"t-row-clip\">\n          <div class=\"t-row-inner\">Ada Park <span>$1,240</span></div>\n        </div>\n      </div>\n    </div>\n\n  Rows open and fold on grid-template-rows (0fr to 1fr), so nothing\n  is measured. .t-row-clip must keep min-height: 0 and overflow:\n  hidden, and padding belongs on .t-row-inner, never on .t-row.\n\n  Add: insert the row with data-state=\"closed\" (plus data-new for\n  the flash), then set data-state=\"open\" two frames later so the\n  closed frame paints first. Remove data-new after --rows-flash-dur.\n\n  Remove: set data-state=\"closed\". The content fades and lifts by\n  --rows-distance first, then the slot folds. Drop the row once\n  --rows-exit + --rows-collapse has passed.\n*/\n\n:root {\n  --rows-enter: 250ms;\n  --rows-exit: 150ms;\n  --rows-collapse: 200ms;\n  --rows-distance: 4px;\n  --rows-flash-dur: 1200ms;\n  --rows-flash: rgba(23, 24, 28, 0.06);\n  --rows-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-row {\n  display: grid;\n  grid-template-rows: 1fr;\n  transition: grid-template-rows var(--rows-enter) var(--rows-ease);\n}\n/* Closing: the content fades first, then the slot folds after it. */\n.t-row[data-state=\"closed\"] {\n  grid-template-rows: 0fr;\n  transition: grid-template-rows var(--rows-collapse) var(--rows-ease) var(--rows-exit);\n}\n/* The 0fr track can only collapse a child that clips itself. */\n.t-row-clip {\n  min-height: 0;\n  overflow: hidden;\n}\n.t-row-inner {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  height: 34px;\n  padding: 0 6px 0 8px;\n  border-radius: 8px;\n  transition:\n    opacity var(--rows-enter) var(--rows-ease),\n    translate var(--rows-enter) var(--rows-ease);\n}\n.t-row[data-state=\"closed\"] .t-row-inner {\n  opacity: 0;\n  translate: 0 calc(var(--rows-distance) * -1);\n  transition:\n    opacity var(--rows-exit) ease-out,\n    translate var(--rows-exit) ease-out;\n}\n/* A new row flashes once so the eye finds it. */\n.t-row[data-new] .t-row-inner {\n  animation: t-row-flash var(--rows-flash-dur) ease-out;\n}\n@keyframes t-row-flash {\n  from { background-color: var(--rows-flash); }\n  to   { background-color: transparent; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .t-row,\n  .t-row-inner { transition: none !important; }\n  .t-row[data-state=\"closed\"] .t-row-inner { translate: none; }\n}"
+}

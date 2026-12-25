@@ -1,0 +1,45 @@
+{
+  "number": 55,
+  "id": "td-floating-label",
+  "zh": "浮动标签",
+  "en": "Floating label",
+  "cat": "text",
+  "goalZh": "标签上浮、描边变实、辅助文案切换",
+  "goalEn": "Label lifts, border firms, helper swaps",
+  "specZh": "标签上浮、描边变实、辅助文案切换",
+  "specEn": "Label lifts, border firms, helper swaps",
+  "params": [
+    {
+      "k": "float-dur",
+      "v": "200ms"
+    },
+    {
+      "k": "float-lift",
+      "v": "-8px"
+    },
+    {
+      "k": "float-scale",
+      "v": "0.8"
+    },
+    {
+      "k": "float-help-dur",
+      "v": "150ms"
+    },
+    {
+      "k": "float-help-distance",
+      "v": "4px"
+    },
+    {
+      "k": "float-help-blur",
+      "v": "2px"
+    },
+    {
+      "k": "float-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.2,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Floating label",
+  "code": "/* Transitions.dev — Floating label */\n\n/*\n  Usage:\n    <div class=\"t-float-field\">\n      <input class=\"t-float-input\" id=\"email\" type=\"email\" placeholder=\" \" />\n      <label class=\"t-float-label\" for=\"email\">Email</label>\n      <div class=\"t-float-help\">\n        <span class=\"t-float-hint\">We never share it</span>\n        <span class=\"t-float-ok\">Looks good</span>\n      </div>\n    </div>\n\n  The label rests inside the field and lifts and shrinks on focus or\n  once there is a value. Keep placeholder=\" \" (a single space) and the\n  label right after the input: :placeholder-shown is how the CSS tells\n  an empty field from a filled one. Give the input enough top padding\n  for the lifted label (the demo uses 20px on a 48px field).\n\n  Change the input border on :focus with no transition, so it firms up\n  at once while the label is still moving.\n\n  Toggle data-valid on .t-float-field when the value is valid: the hint\n  leaves up and the confirmation rises in, both through a small blur.\n*/\n\n:root {\n  --float-dur: 200ms;\n  --float-lift: -8px;\n  --float-scale: 0.8;\n  --float-help-dur: 150ms;\n  --float-help-distance: 4px;\n  --float-help-blur: 2px;\n  --float-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-float-field { position: relative; }\n.t-float-label {\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  pointer-events: none;\n  transform-origin: left top;\n  transition:\n    translate var(--float-dur) var(--float-ease),\n    scale var(--float-dur) var(--float-ease),\n    color var(--float-dur) var(--float-ease);\n}\n.t-float-field:focus-within .t-float-label,\n.t-float-input:not(:placeholder-shown) + .t-float-label {\n  /* your lifted label colour here */\n  translate: 0 var(--float-lift);\n  scale: var(--float-scale);\n}\n\n.t-float-help { position: relative; height: 16px; }\n.t-float-help > span {\n  position: absolute;\n  left: 0;\n  top: 0;\n  white-space: nowrap;\n  transition:\n    opacity var(--float-help-dur) ease-in-out,\n    translate var(--float-help-dur) ease-in-out,\n    filter var(--float-help-dur) ease-in-out;\n}\n.t-float-ok {\n  opacity: 0;\n  translate: 0 var(--float-help-distance);\n  filter: blur(var(--float-help-blur));\n}\n.t-float-field[data-valid] .t-float-hint {\n  opacity: 0;\n  translate: 0 calc(var(--float-help-distance) * -1);\n  filter: blur(var(--float-help-blur));\n}\n.t-float-field[data-valid] .t-float-ok {\n  opacity: 1;\n  translate: 0 0;\n  filter: blur(0);\n}\n\n/* Reduced motion: the label still moves out of the way, but at once;\n   the helper lines only cross-fade in place. */\n@media (prefers-reduced-motion: reduce) {\n  .t-float-label { transition-property: color; }\n  .t-float-help > span { translate: 0 0 !important; filter: none !important; }\n}"
+}

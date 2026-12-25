@@ -1,0 +1,37 @@
+{
+  "number": 63,
+  "id": "td-reasoning-stream",
+  "zh": "推理流",
+  "en": "Reasoning stream",
+  "cat": "text",
+  "goalZh": "Agent 的推理逐两行滚过",
+  "goalEn": "Agent reasoning scrolls by two lines",
+  "specZh": "Agent 的推理逐两行滚过",
+  "specEn": "Agent reasoning scrolls by two lines",
+  "params": [
+    {
+      "k": "reason-hold",
+      "v": "840ms"
+    },
+    {
+      "k": "reason-step",
+      "v": "500ms"
+    },
+    {
+      "k": "reason-lines",
+      "v": "2"
+    },
+    {
+      "k": "reason-fade",
+      "v": "28px"
+    },
+    {
+      "k": "reason-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.84,
+  "anchor": "center",
+  "source": "Transitions.dev › AI Agents › Reasoning stream",
+  "code": "/* Transitions.dev — Reasoning stream */\n\n/*\n  Usage:\n    <div class=\"t-reason\">\n      <div class=\"t-reason-viewport\">\n        <div class=\"t-reason-scroll\">\n          <div class=\"t-reason-text\">\n            <p>…transcript…</p>\n          </div>\n        </div>\n      </div>\n    </div>\n\n  The card clips a tall transcript; JS steps the scroll up\n  --reason-lines lines every --reason-hold and clones\n  .t-reason-text once so the offset can wrap by one copy's\n  height mid-hold — the loop never shows a jump. The edge fades\n  are a mask on the viewport (not gradients painted over the\n  text), so the card background can be anything.\n*/\n\n:root {\n  --reason-hold: 840ms;\n  --reason-step: 500ms;\n  --reason-lines: 2;\n  --reason-fade: 28px;\n  --reason-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-reason { position: relative; overflow: hidden; }\n.t-reason-viewport {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  /* Edge fades are a mask, not painted gradients, so the card\n     background can be anything. */\n  -webkit-mask-image: linear-gradient(\n    transparent 0,\n    black var(--reason-fade),\n    black calc(100% - var(--reason-fade)),\n    transparent 100%);\n  mask-image: linear-gradient(\n    transparent 0,\n    black var(--reason-fade),\n    black calc(100% - var(--reason-fade)),\n    transparent 100%);\n}\n.t-reason-scroll {\n  position: absolute;\n  left: 0;\n  right: 0;\n  transform: translateY(0);\n  will-change: transform;\n}\n/* JS drives the tween:\n     scroll.style.transition = 'transform var(--reason-step) var(--reason-ease)';\n     scroll.style.transform  = 'translateY(-' + offset + 'px)';\n   and wraps the offset by one copy's height with transition: none. */\n\n@media (prefers-reduced-motion: reduce) {\n  .t-reason-scroll { transition: none !important; transform: none !important; }\n}"
+}

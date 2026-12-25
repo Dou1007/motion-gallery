@@ -1,0 +1,33 @@
+{
+  "number": 24,
+  "id": "cz-entry-expand",
+  "zh": "右侧快捷菜单展开",
+  "en": "Right-side shortcut rail",
+  "cat": "overlay",
+  "goalZh": "右侧圆形入口按下回弹，竖排菜单向下展开，四个图标依次出现",
+  "goalEn": "Press the circular trigger on the right to reveal four stacked shortcuts.",
+  "specZh": "压下 200 · 回弹 300 · 面板 400 @500 · 图标逐个 +5ms",
+  "specEn": "pull 200 · release 300 · panel 400 @500 · icons +5ms",
+  "params": [
+    {
+      "k": "Entry",
+      "v": "Scale 1→0.8 · 200ms · then 0.8→1 · 300ms linear"
+    },
+    {
+      "k": "Panel",
+      "v": "Height 0→1 · 400ms · @500"
+    },
+    {
+      "k": "Icons",
+      "v": "Opacity 0→1 · 200ms · @500, +5ms each"
+    },
+    {
+      "k": "复用",
+      "v": "菜单高度随选项数量变化，收起后移除隐藏选项的点击区域。"
+    }
+  ],
+  "duration": null,
+  "anchor": "bottom",
+  "source": "Catzy › 交互文档 › 首页按钮优化",
+  "code": "entry.animate([{transform:'scale(1)'},{transform:'scale(.8)'},{transform:'scale(1)'}],\n  {duration:500, easing:'cubic-bezier(.25,.1,.25,1)', fill:'both'});\nrail.animate({clipPath:['inset(0 0 100% round 19px)','inset(0 round 19px)']},{duration:400,delay:500,fill:'both'});\nicons.forEach((el,i)=>el.animate({opacity:[0,1]},{duration:200,delay:500+i*5,fill:'both'}));"
+}

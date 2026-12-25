@@ -1,0 +1,28 @@
+{
+  "number": 27,
+  "id": "ic-button-tint",
+  "zh": "按钮按压变色",
+  "en": "Button press tint",
+  "cat": "button",
+  "goalZh": "按下时按钮底色加深，松开或取消时淡回原色。",
+  "goalEn": "Tint the button on press and restore its color on release or cancellation.",
+  "specZh": "填色 100ms · 恢复 200ms",
+  "specEn": "fill 100 linear · revert 200",
+  "params": [
+    {
+      "k": "Fill",
+      "v": "none → #AADDFF · 100ms · linear"
+    },
+    {
+      "k": "Opacity",
+      "v": "fade back 200ms from 100ms"
+    },
+    {
+      "k": "复用",
+      "v": "按压颜色沿用当前主题，松手后恢复，避免与持续选中混淆。"
+    }
+  ],
+  "duration": 2.9333,
+  "source": "1 交互库 › 3、输入控件 › 按钮",
+  "code": ".action { transition: background-color 200ms linear; }\n.action:active { background-color: #AADDFF; transition-duration: 100ms; }"
+}

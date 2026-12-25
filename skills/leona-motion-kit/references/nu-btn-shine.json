@@ -1,0 +1,29 @@
+{
+  "number": 44,
+  "id": "nu-btn-shine",
+  "zh": "按钮扫光",
+  "en": "Button Shine Sweep",
+  "cat": "button",
+  "goalZh": "一道高光每 1.2s 从左扫过深色按钮",
+  "goalEn": "a highlight band sweeping across a dark CTA button once every 1.2s",
+  "specZh": "x -252→1284 1200 · 曲线 (.4,.8)(.74,1) · 循环",
+  "specEn": "x -252→1284 1200 (.4,.8)(.74,1) loop",
+  "params": [
+    {
+      "k": "Sweep",
+      "v": "x -252 → 1284 · 1200ms"
+    },
+    {
+      "k": "Curve",
+      "v": "(.4,.8)(.74,1)"
+    },
+    {
+      "k": "Loop",
+      "v": "无限循环"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "NoteeUp › Leona › 会员套餐页面动画 / 首页录音动画和按钮扫光",
+  "code": "shine.animate([{transform:'translateX(-252px)'},{transform:'translateX(1284px)'}],\n  {duration:1200,iterations:Infinity,easing:'cubic-bezier(.4,.8,.74,1)'});"
+}

@@ -1,0 +1,33 @@
+{
+  "number": 36,
+  "id": "sx-price-shine",
+  "zh": "价格弹动与扫光",
+  "en": "Price Bounce + Shine",
+  "cat": "prop",
+  "goalZh": "促销价四段弹动循环，同时一道高光每 1.5s 扫过卡片",
+  "goalEn": "a promotional price doing a four-step squish on loop while a highlight sweeps across the card",
+  "specZh": "价格 200/200/160/140 + 停 300 · 高光扫 1000 + 停 500",
+  "specEn": "price 4 steps 200/200/160/140 +300 rest · shine sweep 1000 +500 rest",
+  "params": [
+    {
+      "k": "Price",
+      "v": "scale 1→.9→1.1→.98→1 · 200/200/160/140"
+    },
+    {
+      "k": "Rest",
+      "v": "700–1000 static · loop 1000ms"
+    },
+    {
+      "k": "Shine",
+      "v": "x 480pt → 0–1000 · easeInOut"
+    },
+    {
+      "k": "Shine rest",
+      "v": "1000–1500 · loop 1500ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "手写输入法 › 交互库 › 功能 › 挽留活动弹窗（2024-11-04）",
+  "code": "price.animate([\n  {transform:'scale(1)'},{transform:'scale(.9)',offset:.2},{transform:'scale(1.1)',offset:.4},\n  {transform:'scale(.98)',offset:.56},{transform:'scale(1)',offset:.7},{transform:'scale(1)'}\n],{duration:1000,iterations:Infinity,easing:'cubic-bezier(.42,0,.58,1)'});\nshine.animate([{transform:'translateX(-240px)'},{transform:'translateX(240px)'}],\n  {duration:1000,iterations:Infinity,easing:'cubic-bezier(.42,0,.58,1)'});"
+}

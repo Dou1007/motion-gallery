@@ -1,0 +1,37 @@
+{
+  "number": 43,
+  "id": "nu-send-morph",
+  "zh": "输入框发送键变身",
+  "en": "Input Send Morph",
+  "cat": "button",
+  "goalZh": "输入框里：占位文字淡出、相机键右移、发送键带着箭头弹出来",
+  "goalEn": "typing in a chat bar: placeholder fades, camera slides aside, the send disc scales in with its arrow",
+  "specZh": "占位 100 · 相机 x+103 300 · 发送 scale 300 · 箭头 x 300",
+  "specEn": "placeholder 100 · camera x+103 300 · send scale 0→1 300 · arrow x 300",
+  "params": [
+    {
+      "k": "Placeholder",
+      "v": "opacity 1→0 · 100ms"
+    },
+    {
+      "k": "Camera",
+      "v": "x 341→444 · 300ms @100"
+    },
+    {
+      "k": "Send",
+      "v": "scale 0→1 · 300ms @200"
+    },
+    {
+      "k": "Arrow",
+      "v": "x -86→0 · 300ms @200"
+    },
+    {
+      "k": "Reverse",
+      "v": "全部 @2000 反向 300ms"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "NoteeUp › Leona › 交互优化 › 文字输入交互",
+  "code": "ph.animate([{opacity:1},{opacity:0}],{duration:100,fill:'both'});\ncam.animate([{transform:'translateX(0)'},{transform:'translateX(103px)'}],{duration:300,delay:100,fill:'both'});\nsend.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:300,delay:200,fill:'both'});\narrow.animate([{transform:'translateX(-86px)'},{transform:'translateX(0)'}],{duration:300,delay:200,fill:'both'});"
+}

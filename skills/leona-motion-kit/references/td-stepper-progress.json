@@ -1,0 +1,21 @@
+{
+  "number": 61,
+  "id": "td-stepper-progress",
+  "zh": "步骤进度（Pro）",
+  "en": "Stepper progress",
+  "cat": "data",
+  "goalZh": "对勾弹出并描出，然后连线填充",
+  "goalEn": "Check pops and draws, then the line fills",
+  "specZh": "对勾弹出并描出，然后连线填充",
+  "specEn": "Check pops and draws, then the line fills",
+  "params": [
+    {
+      "k": "Pro",
+      "v": "代码需 transitions.dev Pro；参数见网站 CSS 变量"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Stepper progress",
+  "code": "/* Pro transition on transitions.dev — the CSS/React source is locked behind their Pro plan.\n   https://transitions.dev/detail.html?t=stepper-progress */\n"
+}

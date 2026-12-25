@@ -1,0 +1,37 @@
+{
+  "number": 51,
+  "id": "td-learn-more-hover",
+  "zh": "了解更多悬停",
+  "en": "Learn more hover",
+  "cat": "button",
+  "goalZh": "箭头在悬停时移动并展开",
+  "goalEn": "Chevron shifts and opens on hover",
+  "specZh": "箭头在悬停时移动并展开",
+  "specEn": "Chevron shifts and opens on hover",
+  "params": [
+    {
+      "k": "learn-shift",
+      "v": "2px"
+    },
+    {
+      "k": "learn-spread",
+      "v": "8deg"
+    },
+    {
+      "k": "learn-in",
+      "v": "350ms"
+    },
+    {
+      "k": "learn-out",
+      "v": "350ms"
+    },
+    {
+      "k": "learn-ease",
+      "v": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  ],
+  "duration": 0.35,
+  "anchor": "center",
+  "source": "Transitions.dev › Essential › Learn more hover",
+  "code": "/* Transitions.dev — Learn more hover */\n\n/*\n  Usage:\n    <button class=\"t-learn\">Learn more\n      <span class=\"t-learn-chevron\"><svg>\n        <path class=\"t-learn-arm t-learn-arm-top\" d=\"M6 4L10 8\"/>\n        <path class=\"t-learn-arm t-learn-arm-bot\" d=\"M10 8L6 12\"/>\n      </svg></span>\n    </button>\n\n  On hover the chevron shifts right and its two arms rotate\n  apart about the apex (10, 8) so the angle opens; hover-out\n  returns. Pure CSS.\n*/\n\n:root {\n  --learn-shift: 2px;\n  --learn-spread: 8deg;\n  --learn-in: 350ms;\n  --learn-out: 350ms;\n  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);\n}\n\n.t-learn-chevron {\n  display: inline-flex;\n  transform: translateX(0);\n  transition: transform var(--learn-out) var(--learn-ease);\n}\n.t-learn-arm {\n  transform-box: view-box;\n  transform-origin: 10px 8px;\n  vector-effect: non-scaling-stroke;\n  transition: transform var(--learn-out) var(--learn-ease);\n}\n.t-learn:hover .t-learn-chevron { transform: translateX(var(--learn-shift)); transition-duration: var(--learn-in); }\n.t-learn:hover .t-learn-arm { transition-duration: var(--learn-in); }\n.t-learn:hover .t-learn-arm-top { transform: rotate(var(--learn-spread)); }\n.t-learn:hover .t-learn-arm-bot { transform: rotate(calc(var(--learn-spread) * -1)); }\n\n@media (prefers-reduced-motion: reduce) {\n  .t-learn-chevron, .t-learn-arm { transition: none !important; }\n}"
+}

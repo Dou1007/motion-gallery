@@ -1,0 +1,37 @@
+{
+  "number": 15,
+  "id": "mg-invite-bounce",
+  "zh": "按钮弹动招引",
+  "en": "Invite Bounce",
+  "cat": "button",
+  "goalZh": "主按钮 1→.95→1.03→.98→1 弹动，吸引点击",
+  "goalEn": "a CTA bouncing 1 → .95 → 1.03 → .98 → 1 to invite a tap",
+  "specZh": "四段各 200ms · 1.4s 循环",
+  "specEn": "bounce steps 200ms each · 1.4s loop",
+  "params": [
+    {
+      "k": "Down",
+      "v": "1→0.95 · 200ms · easeInEaseOut"
+    },
+    {
+      "k": "Up",
+      "v": "0.95→1.03 · 200ms"
+    },
+    {
+      "k": "Settle",
+      "v": "1.03→0.98→1 · 200ms each"
+    },
+    {
+      "k": "Rest",
+      "v": "600ms hold, then loop"
+    },
+    {
+      "k": "复用",
+      "v": "降低重复频率，用户触摸或聚焦后立即停止，避免与按压动画冲突。"
+    }
+  ],
+  "duration": null,
+  "anchor": "bottom",
+  "source": "MeGrow › 设计库 › 交互库 › 按钮点击欲强化",
+  "code": "btn.animate([{transform:'scale(1)'},{transform:'scale(.95)'},{transform:'scale(1.03)'},\n  {transform:'scale(.98)'},{transform:'scale(1)'},{transform:'scale(1)'}],\n  {duration:1400, iterations:Infinity, easing:'cubic-bezier(.42,0,.58,1)'});"
+}

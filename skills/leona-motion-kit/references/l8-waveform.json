@@ -1,0 +1,33 @@
+{
+  "number": 42,
+  "id": "l8-waveform",
+  "zh": "语音波形",
+  "en": "Voice Waveform",
+  "cat": "audio",
+  "goalZh": "二十根柱子错开起伏，像语音正在播放",
+  "goalEn": "twenty bars breathing out of phase while a voice message plays",
+  "specZh": "20 根柱子 scaleY 循环 1333 错 45",
+  "specEn": "20 bars scaleY loop 1333 stagger 45",
+  "params": [
+    {
+      "k": "Bars",
+      "v": "20 根 · scaleY .25↔1"
+    },
+    {
+      "k": "Cycle",
+      "v": "1333ms · 无限循环"
+    },
+    {
+      "k": "Stagger",
+      "v": "45ms 每根"
+    },
+    {
+      "k": "Asset",
+      "v": "原为 Lottie（1333ms），现用 20 个 div"
+    }
+  ],
+  "duration": null,
+  "anchor": "center",
+  "source": "Love8 › Leona › 生日快乐_发送语音祝福 › 声音对话框",
+  "code": "bars.forEach((b,i)=>b.animate([\n  {transform:'scaleY(.25)'},{transform:'scaleY(.85)'},\n  {transform:'scaleY(.35)'},{transform:'scaleY(1)'},{transform:'scaleY(.25)'}\n],{duration:1333,delay:i*45,iterations:Infinity,easing:'ease-in-out'}));"
+}
