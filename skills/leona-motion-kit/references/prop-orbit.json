@@ -3,7 +3,7 @@
   "id": "prop-orbit",
   "zh": "道具交互 · 贴纸环绕连击",
   "en": "Sticker Orbit Combo",
-  "cat": "feedback",
+  "cat": "prop",
   "goalZh": "点击发射爱心，每颗入轨时整圈同步加速前冲约三分之一个位置，轻微放大偏转后回弹。每十次连击庆祝，30 次起基础转速另增 14%",
   "goalEn": "Every landing pushes the whole orbit forward by one third of a slot, then rebounds. Celebrate every ten taps and increase base speed by 14% at 30.",
   "specZh": "470ms 入轨 · 整圈加速回弹 460ms · 逢十庆祝",

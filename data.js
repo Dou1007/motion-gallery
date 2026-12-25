@@ -713,7 +713,7 @@ window.EFFECTS = [
   },
   {
     "id": "prop-orbit",
-    "cat": "feedback",
+    "cat": "prop",
     "en": "Sticker Orbit Combo",
     "zh": "道具交互 · 贴纸环绕连击",
     "goalZh": "点击发射爱心，每颗入轨时整圈同步加速前冲约三分之一个位置，轻微放大偏转后回弹。每十次连击庆祝，30 次起基础转速另增 14%",

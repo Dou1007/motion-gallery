@@ -22,7 +22,7 @@
 | 15★ | [mg-invite-bounce](mg-invite-bounce.json) | 按钮弹动招引 | Invite Bounce | button |
 | 15★ | [l8-button-breathe](l8-button-breathe.json) | 按钮呼吸 | Button Breathe | button |
 | 16 | [hc-number-roll](hc-number-roll.json) | 扫描数字滚动 30.45→0 | Scan Counter Roll | data |
-| 17 | [prop-orbit](prop-orbit.json) | 道具交互 · 贴纸环绕连击 | Sticker Orbit Combo | feedback |
+| 17 | [prop-orbit](prop-orbit.json) | 道具交互 · 贴纸环绕连击 | Sticker Orbit Combo | prop |
 | 18 | [f01](f01.json) | 输入框轻微抖动 | Subtle input shake | feedback |
 | 19★ | [f02](f02.json) | 气泡菜单缩放展开 | Popover menu scale-in | overlay |
 | 19★ | [fj-bubble-pop](fj-bubble-pop.json) | 气泡弹窗 · 两段回弹 | Bubble Pop · Double Bounce | overlay |
