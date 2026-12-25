@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leona Motion Kit — Effect</title>
-<link rel="stylesheet" href="app.css?v=orb-76-v2">
-<link rel="stylesheet" href="scenes.css?v=orb-76-v2">
-<link rel="stylesheet" href="famjoy.css?v=orb-76-v2">
+<link rel="stylesheet" href="app.css?v=wave-29-v1">
+<link rel="stylesheet" href="scenes.css?v=wave-29-v1">
+<link rel="stylesheet" href="famjoy.css?v=wave-29-v1">
 </head>
 <body>
 
@@ -46,17 +46,17 @@
   <span data-i18n="footR"></span>
 </footer>
 
-<script src="data.js?v=orb-76-v2"></script>
-<script src="catalog.js?v=orb-76-v2"></script>
-<script src="i18n.js?v=orb-76-v2"></script>
-<script src="scenes.js?v=orb-76-v2"></script>
-<script src="famjoy.js?v=orb-76-v2"></script>
-<script src="motion.js?v=orb-76-v2"></script>
-<script src="dingtalk-demos.js?v=orb-76-v2"></script>
-<script src="transitions.js?v=orb-76-v2"></script>
-<script src="prop-orbit.js?v=orb-76-v2"></script>
-<script src="liquid-orb.js?v=orb-76-v2"></script>
-<script src="preview.js?v=orb-76-v2"></script>
+<script src="data.js?v=wave-29-v1"></script>
+<script src="catalog.js?v=wave-29-v1"></script>
+<script src="i18n.js?v=wave-29-v1"></script>
+<script src="scenes.js?v=wave-29-v1"></script>
+<script src="famjoy.js?v=wave-29-v1"></script>
+<script src="motion.js?v=wave-29-v1"></script>
+<script src="dingtalk-demos.js?v=wave-29-v1"></script>
+<script src="transitions.js?v=wave-29-v1"></script>
+<script src="prop-orbit.js?v=wave-29-v1"></script>
+<script src="liquid-orb.js?v=wave-29-v1"></script>
+<script src="preview.js?v=wave-29-v1"></script>
 <script>
 (function () {
   const t = LMK.t;
@@ -138,6 +138,7 @@
   function applyMode() {
     clearTimeout(loopTimer);
     clearTimeout(vGapTimer);
+    const hint=ctrl.querySelector('.orb-hint');if(hint)hint.hidden=useVideo();
     const durationLabel=document.getElementById('mediaDuration');
     if(durationLabel) durationLabel.textContent=dur(e);
     document.querySelectorAll('[data-mode-btn]').forEach((b) => {
@@ -203,7 +204,7 @@
     const rows = e.params.map((p) => '<tr><td>' + LMK.paramLabel(p.k) + '</td><td>' + p.v + '</td></tr>').join('');
 
     buildCtrl();
-    if(e.id==='siri-liquid-orb') ctrl.insertAdjacentHTML('beforeend','<span class="replica">'+(LMK.isZh()?'点击光球切换待机与思考':'Tap to toggle idle / thinking')+'</span>');
+    if(e.id==='siri-liquid-orb') ctrl.insertAdjacentHTML('beforeend','<span class="replica orb-hint">'+(LMK.isZh()?'点击光球切换待机与思考':'Tap to toggle idle / thinking')+'</span>');
     if(e.id==='prop-orbit') ctrl.insertAdjacentHTML('beforeend','<span class="replica">'+(LMK.isZh()?'动效模式下连点爱心':'Tap the heart in Motion')+'</span>');
     if (e.origin==='transitions') {
       const drag=/slider|carousel|drag-drop|reorder|file-dropzone/.test(e.id);

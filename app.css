@@ -434,5 +434,6 @@ footer.site{border-top:1px solid rgba(0,0,0,.06);padding:26px 76px 40px 0;displa
   .quick-copy:has(.done):not(:first-child)::after{content:'✓'}
 }
 
-[data-kind="siri-liquid-orb"] .artboard{filter:none;background:transparent}
-.media:has([data-kind="siri-liquid-orb"]), [data-kind="siri-liquid-orb"]{background:#030409;border-radius:20px}
+
+.media .shot:has(video[data-fx="siri-liquid-orb"]){aspect-ratio:724/1574}
+.media .shot video[data-fx="siri-liquid-orb"]{object-fit:contain;transform:none}

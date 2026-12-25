@@ -1651,6 +1651,50 @@ window.EFFECTS = [
     "number": 28
   },
   {
+    "id": "siri-liquid-orb",
+    "zh": "Siri 波澜 · 玻璃光球",
+    "en": "Siri Waves · Liquid Orb",
+    "cat": "audio",
+    "origin": "orb",
+    "aliases": "Siri 波澜 语音助手 聆听 液态 光球 思考 thinking idle glass liquid orb",
+    "goalZh": "浅灰玻璃球中央的白色波峰与四层深浅灰波纹横向交叠，两端渐隐。待机时平缓，聆听与思考时波动加快，固定外轮廓并保持相位连续。",
+    "goalEn": "A silver glass orb with four overlapping monochrome waves and a white crest. Keep the rim fixed and the phase continuous as listening begins.",
+    "specZh": "中央波澜 · 启动 220ms · 回落 650ms",
+    "specEn": "Equatorial wave · activate 220ms · settle 650ms",
+    "params": [
+      {
+        "k": "状态 State",
+        "v": "待机 → 思考 220ms，思考 → 待机 650ms · smoothstep · speed .246 ↔ .82 · 从当前强度继续，相位不重置。"
+      },
+      {
+        "k": "波形 Wave",
+        "v": "水平中央白色波峰与四层灰度波纹错相起伏。warp 1.664 → 3.2。两端渐隐，不旋转球体。"
+      },
+      {
+        "k": "玻璃 Glass",
+        "v": "球直径为画布 72%，轮廓固定。浅灰玻璃底色、细白边缘高光、深灰波谷，透明背景。"
+      },
+      {
+        "k": "色彩 Color",
+        "v": "图形只使用黑白灰，RGB 三通道等值。视频参考保留原色。"
+      },
+      {
+        "k": "交互 Control",
+        "v": "预览自动轮换，详情点击切换。实际接入用 setThinking(true/false) 跟随业务状态，无需麦克风。"
+      }
+    ],
+    "source": "A.mov · Liquid Orb Editor · 灰度改编",
+    "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&state=thinking&activation=0.22&transition=0.65&preview=scene&text=Thinking...&speed=0.82&idleSpeed=0.24599999999999997&radius=0.72&contourDeform=0&idleContourDeform=0&zoom=0.36&idleZoom=0.3384&warp=3.2&idleWarp=1.6640000000000001&ridgeAmt=0.5&idleRidgeAmt=0.24&sharp=2.2&idleSharp=1.9800000000000002&bandDensity=2&idleBandDensity=2&metalDepth=0.25&metalRoughness=0.22&idleMetalRoughness=0.22&chromaticShift=0.42&idleChromaticShift=0.42&metalScale=0.77&metalStretch=0.23&idleMetalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&idleMetalEvolution=1&particleDensity=0.72&ribbonCount=5&ribbonWidth=0.42&idleRibbonWidth=0.42&ribbonTwist=1.25&idleRibbonTwist=1.25&ribbonFold=0.55&idleRibbonFold=0.55&ribbonBreath=0.3&idleRibbonBreath=0.3&particleSize=1.2&particleBloom=0.7&shade=0.12&idleShade=0.12&exposure=2&idleExposure=1.36&sheen=0.28&gloss=0.24&glassOpacity=0.44&shellMidAlpha=0.18&shellEdgeAlpha=0.18&edgeSoftness=0.005&edgeGlow=0&idleEdgeGlow=0&colorA=%23FFD86B&idleColorA=%23B5A674&colorB=%2382F4FF&idleColorB=%235E8794&colorC=%23FF7BD5&idleColorC=%239A648A&colorD=%238E6CFF&idleColorD=%23635B8A&highlightColor=%23FFFFFF&idleHighlightColor=%23B6C4D2&shellInner=%23FFFFFF&shellMid=%239BF4FF&shellEdge=%23C5A9FF&sheenColor=%23EAF4FF&specColor=%23DCEAFF&canvasColor=%23030409&glowColor=%23956CFF&idleGlowColor=%236C688F",
+    "video": "assets/v/siri-wave.mp4",
+    "poster": "assets/c/siri-wave.jpg",
+    "duration": null,
+    "number": 29,
+    "code": "// Mount in a square container. The returned API switches state without restarting the waves.\nfunction mountLiquidOrb(host, tempo=1, interactive=true) {\n  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:true});\n  const n=interactive?480:320, r=n*.36;\n  canvas.width=canvas.height=n;\n  canvas.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:transparent';\n  host.replaceChildren(canvas);\n  const img=ctx.createImageData(n,n),px=img.data;\n  const {sin,cos,exp,abs,sqrt,min,max}=Math;\n  const mix=(a,b,v)=>a+(b-a)*v;\n  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;\n  let phase=2.3,elapsed=0,last=null,frame=0,t=1,level=1,from=1,target=1,manual=false;\n  // Sample the emission profiles without running exponentials in the inner loop.\n  const lut=Float32Array.from({length:4097},(_,i)=>exp(-((i/1024)**2)));\n  const glow=v=>lut[min(4096,abs(v)*1024|0)];\n  // The shell stays fixed. Refraction and the moving waves use luminance only.\n  const shell=new Float32Array(n*n);\n  const lo=Math.floor(n/2-r)-1,hi=n-lo;\n  for(let j=lo;j<hi;j++)for(let i=lo;i<hi;i++){\n    const x=(i+.5-n/2)/r,y=(j+.5-n/2)/r,k=j*n+i,d=sqrt(x*x+y*y);\n    if(d>1.01)continue;\n    px[4*k+3]=255*max(0,min(1,(1-d)*r+.5));\n    const edge=glow((1-d)/.085),rim=glow((.984-d)/.011);\n    const shine=glow((x+.34)/.42)*glow((y+.87)/.18);\n    shell[k]=212-17*y-30*d*d-25*edge+66*rim+72*shine+\n      42*glow((d-.91)/.045)*glow((y-.85)/.35);\n  }\n  function draw(){\n    const p=phase,warp=mix(1.664,3.2,level),amp=.42+.58*level;\n    for(let i=lo;i<hi;i++){\n      const x=(i+.5-n/2)/r;\n      const envelope=glow(x*1.35)*max(0,1-x*x);\n      const crest=envelope*(.16*sin(2.26*p-3.45*x)+.061*sin(.92*p+5*x))*(.64+.36*level);\n      const offsets=[];\n      for(let m=0;m<4;m++){\n        const a=p*1.48+m*Math.PI/2;\n        offsets[m]=envelope*(.22*sin(a+x*warp)+.064*sin(2*a-x*4)+.047*cos(p*.71+m))*(.6+.4*level);\n      }\n      for(let j=lo;j<hi;j++){\n        const k=j*n+i;\n        if(!px[4*k+3])continue;\n        const y=(j+.5-n/2)/r;\n        let value=shell[k]-amp*glow(x*1.08)*glow(y/.4)*74;\n        for(let m=0;m<4;m++){\n          const dy=y-offsets[m];\n          value+=amp*envelope*(m%2?-1:1)*(28*glow(dy/.14)+21*glow(dy/.065));\n        }\n        const delta=y-crest;\n        value+=envelope*amp*(88*glow(delta/.05)+53*glow(delta/.12)-42*glow((delta-.10)/.09));\n        px[4*k]=px[4*k+1]=px[4*k+2]=value;\n      }\n    }\n    ctx.putImageData(img,0,0);\n  }\n  function state(next){\n    if(next===target)return;\n    from=level;target=next;t=0;\n    if(reduce){level=next;draw()}\n  }\n  function setThinking(on){manual=true;state(on?1:0)}\n  function tick(now){\n    frame=requestAnimationFrame(tick);\n    if(document.hidden){last=null;return}\n    if(last!==null && now-last<30)return;\n    const dt=last===null?0:min(.1,(now-last)/1000)*tempo;\n    last=now;elapsed+=dt;\n    if(!manual)state(elapsed%7<4.4?1:0);\n    t=min(1,t+dt/(target ? .22 : .65));level=mix(from,target,t*t*(3-2*t));\n    phase+=dt*mix(.246,.82,level);draw();\n  }\n  if(interactive){\n    canvas.tabIndex=0;canvas.style.cursor='pointer';canvas.setAttribute('role','button');\n    canvas.setAttribute('aria-label','切换待机与思考 / Toggle thinking');\n    canvas.onclick=()=>setThinking(!target);\n    canvas.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();canvas.click()}};\n  }\n  if(reduce)draw();else frame=requestAnimationFrame(tick);\n  return {setThinking,destroy(){cancelAnimationFrame(frame);canvas.remove()}};\n}\n// const orb = mountLiquidOrb(container);\n// orb.setThinking(true); orb.destroy();\n",
+    "videoDuration": 8.88,
+    "aspect": 2.1740331491712706,
+    "focus": "center center"
+  },
+  {
     "id": "td-texts-reveal",
     "origin": "transitions",
     "cat": "text",
@@ -1692,7 +1736,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 29
+    "number": 30
   },
   {
     "id": "l8-photo-deck",
@@ -1733,7 +1777,7 @@ window.EFFECTS = [
     "demo": "deck",
     "reuse": "mid",
     "anchor": "center",
-    "number": 30
+    "number": 31
   },
   {
     "id": "sp-coin-rain",
@@ -1777,7 +1821,7 @@ window.EFFECTS = [
     "demo": "sprain",
     "reuse": "high",
     "anchor": "center",
-    "number": 31
+    "number": 32
   },
   {
     "id": "sp-crown-success",
@@ -1817,7 +1861,7 @@ window.EFFECTS = [
     "demo": "spcrown",
     "reuse": "mid",
     "anchor": "center",
-    "number": 32
+    "number": 33
   },
   {
     "id": "tc-circle-intro",
@@ -1861,7 +1905,7 @@ window.EFFECTS = [
     "demo": "circleintro",
     "reuse": "high",
     "anchor": "center",
-    "number": 33
+    "number": 34
   },
   {
     "id": "tc-course-carousel",
@@ -1909,7 +1953,7 @@ window.EFFECTS = [
     "demo": "coursecarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 34
+    "number": 35
   },
   {
     "id": "sx-price-shine",
@@ -1949,7 +1993,7 @@ window.EFFECTS = [
     "demo": "priceshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 35
+    "number": 36
   },
   {
     "id": "rd-record-swap",
@@ -1989,7 +2033,7 @@ window.EFFECTS = [
     "demo": "recordswap",
     "reuse": "high",
     "anchor": "center",
-    "number": 36
+    "number": 37
   },
   {
     "id": "sx-dialog-collapse",
@@ -2029,7 +2073,7 @@ window.EFFECTS = [
     "demo": "dialogcollapse",
     "reuse": "high",
     "anchor": "center",
-    "number": 37
+    "number": 38
   },
   {
     "id": "hn-text-carousel-blur",
@@ -2081,7 +2125,7 @@ window.EFFECTS = [
     "demo": "textcarousel",
     "reuse": "high",
     "anchor": "center",
-    "number": 38
+    "number": 39
   },
   {
     "id": "gm-grid-unlock",
@@ -2121,7 +2165,7 @@ window.EFFECTS = [
     "demo": "gridunlock",
     "reuse": "high",
     "anchor": "center",
-    "number": 39
+    "number": 40
   },
   {
     "id": "l8-ecg",
@@ -2157,7 +2201,7 @@ window.EFFECTS = [
     "demo": "ecg",
     "reuse": "high",
     "anchor": "center",
-    "number": 40
+    "number": 41
   },
   {
     "id": "l8-waveform",
@@ -2197,7 +2241,7 @@ window.EFFECTS = [
     "demo": "waveform",
     "reuse": "high",
     "anchor": "center",
-    "number": 41
+    "number": 42
   },
   {
     "id": "nu-send-morph",
@@ -2241,7 +2285,7 @@ window.EFFECTS = [
     "demo": "sendmorph",
     "reuse": "mid",
     "anchor": "center",
-    "number": 42
+    "number": 43
   },
   {
     "id": "nu-btn-shine",
@@ -2277,7 +2321,7 @@ window.EFFECTS = [
     "demo": "btnshine",
     "reuse": "high",
     "anchor": "center",
-    "number": 43
+    "number": 44
   },
   {
     "id": "nm-guide-cards",
@@ -2325,7 +2369,7 @@ window.EFFECTS = [
     "demo": "guidecards",
     "reuse": "high",
     "anchor": "center",
-    "number": 44
+    "number": 45
   },
   {
     "id": "td-card-resize",
@@ -2357,7 +2401,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 45
+    "number": 46
   },
   {
     "id": "td-notification-badge",
@@ -2425,7 +2469,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 46
+    "number": 47
   },
   {
     "id": "td-organic-shimmer",
@@ -2453,7 +2497,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 47
+    "number": 48
   },
   {
     "id": "td-shimmer-text",
@@ -2497,7 +2541,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 48
+    "number": 49
   },
   {
     "id": "td-accordion",
@@ -2537,7 +2581,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 49
+    "number": 50
   },
   {
     "id": "td-learn-more-hover",
@@ -2581,7 +2625,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 50
+    "number": 51
   },
   {
     "id": "td-banner-stacking",
@@ -2653,7 +2697,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 51
+    "number": 52
   },
   {
     "id": "td-image-generation-placeholder",
@@ -2681,7 +2725,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 52
+    "number": 53
   },
   {
     "id": "td-to-do-reorder",
@@ -2737,7 +2781,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 53
+    "number": 54
   },
   {
     "id": "td-floating-label",
@@ -2789,7 +2833,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 54
+    "number": 55
   },
   {
     "id": "td-chip-add-and-remove",
@@ -2841,7 +2885,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 55
+    "number": 56
   },
   {
     "id": "td-list-row-enter-and-exit",
@@ -2893,7 +2937,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 56
+    "number": 57
   },
   {
     "id": "td-file-dropzone",
@@ -2953,7 +2997,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 57
+    "number": 58
   },
   {
     "id": "td-rating-stars",
@@ -3021,7 +3065,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 58
+    "number": 59
   },
   {
     "id": "td-sidebar-collapse",
@@ -3049,7 +3093,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 59
+    "number": 60
   },
   {
     "id": "td-stepper-progress",
@@ -3077,7 +3121,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 60
+    "number": 61
   },
   {
     "id": "td-thinking-states",
@@ -3137,7 +3181,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 61
+    "number": 62
   },
   {
     "id": "td-reasoning-stream",
@@ -3181,7 +3225,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 62
+    "number": 63
   },
   {
     "id": "td-streaming-text",
@@ -3221,7 +3265,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 63
+    "number": 64
   },
   {
     "id": "td-matrix-dot-loader",
@@ -3261,7 +3305,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 64
+    "number": 65
   },
   {
     "id": "td-gooey-plus-menu",
@@ -3289,7 +3333,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 65
+    "number": 66
   },
   {
     "id": "td-card-stack-hover",
@@ -3317,7 +3361,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 66
+    "number": 67
   },
   {
     "id": "td-avatar-group-hover",
@@ -3365,7 +3409,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 67
+    "number": 68
   },
   {
     "id": "td-input-clear-with-dissolve",
@@ -3437,7 +3481,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 68
+    "number": 69
   },
   {
     "id": "td-image-open-tilt",
@@ -3465,7 +3509,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 69
+    "number": 70
   },
   {
     "id": "td-3d-tilt",
@@ -3521,7 +3565,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 70
+    "number": 71
   },
   {
     "id": "td-like-button",
@@ -3577,7 +3621,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 71
+    "number": 72
   },
   {
     "id": "td-delete-with-smoky-dissolve",
@@ -3605,7 +3649,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 72
+    "number": 73
   },
   {
     "id": "td-get-pro-button",
@@ -3633,7 +3677,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": true,
-    "number": 73
+    "number": 74
   },
   {
     "id": "td-number-pop-in",
@@ -3701,7 +3745,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 74
+    "number": 75
   },
   {
     "id": "td-spinning-counter",
@@ -3773,7 +3817,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 74
+    "number": 75
   },
   {
     "id": "td-number-subtle-change",
@@ -3813,7 +3857,7 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 74
+    "number": 75
   },
   {
     "id": "td-panel-reveal",
@@ -3857,51 +3901,6 @@ window.EFFECTS = [
     "focus": "center 50%",
     "anchor": "center",
     "pro": false,
-    "number": 75
-  },
-  {
-    "id": "siri-liquid-orb",
-    "zh": "Siri 波澜 · 玻璃光球",
-    "en": "Siri Waves · Liquid Orb",
-    "cat": "audio",
-    "origin": "orb",
-    "aliases": "Siri 波澜 语音助手 聆听 液态 光球 思考 thinking idle glass liquid orb",
-    "goalZh": "透明暗色玻璃球保持圆形，中央一条柔白波峰与青、粉、金、紫四层光波沿水平方向交叠起伏，两端渐隐。启动提亮并加速，回落平缓，切换时相位连续。",
-    "goalEn": "Keep a dark glass sphere still. Layer a soft white crest over cyan, pink, gold and violet waves across its equator. Taper the ends, brighten quickly and settle slowly without phase jumps.",
-    "specZh": "中央波澜 · 启动 220ms · 回落 650ms",
-    "specEn": "Equatorial wave · activate 220ms · settle 650ms",
-    "params": [
-      {
-        "k": "状态 State",
-        "v": "待机 → 思考 220ms，思考 → 待机 650ms · smoothstep · speed .246 ↔ .82 · 从当前强度继续，相位不重置。"
-      },
-      {
-        "k": "波形 Wave",
-        "v": "固定水平中轴，白色波峰与四层彩波错相起伏。warp 1.664 → 3.2。中心最亮，向左右两端渐隐，不旋转球体。"
-      },
-      {
-        "k": "玻璃 Glass",
-        "v": "球直径为画布 72%，轮廓固定，背景 #030409。边缘细高光，内部保留暗部，不加外发光。"
-      },
-      {
-        "k": "待机 Idle",
-        "v": "#B5A674 / #5E8794 / #9A648A / #635B8A"
-      },
-      {
-        "k": "思考 Thinking",
-        "v": "#FFD86B / #82F4FF / #FF7BD5 / #8E6CFF"
-      },
-      {
-        "k": "交互 Control",
-        "v": "预览自动轮换，详情点击切换。实际接入用 setThinking(true/false) 跟随业务状态，无需麦克风。"
-      }
-    ],
-    "source": "Liquid Orb Editor · Siri · Canvas 2D 改编",
-    "url": "https://lersent001.github.io/orb/#effect=orb-glass-liquid&style=siri&glass=1&state=thinking&activation=0.22&transition=0.65&preview=scene&text=Thinking...&speed=0.82&idleSpeed=0.24599999999999997&radius=0.72&contourDeform=0&idleContourDeform=0&zoom=0.36&idleZoom=0.3384&warp=3.2&idleWarp=1.6640000000000001&ridgeAmt=0.5&idleRidgeAmt=0.24&sharp=2.2&idleSharp=1.9800000000000002&bandDensity=2&idleBandDensity=2&metalDepth=0.25&metalRoughness=0.22&idleMetalRoughness=0.22&chromaticShift=0.42&idleChromaticShift=0.42&metalScale=0.77&metalStretch=0.23&idleMetalStretch=0.23&metalAngle=65&metalOffset=0&metalPhase=0&metalEvolution=1&idleMetalEvolution=1&particleDensity=0.72&ribbonCount=5&ribbonWidth=0.42&idleRibbonWidth=0.42&ribbonTwist=1.25&idleRibbonTwist=1.25&ribbonFold=0.55&idleRibbonFold=0.55&ribbonBreath=0.3&idleRibbonBreath=0.3&particleSize=1.2&particleBloom=0.7&shade=0.12&idleShade=0.12&exposure=2&idleExposure=1.36&sheen=0.28&gloss=0.24&glassOpacity=0.44&shellMidAlpha=0.18&shellEdgeAlpha=0.18&edgeSoftness=0.005&edgeGlow=0&idleEdgeGlow=0&colorA=%23FFD86B&idleColorA=%23B5A674&colorB=%2382F4FF&idleColorB=%235E8794&colorC=%23FF7BD5&idleColorC=%239A648A&colorD=%238E6CFF&idleColorD=%23635B8A&highlightColor=%23FFFFFF&idleHighlightColor=%23B6C4D2&shellInner=%23FFFFFF&shellMid=%239BF4FF&shellEdge=%23C5A9FF&sheenColor=%23EAF4FF&specColor=%23DCEAFF&canvasColor=%23030409&glowColor=%23956CFF&idleGlowColor=%236C688F",
-    "video": null,
-    "poster": null,
-    "duration": null,
-    "number": 76,
-    "code": "// Mount in a square container. The returned API switches state without restarting the waves.\nfunction mountLiquidOrb(host, tempo=1, interactive=true) {\n  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});\n  const n=interactive?480:320, r=n*.36;\n  canvas.width=canvas.height=n;\n  canvas.style.cssText='display:block;width:100%;height:100%;object-fit:contain;background:#030409';\n  host.replaceChildren(canvas);\n  const img=ctx.createImageData(n,n),px=img.data;\n  const {sin,cos,exp,abs,sqrt,min,max}=Math;\n  const idle=[[181,166,116],[94,135,148],[154,100,138],[99,91,138]];\n  const active=[[255,216,107],[130,244,255],[255,123,213],[142,108,255]];\n  const mix=(a,b,v)=>a+(b-a)*v;\n  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;\n  let phase=2.3,elapsed=0,last=null,frame=0,t=1,level=1,from=1,target=1,manual=false;\n  // Sample the emission profiles without running exponentials in the inner loop.\n  const lut=Float32Array.from({length:4097},(_,i)=>exp(-((i/1024)**2)));\n  const glow=v=>lut[min(4096,abs(v)*1024|0)];\n  const light=new Float32Array(n*n*3), shade=new Float32Array(n*n);\n  const lo=Math.floor(n/2-r)-1,hi=n-lo;\n  for(let j=0;j<n;j++)for(let i=0;i<n;i++){\n    const x=(i+.5-n/2)/r,y=(j+.5-n/2)/r,k=j*n+i,d=sqrt(x*x+y*y);\n    px.set([3,4,9,255],4*k);\n    if(d>1.012){light.set([3,4,9],3*k);continue;}\n    const z=sqrt(max(0,1-d*d)),edge=glow((d-.993)/.008);\n    const fresnel=glow((1-d)/.105);\n    const shine=glow((x+.34)/.37)*glow((y+.91)/.15)+glow((x-.87)/.16)*glow((y-.48)/.3);\n    const base=(6+10*z+16*fresnel)*min(1,max(0,(1-d)*120));\n    const spec=edge*(82+81*shine+42*glow(y/.19))+fresnel*17*shine;\n    light[3*k]=3+base+spec+max(0,y)*fresnel*21;\n    light[3*k+1]=4+base+spec+max(0,-y)*fresnel*13;\n    light[3*k+2]=9+base+spec*1.07+fresnel*14;\n    shade[k]=min(1,max(0,(1-d)*24))*(.54+.46*z);\n  }\n  function draw(){\n    const amp=.31+.69*level,p=phase,warp=mix(1.664,3.2,level);\n    const colors=idle.map((a,i)=>a.map((v,k)=>mix(v,active[i][k],level)));\n    const spread=.94+.06*level;\n    for(let i=lo;i<hi;i++){\n      const x=(i+.5-n/2)/r,u=x/spread;\n      const envelope=glow(u*1.48)*max(0,1-u*u);\n      const offsets=[],weights=[];\n      for(let m=0;m<4;m++){\n        const angle=p*1.48+m*Math.PI/2;\n        offsets[m]=envelope*(.22*sin(angle+u*warp)+.064*sin(2*angle-u*4)+.047*cos(p*.71+m))*(.65+.35*level);\n        weights[m]=(.38+.13*cos(angle-u*3))*amp;\n      }\n      const crest=envelope*(.185*sin(2.26*p-3.45*u)+.067*sin(.92*p+u*5))*(.64+.36*level);\n      const width=.028+.023*envelope;\n      for(let j=lo;j<hi;j++){\n        const k=j*n+i,y=(j+.5-n/2)/r;\n        let red=light[3*k],green=light[3*k+1],blue=light[3*k+2];\n        if(shade[k]>0){\n          const h=(y-crest)/width;\n          let l=amp*envelope*(128*glow(h)+39*glow(h*.38));\n          let rr=l,gg=l,bb=l;\n          for(let m=0;m<4;m++){\n            const delta=y-offsets[m];\n            const flux=weights[m]*(envelope*(.72*glow(delta/.083)+.43*glow(delta/.21))+\n              .245*glow(u*1.6)*glow((y-2*offsets[m])/.54));\n            const c=colors[m];\n            rr+=c[0]*c[0]/255*flux;gg+=c[1]*c[1]/255*flux;bb+=c[2]*c[2]/255*flux;\n          }\n          red+=shade[k]*rr;green+=shade[k]*gg;blue+=shade[k]*bb;\n        }\n        px[4*k]=red;px[4*k+1]=green;px[4*k+2]=blue;\n      }\n    }\n    ctx.putImageData(img,0,0);\n  }\n  function state(next){\n    if(next===target)return;\n    from=level;target=next;t=0;\n    if(reduce){level=next;draw()}\n  }\n  function setThinking(on){manual=true;state(on?1:0)}\n  function tick(now){\n    frame=requestAnimationFrame(tick);\n    if(document.hidden){last=null;return}\n    if(last!==null && now-last<30)return;\n    const dt=last===null?0:min(.1,(now-last)/1000)*tempo;\n    last=now;elapsed+=dt;\n    if(!manual)state(elapsed%7<4.4?1:0);\n    t=min(1,t+dt/(target ? .22 : .65));level=mix(from,target,t*t*(3-2*t));\n    phase+=dt*mix(.246,.82,level);draw();\n  }\n  if(interactive){\n    canvas.tabIndex=0;canvas.style.cursor='pointer';canvas.setAttribute('role','button');\n    canvas.setAttribute('aria-label','切换待机与思考 / Toggle thinking');\n    canvas.onclick=()=>setThinking(!target);\n    canvas.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();canvas.click()}};\n  }\n  if(reduce)draw();else frame=requestAnimationFrame(tick);\n  return {setThinking,destroy(){cancelAnimationFrame(frame);canvas.remove()}};\n}\n// const orb = mountLiquidOrb(container);\n// orb.setThinking(true); orb.destroy();\n"
+    "number": 76
   }
 ];
